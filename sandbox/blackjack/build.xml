@@ -90,7 +90,7 @@
         <jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.home}">
             <manifest>
                 <attribute name="Main-Class" value="blackjack.MainClass"/>
-                <attribute name="Class-Path" value="lib/frameworkcard-0.1.jar"/>             
+                <attribute name="Class-Path" value="lib/cartes-0.1.jar"/>             
             </manifest>
         </jar>
 

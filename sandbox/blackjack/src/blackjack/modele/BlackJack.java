@@ -1,6 +1,6 @@
 package blackjack;
 import java.util.*;
-import frameworkcard.cartes.*;
+import cartes.cards.*;
 public class BlackJack {
     List<Carte> partie;
     public BlackJack(){

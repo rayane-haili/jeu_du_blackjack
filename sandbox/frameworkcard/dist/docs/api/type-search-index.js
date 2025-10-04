@@ -1,1 +1,0 @@
-typeSearchIndex = [{"p":"frameworkcard.players","l":"AbstractPlayer"},{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"frameworkcard.cartes","l":"Carte"},{"p":"frameworkcard.cartes","l":"Deck"},{"p":"frameworkcard.cartes","l":"Hand"},{"p":"frameworkcard.cartes","l":"MainClass"}];updateSearchResults();

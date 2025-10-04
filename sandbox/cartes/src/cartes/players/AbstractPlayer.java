@@ -1,4 +1,4 @@
-package frameworkcard.players;
+package cartes.players;
 
 public abstract class AbstractPlayer {
     

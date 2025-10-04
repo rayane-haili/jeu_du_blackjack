@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project name="frameworkcard" default="run" basedir=".">
+<project name="cartes" default="run" basedir=".">
 
     <!-- ==================== Propriétés =========================== -->
 
-    <property name="app.name" value="frameworkcard"/>
+    <property name="app.name" value="cartes"/>
     <property name="app.version" value="0.1"/>
     <property name="app.fullname" value="${app.name}-${app.version}"/>
 
