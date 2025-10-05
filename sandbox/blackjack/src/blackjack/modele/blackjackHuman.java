@@ -3,9 +3,9 @@ import java.util.LinkedList;
 import java.util.Scanner;
 
 
-public class Human extends AbstractPlayer{
+public class BlackJackHuman extends AbstractPlayer{
     //constructeur
-    public Human(String nom,Hand hand){
+    public blackjackHuman(String nom,Hand hand){
         super(nom,hand);
     }
 

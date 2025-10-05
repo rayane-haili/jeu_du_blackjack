@@ -2,11 +2,12 @@ package cartes.cards;
 import java.util.LinkedList;
 import java.util.Scanner;
 import cartes.cards.Hand;
+import cartes.player.AbstractPlayer;
 
 
-public class Dealer extends AbstractPlayer{
+public class blackjackDealer extends AbstractPlayer{
     //constructeur
-    public Dealer(String nom,Hand hand){
+    public blackjackDealer(String nom,Hand hand){
         super(nom,hand);
     }
 
