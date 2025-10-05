@@ -1,37 +1,34 @@
 package cartes.cards;
-import java.util.LinkedList;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class Hand {
-    private LinkedList<Carte> myCards ;
+    private List<Carte> myCards ;
 
     //constructeur 
     public Hand(Deck deck){
-        this.myCards = new LinkedList<>();
-
-        //on pioche deux cartes si notre paquets n'est pas vide 
-        for(int i=0;i<2;i++){
-            Carte c = deck.DrawCard();
-            if(c != null){
-                this.myCards.add(c);
-            }
-        }
+        this.myCards = new ArrayList<>();
     } 
 
     //getter
-    public LinkedList<Carte> getHand(){
+    public List<Carte> getHand(){
         return this.myCards;
     }
 
     //methode pour ajouter une carte a la main 
-    public void ajouter(Carte c){
+    public void addCard(Carte c){
         this.myCards.add(c);
     }
 
+    //methode pour retirer une carte a la main
+    public void deleteCard(Carte c){
+        this.myCards.remove(c);
+    }
 
     //afficher les cartes de la main
     @Override 
     public String toString(){
-        return this..myCards.toString();
+        return this.myCards.toString();
     }
 }
