@@ -10,6 +10,16 @@ public class Carte {
         this.couleur = couleur;
         this.isVisible = true;
     }
+
+    //getters
+    public String getValeur(){
+        return this.valeur;
+    }
+
+    public String getCouleur(){
+        return this.couleur;
+    }
+
     @Override
     public String toString(){
         return this.valeur + " " + this.couleur;
