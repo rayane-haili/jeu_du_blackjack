@@ -4,8 +4,8 @@ import cartes.players.AbstractPlayer;
 
 public class Dealer extends AbstractPlayer{
     
-    public Dealer(String name, HandBlackJack hand){
-        super(name,hand);
+    public Dealer(HandBlackJack hand){
+        super("BotDealer",hand);
     }
 
     @Override
