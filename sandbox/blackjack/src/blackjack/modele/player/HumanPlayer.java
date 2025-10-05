@@ -4,7 +4,7 @@ import cartes.players.AbstractPlayer;
 
 public class HumanPlayer extends AbstractPlayer{
     
-    public HumanPlayer(String name, HandBlackJack hand){
+    public HumanPlayer(String name, BlackjackHand hand){
         super(name,hand);
     }
 

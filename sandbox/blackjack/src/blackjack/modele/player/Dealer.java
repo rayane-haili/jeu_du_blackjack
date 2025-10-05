@@ -4,7 +4,7 @@ import cartes.players.AbstractPlayer;
 
 public class Dealer extends AbstractPlayer{
     
-    public Dealer(HandBlackJack hand){
+    public Dealer(BlackjackHand hand){
         super("BotDealer",hand);
     }
 
