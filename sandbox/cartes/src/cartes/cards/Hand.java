@@ -18,34 +18,14 @@ public class Hand {
         }
     } 
 
+    //getter
+    public LinkedList<Carte> getHand(){
+        return this.myCards;
+    }
+
     //methode pour ajouter une carte a la main 
     public void ajouter(Carte c){
         this.myCards.add(c);
-    }
-
-    //methode pour calculer les points de une main
-    public int getPoints(){
-        
-        int somme = 0 ;
-        for(Carte c : this.myCards){
-            String valeur = c.getValeur();
-            int valInt = 0;
-            switch(valeur){
-                case "Valet":
-                case "Reine" :
-                case "Roi" :
-                    valInt = 10;
-                    break;
-                case "As" :
-                    valInt = 1;
-                    break;
-                default :
-                    valInt = Integer.parseInt(valeur); //pour les cartes de 2 vers 10
-            }
-            somme += valInt;
-                
-        }
-        return somme;
     }
 
 
