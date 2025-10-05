@@ -7,13 +7,13 @@ public class Deck {
     public Deck(){
         this.deck = new LinkedList<>();
         // les couleurs
-        String[] couleurs = {"Pique","Coeur","Carreau","Trèfle"};
+        String[] colors = {"Pique","Coeur","Carreau","Trèfle"};
         //les valeurs
-        String[] valeurs = {"2","3","4","5","6","7","8","9","10","Valet","Reine","Roi","As"};
+        String[] values = {"2","3","4","5","6","7","8","9","10","Valet","Reine","Roi","As"};
         // On remplit le paquet
-        for(String couleur : couleurs){
-            for(String valeur : valeurs){
-                deck.add(new Carte(valeur,couleur));
+        for(String color : colors){
+            for(String value : values){
+                deck.add(new Carte(value,color));
             }
         }
 

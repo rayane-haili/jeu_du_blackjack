@@ -18,7 +18,7 @@ public class BlackjackHand extends Hand{
         int total = 0;
         int AsNb = 0;
         for(Carte card : this.getHand()){
-            String value = card.getValeur();
+            String value = card.getValue();
             if(value.equals("As")){
                 total += 11;
                 AsNb++;

@@ -1,28 +1,28 @@
 package cartes.cards;
 
 public class Carte {
-    private String valeur;
-    private String couleur;
+    private String value;
+    private String color;
     private boolean isVisible;
 
-    public Carte(String valeur,String couleur){
-        this.valeur = valeur;
-        this.couleur = couleur;
+    public Carte(String value,String color){
+        this.value = value;
+        this.color = color;
         this.isVisible = true;
     }
 
     //getters
-    public String getValeur(){
-        return this.valeur;
+    public String getValue(){
+        return this.value;
     }
 
-    public String getCouleur(){
-        return this.couleur;
+    public String getColor(){
+        return this.color;
     }
 
     @Override
     public String toString(){
-        return this.valeur + " " + this.couleur;
+        return this.value + " " + this.color;
     }
 
     public void setIsVisible(boolean appearence){

@@ -2,12 +2,12 @@ package cartes.players;
 import cartes.cards.Hand;
 
 public abstract class AbstractPlayer {
-    String nom;
+    String name;
     Hand hand;
 
     //constructeur 
-    public AbstractPlayer(String nom, Hand hand){
-        this.nom=nom;
+    public AbstractPlayer(String name, Hand hand){
+        this.name = name;
         this.hand = hand;
     }
 
@@ -15,8 +15,8 @@ public abstract class AbstractPlayer {
     public abstract int chooseMove();
     
     //
-    public String getNom(){
-        return this.nom;
+    public String getName(){
+        return this.name;
     }
 
     public Hand getHand(){
@@ -25,6 +25,6 @@ public abstract class AbstractPlayer {
 
     @Override
     public String toString(){
-        return "Joueur : "+this.nom+",main : "+hand.toString();
+        return "Joueur : "+this.name +",main : "+ hand.toString();
     }
 }
