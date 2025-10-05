@@ -7,14 +7,8 @@ public class BlackjackHand extends Hand{
     /*
      * Constructeur pour initialiser une main de blackjack avec 2 cartes tirées d'un deck 
      */
-    public BlackjackHand(Deck deck){
+    public BlackjackHand(){
         super();
-        for(int i = 0; i < 2; i++){
-            Carte card = deck.DrawCard(); 
-            if(card != null){//on vérifie quee la carte n'est pas vide
-                this.addCard(card);
-            }
-        }
     }
 
     /* 
