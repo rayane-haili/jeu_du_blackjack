@@ -2,7 +2,7 @@ package blackjack.modele;
 
 import cartes.cards.*;
 
-public class BlackjackHand extends Hand{
+public class BlackjackHand extends Hand {
 
     /*
      * Constructeur pour initialiser une main de blackjack avec 2 cartes tirées d'un deck 

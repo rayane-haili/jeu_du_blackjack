@@ -1,5 +1,6 @@
-package blackjack.modele;
+package blackjack.modele.player;
 
+import blackjack.modele.BlackjackHand;
 import cartes.players.AbstractPlayer;
 
 public class Dealer extends AbstractPlayer{
@@ -10,5 +11,6 @@ public class Dealer extends AbstractPlayer{
 
     @Override
     public int chooseMove(){
+        return 0;
     }
 }

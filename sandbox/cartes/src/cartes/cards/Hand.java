@@ -7,7 +7,7 @@ public class Hand {
     private List<Carte> myCards ;
 
     //constructeur 
-    public Hand(Deck deck){
+    public Hand(){
         this.myCards = new ArrayList<>();
     } 
 
@@ -17,7 +17,8 @@ public class Hand {
     }
 
     //methode pour ajouter une carte a la main 
-    public void addCard(Carte c){
+    public void addCard(Carte c,boolean visibility){
+        c.setIsVisible(visibility);
         this.myCards.add(c);
     }
 
