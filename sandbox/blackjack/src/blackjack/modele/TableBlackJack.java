@@ -15,6 +15,7 @@ public class TableBlackJack {
         this.human = new HumanPlayer("humain",new BlackjackHand());
         this.dealer = new Dealer(new BlackjackHand());
         this.isFinish = false;
+        this.currentPlayer = this.human;
     }
 
     public boolean distributeTwoCards(){
@@ -31,9 +32,6 @@ public class TableBlackJack {
             }
         }
         return response;
-     
-
-
     }
 
     public boolean distributeCards(AbstractPlayer player,boolean visibility){
@@ -46,7 +44,38 @@ public class TableBlackJack {
         
         
     }
+
+    public void reboot(){//initialiser les mains des players , clear 
+    // , vider les mains, shuffle , cut puis   
+    //human.gethand().getCarte().clear() , pareil pour le dealer, shuffle le paquet , on appel current player is human 
+
+
+    }
     
+    public HumanPlayer getHumanPlayer(){
+
+    }
+    
+    public Dealer getDealer(){
+
+    }
+    public AbstractPlayer getCurrentPlayer(){ // à changer à type Player
+
+    }
+
+    public void togglePlayer(){
+
+    }
+    
+    public AbstractPlayer getWinner(){
+
+    }
+
+    public boolean isOver(){ // si on a pas encore le winner et human a choisie stand 
+    //getPoint() à utiliser
+
+    }
+
 
    
 }
