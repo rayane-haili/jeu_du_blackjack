@@ -34,6 +34,15 @@ public class Hand {
     //afficher les cartes de la main
     @Override 
     public String toString(){
-        return this.myCards.toString();
+        ArrayList<String> result = new ArrayList<>();
+        for(Carte carte : this.myCards){
+            if(carte.getIsVisible()){
+                result.add(carte.toString());
+            } else {
+                result.add("******");
+            }
+
+        }
+        return result.toString();
     }
 }

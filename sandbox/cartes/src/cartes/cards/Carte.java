@@ -28,4 +28,8 @@ public class Carte {
     public void setIsVisible(boolean appearence){
         this.isVisible = appearence;
     }
+
+    public boolean getIsVisible(){
+        return isVisible;
+    }
 }
