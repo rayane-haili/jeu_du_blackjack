@@ -93,11 +93,11 @@ public class TableBlackJack {
       
         if(this.hPoints > 21)
             return this.dealer;
-        if(dPoints > 21)
+        if(this.dPoints > 21)
             return this.human;
-        if(hPoints > dPoints){
+        if(this.hPoints > this.dPoints){
             return this.human;
-        }else if(dPoints > hPoints){
+        }else if(this.dPoints > this.hPoints){
             return this.dealer;
         }
 
@@ -105,13 +105,13 @@ public class TableBlackJack {
     }
 
     public boolean isOver(){ 
-        int hPoints = this.getHuman().getHand().getPoint();
-        int dPoints = this.getDealer().getHand().getPoint();
+        this.hPoints = this.getHuman().getHand().getPoint();
+        this.dPoints = this.getDealer().getHand().getPoint();
 
-        if(hPoints >=21 || dPoints >=21){
+        if(this.hPoints >=21 || this.dPoints >=21){
             return true;
         }
-        if(this.getCurrentPlayer() == this.dealer && dPoints >=17){
+        if(this.getCurrentPlayer() == this.dealer && this.dPoints >=17){
             return true;
         }
 
