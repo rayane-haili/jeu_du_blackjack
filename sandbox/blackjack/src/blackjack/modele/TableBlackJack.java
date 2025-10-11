@@ -7,10 +7,10 @@ import cartes.cards.*;
 import cartes.players.Player;
 
 public class TableBlackJack {
-    Deck deck;
-    Human human;
-    Dealer dealer;
-    Player currentPlayer;
+    private Deck deck;
+    private Player human;
+    private Player dealer;
+    private Player currentPlayer;
     boolean isFinish;
 
     public TableBlackJack(){
@@ -38,7 +38,7 @@ public class TableBlackJack {
         return response;
     }
 
-    public boolean distributeCards(AbstractPlayer player,boolean visibility){
+    public boolean distributeCards(Player player,boolean visibility){
         Carte carte = deck.DrawCard();
         if(carte != null){
            player.getHand().addCard(carte,visibility);
@@ -53,19 +53,19 @@ public class TableBlackJack {
     //human.gethand().getCarte().clear() , pareil pour le dealer, shuffle le paquet , on appel current player is human 
     public void reboot(){
         if(isOver()){
-            this.getHuman().getHand().clear();
-            this.getDealer().getHand().clear(); 
-            this.getDeck().shuffle();
+            this.getHuman().getHand().clearHand();
+            this.getDealer().getHand().clearHand(); 
+            this.deck.shuffle();
             this.currentPlayer = this.human;
             this.isFinish = false;
         }
     }
     
-    public Human getHuman(){
+    public Player getHuman(){
         return this.human;
     }
     
-    public Dealer getDealer(){
+    public Player getDealer(){
         return this.dealer;
     }
 

@@ -16,6 +16,11 @@ public class Hand {
         return this.myCards;
     }
 
+    public void clearHand(){
+        this.myCards.clear();
+        
+    }
+
     //methode pour ajouter une carte a la main 
     public void addCard(Carte c,boolean visibility){
         c.setIsVisible(visibility);

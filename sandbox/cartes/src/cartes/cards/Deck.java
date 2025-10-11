@@ -22,9 +22,6 @@ public class Deck {
     public void shuffle(){
         Collections.shuffle(deck);
     }
-    public LinkedList<Carte> getDeck(){
-        return deck;
-    }
     // piocher une carte
     public Carte DrawCard(){
         if(!deck.isEmpty()){
