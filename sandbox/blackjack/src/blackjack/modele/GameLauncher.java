@@ -16,9 +16,11 @@ public class GameLauncher {
         while (!model.isOver()) {
             Player currentPlayer = model.getCurrentPlayer();
             int playerChoice = currentPlayer.chooseMove();
-            while (playerChoice == 1) {
+            while (playerChoice == 1 && model.isOver()==false) {
                 model.distributeCards(currentPlayer,true);
                 playerChoice = currentPlayer.chooseMove();
+                BlackjackHand current = (BlackjackHand) model.getCurrentPlayer().getHand();
+                System.out.println("My current : " + currentPlayer.getHand() + "\n" + "Nombre de points :" + current.getPoints());
                 
             }
             System.out.println("------------------------------------------------------------------------------------------------------------");
