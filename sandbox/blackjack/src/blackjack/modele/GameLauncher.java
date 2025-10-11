@@ -2,6 +2,7 @@ package blackjack.modele;
 
 import java.util.Scanner;
 
+import blackjack.modele.player.Dealer;
 import cartes.players.Player;
 
 public class GameLauncher {
@@ -20,9 +21,25 @@ public class GameLauncher {
                 playerChoice = currentPlayer.chooseMove();
                 
             }
+            System.out.println("------------------------------------------------------------------------------------------------------------");
+            if(currentPlayer instanceof Dealer){
+                BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
+                System.out.println("Dealer : " + currentPlayer.getHand() + "\n" + "Nombre de points :" + dealerHand.getPoints());
+
+            } else {
+                BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
+                System.out.println("Humain : " + currentPlayer.getHand() + "\n" + "Nombre de points :" + humanHand.getPoints());
+            }
+            System.out.println("------------------------------------------------------------------------------------------------------------");
             model.togglePlayer();
             
         }
+        model.getDealer().AllVisible();
+        BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
+        BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
+        System.out.println("Dealer : " + model.getDealer().getHand() + "\n" + "Nombre de points :" + dealerHand.getPoints());
+        System.out.println("//----------------------------------------------------------------------------------------------------------------//");
+        System.out.println("Humain : " + model.getHuman().getHand() + "\n" + "Nombre de points :" + humanHand.getPoints());
         System.out.println("Le gagant est : " + model.getWinner());
         System.out.println("Refaire une partie ? O/N");
         String input = scanner.nextLine();

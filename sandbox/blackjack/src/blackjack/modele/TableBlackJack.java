@@ -8,8 +8,8 @@ import cartes.players.Player;
 
 public class TableBlackJack {
     private Deck deck;
-    private Player human;
-    private Player dealer;
+    private Human human;
+    private Dealer dealer;
     private Player currentPlayer;
     private int hPoints = 0;
     private int dPoints = 0;
@@ -63,11 +63,11 @@ public class TableBlackJack {
         }
     }
     
-    public Player getHuman(){
+    public Human getHuman(){
         return this.human;
     }
     
-    public Player getDealer(){
+    public Dealer getDealer(){
         return this.dealer;
     }
 
@@ -105,8 +105,10 @@ public class TableBlackJack {
     }
 
     public boolean isOver(){ 
-        this.hPoints = this.getHuman().getHand().getPoint();
-        this.dPoints = this.getDealer().getHand().getPoint();
+        BlackjackHand dealerHand = (BlackjackHand) this.getDealer().getHand();
+        BlackjackHand huamnHand = (BlackjackHand) this.getHuman().getHand();
+        this.hPoints =  huamnHand.getPoints();
+        this.dPoints =  dealerHand.getPoints();
 
         if(this.hPoints >=21 || this.dPoints >=21){
             return true;

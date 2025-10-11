@@ -14,10 +14,10 @@ public class BlackjackHand extends Hand {
     /* 
      *une méthode pour calculer le total des points d'une main de blackjack
      */
-    public int getPoint(){
+    public int getPoints(){
         int total = 0;
         int AsNb = 0;
-        for(Carte card : this.getHand()){
+        for(Carte card : this.getCards()){
             String value = card.getValue();
             if(value.equals("As")){
                 total += 11;

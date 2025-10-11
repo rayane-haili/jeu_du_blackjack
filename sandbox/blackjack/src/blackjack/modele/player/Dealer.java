@@ -1,6 +1,7 @@
 package blackjack.modele.player;
 
 import blackjack.modele.BlackjackHand;
+import cartes.cards.Carte;
 import cartes.players.Player;
 
 public class Dealer extends Player{
@@ -11,10 +12,16 @@ public class Dealer extends Player{
     public Dealer(BlackjackHand hand){
         super("BotDealer",hand);
     }
+    public void AllVisible(){
+        for(Carte carte : this.getHand().getCards()){
+            carte.setIsVisible(true);
 
+        }
+    }
     @Override
     public int chooseMove(){
-        int points = this.getHand().getPoints();
+        BlackjackHand hand = (BlackjackHand) this.getHand();
+        int points = hand.getPoints();
         if(points <17){
             return HIT;
         }

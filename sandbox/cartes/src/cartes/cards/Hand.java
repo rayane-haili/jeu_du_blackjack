@@ -1,10 +1,9 @@
 package cartes.cards;
 import java.util.ArrayList;
-import java.util.List;
 
 
 public class Hand {
-    private List<Carte> myCards ;
+    private ArrayList<Carte> myCards ;
 
     //constructeur 
     public Hand(){
@@ -12,7 +11,7 @@ public class Hand {
     } 
 
     //getter
-    public List<Carte> getHand(){
+    public ArrayList<Carte> getCards(){
         return this.myCards;
     }
 
