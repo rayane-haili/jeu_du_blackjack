@@ -11,14 +11,15 @@ public class TableBlackJack {
     private Player human;
     private Player dealer;
     private Player currentPlayer;
-    boolean isFinish;
+    private int hPoints = 0;
+    private int dPoints = 0;
+
 
     public TableBlackJack(){
         this.deck = new Deck();
         this.human = new Human("humain",new BlackjackHand());
         this.dealer = new Dealer(new BlackjackHand());
         this.currentPlayer = this.human;
-        this.isFinish = false;
         
     }
 
@@ -57,7 +58,8 @@ public class TableBlackJack {
             this.getDealer().getHand().clearHand(); 
             this.deck.shuffle();
             this.currentPlayer = this.human;
-            this.isFinish = false;
+            this.hPoints = 0;
+            this.dPoints = 0;
         }
     }
     
@@ -88,27 +90,33 @@ public class TableBlackJack {
         if(!isOver()){
             return null;
         }
-        int humanPoints = this.getHuman().getHand().getPoint();
-        int dealerPoints = this.getDealer().getHand().getPoint();
-
-        if(humanPoints > 21)
+      
+        if(this.hPoints > 21)
             return this.dealer;
-        if(dealerPoints > 21)
+        if(dPoints > 21)
             return this.human;
-        if(humanPoints > dealerPoints){
-            return this.human
-        }else{
+        if(hPoints > dPoints){
+            return this.human;
+        }else if(dPoints > hPoints){
             return this.dealer;
         }
 
         return null;
     }
 
-    public boolean isOver(){ // si on a pas encore le winner et human a choisie stand 
-    //getPoint() à utiliser
+    public boolean isOver(){ 
+        int hPoints = this.getHuman().getHand().getPoint();
+        int dPoints = this.getDealer().getHand().getPoint();
 
+        if(hPoints >=21 || dPoints >=21){
+            return true;
+        }
+        if(this.getCurrentPlayer() == this.dealer && dPoints >=17){
+            return true;
+        }
+
+        return false;
     }
-
 
    
 }
