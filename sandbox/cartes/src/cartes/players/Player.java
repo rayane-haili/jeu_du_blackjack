@@ -1,12 +1,12 @@
 package cartes.players;
 import cartes.cards.Hand;
 
-public abstract class AbstractPlayer {
+public abstract class Player {
     String name;
     Hand hand;
 
     //constructeur 
-    public AbstractPlayer(String name, Hand hand){
+    public Player(String name, Hand hand){
         this.name = name;
         this.hand = hand;
     }

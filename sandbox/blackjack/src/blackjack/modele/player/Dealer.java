@@ -1,9 +1,9 @@
 package blackjack.modele.player;
 
 import blackjack.modele.BlackjackHand;
-import cartes.players.AbstractPlayer;
+import cartes.players.Player;
 
-public class Dealer extends AbstractPlayer{
+public class Dealer extends Player{
     
     public Dealer(BlackjackHand hand){
         super("BotDealer",hand);

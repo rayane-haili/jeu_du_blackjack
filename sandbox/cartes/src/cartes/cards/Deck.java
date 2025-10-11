@@ -36,6 +36,12 @@ public class Deck {
     public void addCard(Carte card){
         deck.add(card);
     }
+    
+    //methode pour retourner le deck
+    public LinkedList<Carte> getDeck(){
+        return this.deck;
+    }
+
     // retourner la taille du paquet
     public int getSize(){
         return deck.size();
