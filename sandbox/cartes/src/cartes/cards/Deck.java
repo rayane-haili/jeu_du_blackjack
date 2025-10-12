@@ -7,7 +7,7 @@ public class Deck {
     public Deck(){
         this.deck = new LinkedList<>();
         // les couleurs
-        String[] colors = {"Pique","Coeur","Carreau","Trèfle"};
+        String[] colors = {"♠","♥","♦","♣"};
         //les valeurs
         String[] values = {"2","3","4","5","6","7","8","9","10","Valet","Reine","Roi","As"};
         // On remplit le paquet
@@ -18,9 +18,26 @@ public class Deck {
         }
 
     }
+    //couper le paquet
+    public void cut(){
+        Random rand = new Random();
+        //seuil de coupe min 4 cartes
+        if(deck.size()<4){
+            return;
+        }
+        int cutIndex = rand.nextInt(deck.size()-4)+2;
+        LinkedList<Carte> part1 = new LinkedList<>(deck.subList(0, cutIndex));
+        LinkedList<Carte> part2 = new LinkedList<>(deck.subList(cutIndex, deck.size()));
+        deck.clear();
+        deck.addAll(part2);
+        deck.addAll(part1);
+    }       
     // melanger le paquet
     public void shuffle(){
-        Collections.shuffle(deck);
+        for(int i = 0; i< 5; i++){
+            Collections.shuffle(deck);
+        }
+        cut();
     }
     // piocher une carte
     public Carte DrawCard(){

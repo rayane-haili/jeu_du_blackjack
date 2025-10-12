@@ -10,39 +10,60 @@ public class GameLauncher {
     Scanner scanner = new Scanner(System.in);
     char reponse;
     TableBlackJack model = new TableBlackJack();
+    System.out.println("Bienvenue au jeu de BlackJack\n");
     do {
         model.reboot();
         model.distributeTwoCards();
-        while (!model.isOver()) {
-            Player currentPlayer = model.getCurrentPlayer();
-            int playerChoice = currentPlayer.chooseMove();
-            while (playerChoice == 1 && model.isOver()==false) {
-                model.distributeCards(currentPlayer,true);
-                playerChoice = currentPlayer.chooseMove();
-                BlackjackHand current = (BlackjackHand) model.getCurrentPlayer().getHand();
-                System.out.println("My current : " + currentPlayer.getHand() + "\n" + "Nombre de points :" + current.getPoints());
-                
-            }
-            System.out.println("------------------------------------------------------------------------------------------------------------");
-            if(currentPlayer instanceof Dealer){
-                BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
-                System.out.println("Dealer : " + currentPlayer.getHand() + "\n" + "Nombre de points :" + dealerHand.getPoints());
-
-            } else {
-                BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
-                System.out.println("Humain : " + currentPlayer.getHand() + "\n" + "Nombre de points :" + humanHand.getPoints());
-            }
-            System.out.println("------------------------------------------------------------------------------------------------------------");
-            model.togglePlayer();
-            
-        }
-        model.getDealer().AllVisible();
+        System.out.println("-----------Nouvelle partie commencée---------\n");
         BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
         BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
-        System.out.println("Dealer : " + model.getDealer().getHand() + "\n" + "Nombre de points :" + dealerHand.getPoints());
-        System.out.println("//----------------------------------------------------------------------------------------------------------------//");
-        System.out.println("Humain : " + model.getHuman().getHand() + "\n" + "Nombre de points :" + humanHand.getPoints());
-        System.out.println("Le gagant est : " + model.getWinner());
+        System.out.println("Dealer : " + dealerHand + "\n" + "Nombre de points :" + dealerHand.getPoints());
+        System.out.println("Joueur : " + humanHand + "\n" + "Nombre de points :" + humanHand.getPoints());
+        System.out.println("-----------------------------------------------");
+        Player human = model.getHuman();
+        while (true) { //!model.isOver() 
+            //le joueur joue librement mais le jeu continue aprés
+            int choice = human.chooseMove();
+            //si le joueur choisit HIT
+            if(choice == 1 ) {
+                model.distributeCards(human,true);
+                System.out.println(human.getName() + " pioche une carte");
+                System.out.println("Nouvelle main : " + humanHand);
+                System.out.println("Points : " + humanHand.getPoints());        
+            }
+            else{
+                System.out.println(human.getName() + " choisit de STAND avec " + humanHand.getPoints());
+                break;
+            }
+            if(model.isOver()) break;    
+        }
+        Dealer dealer = (Dealer) model.getDealer();
+        System.out.println("\n----------------------C'est au tour du dealer----------------");
+        dealer.AllVisible();
+        System.out.println("Main du dealer : " + dealerHand + "\nPoints : " + dealerHand.getPoints());
+
+        int dealerChoice = dealer.chooseMove();
+        while(dealerChoice == Dealer.HIT ){//dealerChoice == Dealer.HIT && !model.isOver()
+            //le dealer joue toujours son tour complet
+            model.distributeCards(dealer,true);
+            System.out.println("Dealer pioche une carte ");
+            System.out.println("Main du dealer : " + dealerHand);
+            System.out.println("Points : "+ dealerHand.getPoints() +"\n");
+            dealerChoice = dealer.chooseMove();
+
+        }
+        if(dealerChoice == Dealer.STAND){
+            System.out.println("Le dealer choisit de STAND avec " + dealerHand.getPoints() +"\n");
+        }
+        Player winner = model.getWinner();
+        if(winner == null){
+            System.out.println("Egalité");
+        }
+        else{
+            System.out.println("Le gagnant est : " + winner.getName());
+        }
+        System.out.println("---------------------------------------------------------------------");
+        
         System.out.println("Refaire une partie ? O/N");
         String input = scanner.nextLine();
         if(input.length() == 1){

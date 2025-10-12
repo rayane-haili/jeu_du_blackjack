@@ -17,6 +17,7 @@ public class TableBlackJack {
 
     public TableBlackJack(){
         this.deck = new Deck();
+        this.deck.shuffle();
         this.human = new Human("humain",new BlackjackHand());
         this.dealer = new Dealer(new BlackjackHand());
         this.currentPlayer = this.human;
