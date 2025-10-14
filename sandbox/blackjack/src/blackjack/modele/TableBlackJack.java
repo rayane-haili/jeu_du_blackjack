@@ -54,14 +54,13 @@ public class TableBlackJack {
      // , vider les mains, shuffle , cut puis   
     //human.gethand().getCarte().clear() , pareil pour le dealer, shuffle le paquet , on appel current player is human 
     public void reboot(){
-        if(isOver()){
             this.getHuman().getHand().clearHand();
             this.getDealer().getHand().clearHand(); 
             this.deck.shuffle();
             this.currentPlayer = this.human;
             this.hPoints = 0;
             this.dPoints = 0;
-        }
+        
     }
     
     public Human getHuman(){
@@ -87,11 +86,7 @@ public class TableBlackJack {
         
     }
     
-    public Player getWinner(){
-        if(!isOver()){
-            return null;
-        }
-      
+    public Player getWinner(){      
         if(this.hPoints > 21)
             return this.dealer;
         if(this.dPoints > 21)

@@ -37,6 +37,7 @@ public class GameLauncher {
             }
             if(model.isOver()) break;    
         }
+        model.togglePlayer();
         Dealer dealer = (Dealer) model.getDealer();
         System.out.println("\n----------------------C'est au tour du dealer----------------");
         dealer.AllVisible();
@@ -55,13 +56,19 @@ public class GameLauncher {
         if(dealerChoice == Dealer.STAND){
             System.out.println("Le dealer choisit de STAND avec " + dealerHand.getPoints() +"\n");
         }
-        Player winner = model.getWinner();
-        if(winner == null){
-            System.out.println("Egalité");
+        
+        System.out.println(model.isOver());
+        if(model.isOver()){
+
+            Player winner = model.getWinner();
+            if(winner == null ){
+                System.out.println("Egalité");
+            }
+            else{
+                System.out.println("Le gagnant est : " + winner.getName());
+            }
         }
-        else{
-            System.out.println("Le gagnant est : " + winner.getName());
-        }
+        
         System.out.println("---------------------------------------------------------------------");
         
         System.out.println("Refaire une partie ? O/N");
