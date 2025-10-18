@@ -10,15 +10,14 @@ public class TableBlackJack {
     private Deck deck;
     private Human human;
     private Dealer dealer;
+    private AIPlayer aiPlayer;
     private Player currentPlayer;
-    private int hPoints = 0;
-    private int dPoints = 0;
-
 
     public TableBlackJack(){
         this.deck = new Deck();
         this.deck.shuffle();
         this.human = new Human("humain",new BlackjackHand());
+        this.aiPlayer = new AIPlayer ( "IA", new BlackjackHand(), new SmartStrategy());
         this.dealer = new Dealer(new BlackjackHand());
         this.currentPlayer = this.human;
         
@@ -28,6 +27,10 @@ public class TableBlackJack {
         boolean response = true;
         for(int i=0;i<2;i++){
             if(!distributeCards(human,true)){
+                response = false;
+                break;
+            }
+            if(!distributeCards(aiPlayer,true)){
                 response = false;
                 break;
             }
@@ -55,11 +58,10 @@ public class TableBlackJack {
     //human.gethand().getCarte().clear() , pareil pour le dealer, shuffle le paquet , on appel current player is human 
     public void reboot(){
             this.getHuman().getHand().clearHand();
+            this.getAIPlayer().getHand().clearHand();
             this.getDealer().getHand().clearHand(); 
             this.deck.shuffle();
             this.currentPlayer = this.human;
-            this.hPoints = 0;
-            this.dPoints = 0;
         
     }
     
@@ -71,6 +73,9 @@ public class TableBlackJack {
         return this.dealer;
     }
 
+    public AIPlayer getAIPlayer(){
+        return this.aiPlayer;
+    }
 
     public Player getCurrentPlayer(){ 
         return this.currentPlayer;
@@ -86,7 +91,8 @@ public class TableBlackJack {
         
     }
     
-    public Player getWinner(){      
+    public Player getWinner(){    
+        
         if(this.hPoints > 21)
             return this.dealer;
         if(this.dPoints > 21)
@@ -96,25 +102,80 @@ public class TableBlackJack {
         }else if(this.dPoints > this.hPoints){
             return this.dealer;
         }
-
         return null;
     }
 
     public boolean isOver(){ 
-        BlackjackHand dealerHand = (BlackjackHand) this.getDealer().getHand();
-        BlackjackHand huamnHand = (BlackjackHand) this.getHuman().getHand();
-        this.hPoints =  huamnHand.getPoints();
-        this.dPoints =  dealerHand.getPoints();
-
-        if(this.hPoints >=21 || this.dPoints >=21){
+        BlackjackHand dHand = (BlackjackHand) this.getDealer().getHand();
+        BlackjackHand hHand = (BlackjackHand) this.getHuman().getHand();
+        Blackjackhand aiHand = (BlackjackHand) this.getAIPlayer().getHand();
+        int hPoints =  hHand.getPoints();
+        int dPoints =  dealerHand.getPoints();
+        int aiPoints = aiHand.getPoints();
+        boolean hDone = false;
+        boolean aiDone = false;
+        boolean dDone = false;
+        if(this.hPoints >=21){
+            hDone = true;
+        }
+        if(this.aiPoints >=21){
+            aiDone = true;
+        }
+        if(this.dPoints >=17 || dPoints >21){
+            dDone = true;
+        }
+        if(hDone && aiDone && dDone){
             return true;
         }
-        if(this.getCurrentPlayer() == this.dealer && this.dPoints >=17){
-            return true;
-        }
-
         return false;
     }
+
+    public void execute(Player player){
+        BlackjackHand hand = (BlackjackHand) player.getHand();
+        System.out.println("\n----------------------C'est au tour de " + player.getName() + "------------------");
+        while(true){
+            int choice = player.chooseMove();
+            
+            if(choice == Player.HIT){
+                distributeCards(player,true);
+                System.out.println(player.getName() + " pioche une carte");
+                System.out.println("Nouvelle main : " + hand);
+                System.out.println("Points : " + hand.getPoints());        
+            }
+            else{
+            System.out.println(player.getName() + " reste avec " + hand.getPoints() + "points");
+            break;
+            }
+            if(hand.getPoints() >= 21) break; //le joueur arrete de piocher
+        }
+    }
+
+    public void executeDealer(){
+        Dealer dealer = getDealer();
+        BlackjackHand dHand = (BlackjackHand) dealer.getHand();
+        System.out.println("\n----------------------C'est au tour du dealer----------------");
+        dealer.AllVisible();
+        System.out.println("Main du dealer : " + dHand + "\nPoints : " + dHand.getPoints());
+
+        int choice = dealer.chooseMove();
+        while(choice == Dealer.HIT ){//choice == Dealer.HIT && !model.isOver()
+            //le dealer joue toujours son tour complet
+            distributeCards(dealer,true);
+            System.out.println("Dealer pioche une carte ");
+            System.out.println("Main du dealer : " + dHand);
+            System.out.println("Points : "+ dHand.getPoints() +"\n");
+            choice = dealer.chooseMove();
+        }
+        System.out.println("Le dealer reste avec " + dHand.getPoints() +"\n");
+
+    }
+
+    public void play(){
+        execute(aiPlayer);
+        execute(human);
+        executeDealer();
+    }
+
 
    
 }
