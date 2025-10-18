@@ -12,9 +12,7 @@ public class TableBlackJack {
     private Dealer dealer;
     private AIPlayer aiPlayer;
     private Player currentPlayer;
-    private int hPoints = 0;
-    private int dPoints = 0;
-    private int aiPoints = 0;
+
 
 
     public TableBlackJack(){
@@ -100,14 +98,17 @@ public class TableBlackJack {
     // 1er version : human vs croupier(dealer)
     /*
     public Player getWinner(){    
+        int hPoints = (BlackjackHand) this.getHuman().getHand().getPoints();
+        int aiPoints = (BlackjackHand) this.getAIPlayer().getHand().getPoints();
+        int dPoints = (BlackjackHand) this.getDealer().getHand().getPoints();
         
-        if(this.hPoints > 21)
+        if(hPoints > 21)
             return this.dealer;
-        if(this.dPoints > 21)
+        if(dPoints > 21)
             return this.human;
-        if(this.hPoints > this.dPoints){
+        if(hPoints > this.dPoints){
             return this.human;
-        }else if(this.dPoints > this.hPoints){
+        }else if(dPoints > hPoints){
             return this.dealer;
         }
         return null;
@@ -116,22 +117,25 @@ public class TableBlackJack {
 
     // 2eme version : human et AI vs croupier(dealer)
     public List<Player> getWinners(){
+        int hPoints = (BlackjackHand) this.getHuman().getHand().getPoints();
+        int aiPoints = (BlackjackHand) this.getAIPlayer().getHand().getPoints();
+        int dPoints = (BlackjackHand) this.getDealer().getHand().getPoints();
         List<Player> winners = new ArrayList<>();
 
-        if(this.dPoints>21){
-            if(this.hPoints<=21){
+        if(dPoints>21){
+            if(hPoints<=21){
                 winners.add(this.getHuman());
             }
-            if(this.aiPoints<=21){
+            if(aiPoints<=21){
                 winners.add(this.getAIPlayer());
             }
             return winners;
         }
-        if(this.hPoints <=21 && this.hPoints > this.dPoints){
+        if(hPoints <=21 && hPoints > dPoints){
             winners.add(this.getHuman());
         }
 
-        if(this.aiPoints <=21 && this.aiPoints > this.dPoints){
+        if(aiPoints <=21 && aiPoints > dPoints){
             winners.add(this.getAIPlayer());
         }
 
@@ -145,19 +149,19 @@ public class TableBlackJack {
         BlackjackHand dHand = (BlackjackHand) this.getDealer().getHand();
         BlackjackHand hHand = (BlackjackHand) this.getHuman().getHand();
         Blackjackhand aiHand = (BlackjackHand) this.getAIPlayer().getHand();
-        this.hPoints =  hHand.getPoints();
-        this.dPoints =  dHand.getPoints();
-        this.aiPoints = aiHand.getPoints();
+        int hPoints =  hHand.getPoints();
+        int dPoints =  dHand.getPoints();
+        int aiPoints = aiHand.getPoints();
         boolean hDone = false;
         boolean aiDone = false;
         boolean dDone = false;
-        if(this.hPoints >=21){
+        if(hPoints >=21){
             hDone = true;
         }
-        if(this.aiPoints >=21){
+        if(aiPoints >=21){
             aiDone = true;
         }
-        if(this.dPoints >=17 || dPoints >21){
+        if(dPoints >=17 || dPoints >21){
             dDone = true;
         }
         if(hDone && aiDone && dDone){
