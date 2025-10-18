@@ -34,16 +34,16 @@ public class Carte {
     }
 
     public String getFormatName(){
-        if(value.equals("♠")){
+        if(color.equals("♠")){
             return value + "S";
         }
-        else if(value.equals("♥")){
+        else if(color.equals("♥")){
             return value + "H";
         }
-        else if(value.equals("♦")){
+        else if(color.equals("♦")){
             return value + "D";
         }
-        else if(value.equals("♣")){
+        else if(color.equals("♣")){
             return value + "C";
         }
         return "back";
