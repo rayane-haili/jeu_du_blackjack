@@ -12,6 +12,10 @@ public class TableBlackJack {
     private Dealer dealer;
     private AIPlayer aiPlayer;
     private Player currentPlayer;
+    private int hPoints = 0;
+    private int dPoints = 0;
+    private int aiPoints = 0;
+
 
     public TableBlackJack(){
         this.deck = new Deck();
@@ -91,6 +95,10 @@ public class TableBlackJack {
         
     }
     
+
+
+    // 1er version : human vs croupier(dealer)
+    /*
     public Player getWinner(){    
         
         if(this.hPoints > 21)
@@ -104,14 +112,42 @@ public class TableBlackJack {
         }
         return null;
     }
+    */
+
+    // 2eme version : human et AI vs croupier(dealer)
+    public List<Player> getWinners(){
+        List<Player> winners = new ArrayList<>();
+
+        if(this.dPoints>21){
+            if(this.hPoints<=21){
+                winners.add(this.getHuman());
+            }
+            if(this.aiPoints<=21){
+                winners.add(this.getAIPlayer());
+            }
+            return winners;
+        }
+        if(this.hPoints <=21 && this.hPoints > this.dPoints){
+            winners.add(this.getHuman());
+        }
+
+        if(this.aiPoints <=21 && this.aiPoints > this.dPoints){
+            winners.add(this.getAIPlayer());
+        }
+
+        if(winners.isEmpty()){
+            winners.add(this.getDealer());
+        }
+        return winners;
+    }
 
     public boolean isOver(){ 
         BlackjackHand dHand = (BlackjackHand) this.getDealer().getHand();
         BlackjackHand hHand = (BlackjackHand) this.getHuman().getHand();
         Blackjackhand aiHand = (BlackjackHand) this.getAIPlayer().getHand();
-        int hPoints =  hHand.getPoints();
-        int dPoints =  dealerHand.getPoints();
-        int aiPoints = aiHand.getPoints();
+        this.hPoints =  hHand.getPoints();
+        this.dPoints =  dHand.getPoints();
+        this.aiPoints = aiHand.getPoints();
         boolean hDone = false;
         boolean aiDone = false;
         boolean dDone = false;
