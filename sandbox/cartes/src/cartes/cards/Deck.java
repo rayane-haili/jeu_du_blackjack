@@ -9,7 +9,7 @@ public class Deck {
         // les couleurs
         String[] colors = {"♠","♥","♦","♣"};
         //les valeurs
-        String[] values = {"2","3","4","5","6","7","8","9","10","Valet","Reine","Roi","As"};
+        String[] values = {"2","3","4","5","6","7","8","9","10","J","Q","K","AS"};
         // On remplit le paquet
         for(String color : colors){
             for(String value : values){
@@ -52,7 +52,7 @@ public class Deck {
     }
     
     //methode pour retourner le deck
-    public LinkedList<Carte> getDeck(){
+    public LinkedList<Carte> getCards(){
         return this.deck;
     }
 

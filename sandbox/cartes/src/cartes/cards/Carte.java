@@ -32,4 +32,20 @@ public class Carte {
     public boolean getIsVisible(){
         return isVisible;
     }
+
+    public String getFormatName(){
+        if(value.equals("♠")){
+            return value + "S";
+        }
+        else if(value.equals("♥")){
+            return value + "H";
+        }
+        else if(value.equals("♦")){
+            return value + "D";
+        }
+        else if(value.equals("♣")){
+            return value + "C";
+        }
+        return "back";
+    }
 }

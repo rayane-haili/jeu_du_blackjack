@@ -1,12 +1,16 @@
 package blackjack.modele;
 import java.util.*;
 
+import blackjack.modele.player.AIPlayer;
 import blackjack.modele.player.Dealer;
 import blackjack.modele.player.Human;
+import blackjack.modele.strategy.SmartStrategy;
 import cartes.cards.*;
 import cartes.players.Player;
+import util.observer.AbstractListenableModel;
+import util.observer.ModelListener;
 
-public class TableBlackJack {
+public class TableBlackJack extends AbstractListenableModel {
     private Deck deck;
     private Human human;
     private Dealer dealer;
@@ -15,7 +19,8 @@ public class TableBlackJack {
 
 
 
-    public TableBlackJack(){
+    public TableBlackJack(List<ModelListener> listener){
+        super();
         this.deck = new Deck();
         this.deck.shuffle();
         this.human = new Human("humain",new BlackjackHand());
@@ -42,12 +47,14 @@ public class TableBlackJack {
                 break;
             }
         }
+        fireChange();
         return response;
     }
 
     public boolean distributeCards(Player player,boolean visibility){
         Carte carte = deck.DrawCard();
         if(carte != null){
+           fireChange();
            player.getHand().addCard(carte,visibility);
            return true;
         }
@@ -64,6 +71,7 @@ public class TableBlackJack {
             this.getDealer().getHand().clearHand(); 
             this.deck.shuffle();
             this.currentPlayer = this.human;
+            fireChange();
         
     }
     
@@ -90,6 +98,7 @@ public class TableBlackJack {
         else{
             this.currentPlayer = this.human;
         }
+        fireChange();
         
     }
     
@@ -209,6 +218,10 @@ public class TableBlackJack {
         System.out.println("Le dealer reste avec " + dHand.getPoints() +"\n");
 
     }
+    public Deck getDeck(){
+        return this.deck;
+    }
+
 
     public void play(){
         execute(aiPlayer);
