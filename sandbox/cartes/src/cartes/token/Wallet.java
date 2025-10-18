@@ -1,22 +1,37 @@
 package cartes.token;
 
-import java.util.List;
+import java.util.*;
 
 public class Wallet {
     List<Token> wallet;
 
     public Wallet(){
-        
+        this.wallet = new ArrayList<>();
     }
 
-
-    public boolean bet(){
-
+    public boolean bet(int value){
+        int total = getSum();
+        if(value > total){
+            return false;
+        }
+        int reste = value;
+        Iterator<Token> it = wallet.iterator();
+        while (it.hasNext() && reste > 0){
+            Token t = it.next();
+            if(t.getValue()<= reste){
+                reste -= t.getValue();
+                it.remove();
+            }
+        }
+        return reste == 0 ;
     }
-
 
     public int getSum(){
-
+        int total = 0;
+        for(Token t : wallet){
+            total+= t.getValue();
+        }
+        return total;
     }
 
 

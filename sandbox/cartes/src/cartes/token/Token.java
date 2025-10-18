@@ -15,7 +15,7 @@ public class Token {
         return this.isVisible;
     }
 
-    public void setIsVisisble(boolean appearance){
+    public void setIsVisible(boolean appearance){
         this.isVisible = appearance;
     }
 }
