@@ -1,6 +1,6 @@
 
 package blackjack.vue;
 
-public class TokenStackView {
+public class TokenStackView extends  {
     
 }
