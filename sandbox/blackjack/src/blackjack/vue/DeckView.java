@@ -16,7 +16,7 @@ import cartes.cards.Deck;
 public class DeckView extends View{
     private Deck deck;
     public DeckView(TableBlackJack model){
-        super(model);
+        super(model,null);
         this.deck = this.model.getDeck();
     }
 
@@ -27,14 +27,22 @@ public class DeckView extends View{
         int x = 10;
         int y = 10;
         LinkedList<Carte> cards = deck.getCards();
+        Map<String, BufferedImage> imageCache = new HashMap<>();
         for(int i=0; i < cards.size();i++){
             String fileName = "back.png";
             BufferedImage img;
             try {
-                img = ImageIO.read(getClass().getResource("/images/" + fileName));
+                if(!imageCache.containsKey(fileName)){
+                    img = ImageIO.read(getClass().getResource("/images/" + fileName));
+                    imageCache.put(fileName,img);
+
+                } else {
+                    img = imageCache.get(fileName);
+                }
+                
                 g.drawImage(img, x, y + (i * decalage), this);
             } catch (IOException e) {
-                e.printStackTrace();
+                System.err.println("Erreur lors du chargement de l'image : " + fileName);
             }
 
 

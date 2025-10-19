@@ -7,8 +7,10 @@ import util.observer.ModelListener;
 
 public abstract class View extends JPanel implements ModelListener {
     protected TableBlackJack model;
-    public View(TableBlackJack model){
+    protected Player player;
+    public View(TableBlackJack model,Player player){
         this.model = model;
+        this.player = player;
         this.model.addModelListener(this);
     }
     @Override
