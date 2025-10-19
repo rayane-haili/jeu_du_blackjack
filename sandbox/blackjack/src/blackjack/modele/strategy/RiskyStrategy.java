@@ -1,5 +1,5 @@
 package blackjack.modele.strategy;
-import carte.players.Player;
+import cartes.players.Player;
 import blackjack.modele.BlackjackHand;
 
 public class RiskyStrategy implements AIStrategy{
@@ -9,10 +9,10 @@ public class RiskyStrategy implements AIStrategy{
         int points = hand.getPoints();
 
         if(points < 19){
-            return Player.HIT;
+            return HIT;
         }
         else{
-            return Player.STAND;
+            return STAND;
         }
     }
 

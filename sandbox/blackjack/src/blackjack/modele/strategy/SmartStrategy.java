@@ -1,5 +1,5 @@
 package blackjack.modele.strategy;
-import carte.players.Player;
+import cartes.players.Player;
 import blackjack.modele.BlackjackHand;
 
 public class SmartStrategy implements AIStrategy{
@@ -9,19 +9,19 @@ public class SmartStrategy implements AIStrategy{
         int points = hand.getPoints();
 
         if(points < 17){
-            return Player.HIT;
+            return HIT;
         }
         else if(points < 20){
             double chance = Math.random();
             if(chance < 0.3){
-                return Player.HIT;
+                return HIT;
             }
             else{
-                return Player.STAND;
+                return STAND;
             }
         }
         else{
-            return Player.STAND;
+            return STAND;
         }
     }
 }

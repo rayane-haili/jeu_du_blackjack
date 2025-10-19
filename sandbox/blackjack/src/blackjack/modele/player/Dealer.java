@@ -10,7 +10,7 @@ public class Dealer extends Player{
     
     
     public Dealer(BlackjackHand hand){
-        super("BotDealer",hand);
+        super("Dealer",hand);
     }
     public void AllVisible(){
         for(Carte carte : this.getHand().getCards()){

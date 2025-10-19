@@ -24,7 +24,7 @@ public class BlackjackHand extends Hand {
                 total += 11;
                 AsNb++;
             }
-            else if(value.equals("Valet") || value.equals("Reine") || value.equals("Roi")){
+            else if(value.equals("J") || value.equals("Q") || value.equals("K")){
                 total += 10;
             }
             else{

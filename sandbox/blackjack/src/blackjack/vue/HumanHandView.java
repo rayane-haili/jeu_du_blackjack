@@ -16,7 +16,7 @@ public class HumanHandView extends View {
     private BlackjackHand hand;
     public HumanHandView(TableBlackJack model){
       super(model);
-      this.hand = (BlackjackHand) model.getHuman().gethand();
+      this.hand = (BlackjackHand) model.getHuman().getHand();
     }
 
     @Override

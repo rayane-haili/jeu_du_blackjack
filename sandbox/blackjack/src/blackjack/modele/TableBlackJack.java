@@ -1,11 +1,9 @@
 package blackjack.modele;
 import java.util.*;
 
-import blackjack.modele.player.AIPlayer;
-import blackjack.modele.player.Dealer;
-import blackjack.modele.player.Human;
-import blackjack.modele.strategy.SmartStrategy;
+import blackjack.modele.player.*;
 import cartes.cards.*;
+import blackjack.modele.strategy.*;
 import cartes.players.Player;
 import util.observer.AbstractListenableModel;
 import util.observer.ModelListener;
@@ -125,10 +123,10 @@ public class TableBlackJack extends AbstractListenableModel {
     */
 
     // 2eme version : human et AI vs croupier(dealer)
-    public List<Player> getWinners(){
-        int hPoints = (BlackjackHand) this.getHuman().getHand().getPoints();
-        int aiPoints = (BlackjackHand) this.getAIPlayer().getHand().getPoints();
-        int dPoints = (BlackjackHand) this.getDealer().getHand().getPoints();
+    /*public List<Player> getWinners(){
+        int hPoints = ((BlackjackHand) this.getHuman().getHand()).getPoints();
+        int aiPoints = ((BlackjackHand) this.getAIPlayer().getHand()).getPoints();
+        int dPoints = ((BlackjackHand) this.getDealer().getHand()).getPoints();
         List<Player> winners = new ArrayList<>();
 
         if(dPoints>21){
@@ -152,12 +150,43 @@ public class TableBlackJack extends AbstractListenableModel {
             winners.add(this.getDealer());
         }
         return winners;
+    }*/
+
+    public Map<Player, String> getWinners() {
+        int dPoints = ((BlackjackHand) dealer.getHand()).getPoints();
+        Map<Player,String> res = new LinkedHashMap<>();
+        // liste des joueurs sauf le dealer
+        List<Player> players = Arrays.asList(human, aiPlayer);
+        for (Player player: players) {
+            int pPoints = ((BlackjackHand) player.getHand()).getPoints();
+            String status;
+            if (pPoints > 21) {
+                status = "perdu"; 
+            } 
+            else if (dPoints > 21) {
+                status = "gagné"; // dealer a perdu
+            } 
+            else if (pPoints > dPoints) {
+                status = "gagné";
+            } 
+            else if (pPoints == dPoints) {
+                status = "égalité";
+            } 
+            else {
+                status = "perdu";
+            }
+            res.put(player, status);
+        }
+        res.put(dealer, "dealer");
+        return res;
     }
+    
+    
 
     public boolean isOver(){ 
         BlackjackHand dHand = (BlackjackHand) this.getDealer().getHand();
         BlackjackHand hHand = (BlackjackHand) this.getHuman().getHand();
-        Blackjackhand aiHand = (BlackjackHand) this.getAIPlayer().getHand();
+        BlackjackHand aiHand = (BlackjackHand) this.getAIPlayer().getHand();
         int hPoints =  hHand.getPoints();
         int dPoints =  dHand.getPoints();
         int aiPoints = aiHand.getPoints();
@@ -182,18 +211,23 @@ public class TableBlackJack extends AbstractListenableModel {
     public void execute(Player player){
         BlackjackHand hand = (BlackjackHand) player.getHand();
         System.out.println("\n----------------------C'est au tour de " + player.getName() + "------------------");
+        if(hand.getPoints()==21){
+            System.out.println(player.getName() + " a un BlackJack !");
+            return;
+        }
+
         while(true){
             int choice = player.chooseMove();
             
-            if(choice == Player.HIT){
+            if(choice == 1){
                 distributeCards(player,true);
                 System.out.println(player.getName() + " pioche une carte");
                 System.out.println("Nouvelle main : " + hand);
                 System.out.println("Points : " + hand.getPoints());        
             }
-            else{
-            System.out.println(player.getName() + " reste avec " + hand.getPoints() + "points");
-            break;
+            else if(choice == 2){
+                System.out.println(player.getName() + " reste avec " + hand.getPoints() + "points");
+                break;
             }
             if(hand.getPoints() >= 21) break; //le joueur arrete de piocher
         }

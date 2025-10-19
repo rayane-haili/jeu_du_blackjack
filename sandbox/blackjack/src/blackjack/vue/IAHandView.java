@@ -17,7 +17,7 @@ public class IAHandView extends View {
     private BlackjackHand hand;
     public IAHandView(TableBlackJack model){
       super(model);
-      this.hand = (BlackjackHand) model.getAIPlayer().gethand();
+      this.hand = (BlackjackHand) model.getAIPlayer().getHand();
     }
 
     @Override
