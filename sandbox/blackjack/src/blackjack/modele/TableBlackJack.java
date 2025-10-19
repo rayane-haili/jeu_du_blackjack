@@ -123,7 +123,7 @@ public class TableBlackJack extends AbstractListenableModel {
     */
 
     // 2eme version : human et AI vs croupier(dealer)
-    /*public List<Player> getWinners(){
+    public List<Player> getWinners(){
         int hPoints = ((BlackjackHand) this.getHuman().getHand()).getPoints();
         int aiPoints = ((BlackjackHand) this.getAIPlayer().getHand()).getPoints();
         int dPoints = ((BlackjackHand) this.getDealer().getHand()).getPoints();
@@ -146,40 +146,16 @@ public class TableBlackJack extends AbstractListenableModel {
             winners.add(this.getAIPlayer());
         }
 
-        if(winners.isEmpty()){
+        if(dPoints <= 21 && winners.isEmpty() ) {
             winners.add(this.getDealer());
         }
-        return winners;
-    }*/
-
-    public Map<Player, String> getWinners() {
-        int dPoints = ((BlackjackHand) dealer.getHand()).getPoints();
-        Map<Player,String> res = new LinkedHashMap<>();
-        // liste des joueurs sauf le dealer
-        List<Player> players = Arrays.asList(human, aiPlayer);
-        for (Player player: players) {
-            int pPoints = ((BlackjackHand) player.getHand()).getPoints();
-            String status;
-            if (pPoints > 21) {
-                status = "perdu"; 
-            } 
-            else if (dPoints > 21) {
-                status = "gagné"; // dealer a perdu
-            } 
-            else if (pPoints > dPoints) {
-                status = "gagné";
-            } 
-            else if (pPoints == dPoints) {
-                status = "égalité";
-            } 
-            else {
-                status = "perdu";
-            }
-            res.put(player, status);
+        if (!winners.isEmpty()) {
+            return winners;
         }
-        res.put(dealer, "dealer");
-        return res;
+        return null;
     }
+
+
     
     
 

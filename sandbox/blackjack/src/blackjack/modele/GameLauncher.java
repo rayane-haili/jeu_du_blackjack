@@ -26,15 +26,36 @@ public class GameLauncher {
             model.play();         
             System.out.println("-----------------------------------------------");
            
-            Map<Player, String> res = model.getWinners();
-            for(Map.Entry<Player, String> entry : res.entrySet()){
-                Player player = entry.getKey();
-                String status = entry.getValue();
-                if(status.equals("dealer")){
-                    continue;
-                } 
-                System.out.println(player.getName() + " a " + status + " contre le dealer");
-            }
+            List<Player> winners = model.getWinners();
+            if(winners != null){
+                for(Player p : winners){
+                    String name = p.getName();
+                    int score = ((BlackjackHand) p.getHand()).getPoints();
+                    System.out.println(name + " a gagné avec : " + score + " points !");
+
+                }
+                if(!winners.contains(model.getHuman())){
+                     if(humanHand.getPoints() == dealerHand.getPoints() && humanHand.getPoints() <= 21){
+                        System.out.println("Egalité entre human et dealer !");
+                    } else {
+                        System.out.println("Human a perdu !");
+                    }
+                }
+
+                if(!winners.contains(model.getAIPlayer())){
+                    if(aiHand.getPoints() == dealerHand.getPoints() && aiHand.getPoints() <= 21){
+                        System.out.println("Egalité entre IA et dealer !");
+                    }else {
+                        System.out.println("IA a perdu !");
+                    }
+                    
+                }
+                
+           }
+           else {
+                System.out.println("Aucun n'a gagné !!!");
+           }
+
             
 
             System.out.println("Refaire une partie ? O/N");
