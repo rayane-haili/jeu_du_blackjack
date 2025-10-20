@@ -2,14 +2,15 @@ package blackjack.modele.player;
 import blackjack.modele.strategy.AIStrategy;
 import blackjack.modele.BlackjackHand;
 import cartes.players.Player;
-import java.util.Scanner;
+import cartes.token.Wallet;
+
 
 public class AIPlayer extends Player{
     private AIStrategy strategy;
     public boolean stood = false;
 
     public AIPlayer(String name, BlackjackHand hand , AIStrategy strategy){
-        super(name, hand);
+        super(name, hand,new Wallet());
         this.strategy = strategy;
     }
 

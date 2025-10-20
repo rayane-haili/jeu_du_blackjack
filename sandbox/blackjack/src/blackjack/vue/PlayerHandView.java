@@ -1,20 +1,21 @@
 package blackjack.vue;
 
 import java.io.IOException;
-import java.util.LinkedList;
+import java.util.*;
 
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
-
+import java.awt.*;
 import blackjack.modele.BlackjackHand;
 import blackjack.modele.TableBlackJack;
 import blackjack.vue.View;
 import cartes.cards.Carte;
-import util.observer.ModelListener;
+import cartes.players.Player;
+import blackjack.util.observer.ModelListener;
 
 public class PlayerHandView extends View {
     private BlackjackHand hand;
-    public HumanHandView(TableBlackJack model,Player player){
+    public  HumanHandView(TableBlackJack model,Player player){
       super(model,player);
       this.hand = (BlackjackHand) player.getHand();
     }
@@ -28,10 +29,11 @@ public class PlayerHandView extends View {
         ArrayList<Carte> cards = hand.getCards();
         Map<String, BufferedImage> imageCache = new HashMap<>();
         for(int i=0; i < cards.size();i++){
+            String fileName;
             if(cards.get(i).getIsVisible() == false){
-                String fileName = "back.png";
+                fileName = "back.png";
             } else {
-                String fileName = cards.get(i).getFormatName()+".png";
+                fileName = cards.get(i).getFormatName()+".png";
             }
             BufferedImage img;
             try {

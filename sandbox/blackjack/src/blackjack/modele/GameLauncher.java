@@ -4,13 +4,13 @@ import java.util.*;
 
 import blackjack.modele.player.*;
 import cartes.players.Player;
-import util.observer.*;
+import blackjack.util.observer.*;
 
 public class GameLauncher {
    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         char reponse;
-        TableBlackJack model = new TableBlackJack();
+        TableBlackJack model = new TableBlackJack(null);
         System.out.println("Bienvenue au jeu de BlackJack\n");
         do {
             model.reboot();

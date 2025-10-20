@@ -7,6 +7,7 @@ public class Wallet {
 
     public Wallet(){
         this.wallet = new ArrayList<>();
+        this.getTokens();
     }
 
     public boolean bet(int value){
@@ -47,25 +48,16 @@ public class Wallet {
         return this.wallet;
     }
 
-    public boolean giveToken(int sum){
-        if(sum <= 0){
-            return false;
-        }
-        Random random = new Random();
-        int[] tokens = {1, 1, 1, 2, 2, 2, 5, 5, 5,10,10,10};  
-        int totalSum = 0;  
+    public void giveToken(){
+        this.addToken(new Token(1,true));
+        this.addToken(new Token(2, true));
+        this.addToken(new Token(3, true));
+        this.addToken(new Token(5, true));
+        this.addToken(new Token(10, true));
 
-        while(totalSum < sum) {
-            int tokenIndex = random.nextInt(tokens.length); 
-            int tokenValue = tokens[tokenIndex];
-            if((totalSum + tokenValue)<= sum){
-                totalSum += tokenValue;  
-                this.addToken(new Token(tokenValue, true)); 
-            }
-             
-        }
-        return true;
-    }
+        
 
     
+    }
+
 }

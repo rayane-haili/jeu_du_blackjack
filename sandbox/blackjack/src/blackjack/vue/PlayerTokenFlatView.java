@@ -1,6 +1,10 @@
 
 package blackjack.vue;
 
+import blackjack.modele.TableBlackJack;
+import cartes.players.Player;
+import cartes.token.Wallet;
+
 public class PlayerTokenFlatView extends View {
     private Wallet wallet;
     public PlayerTokenFlatView(TableBlackJack model,Player player){

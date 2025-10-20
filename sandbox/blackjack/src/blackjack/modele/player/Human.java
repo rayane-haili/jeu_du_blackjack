@@ -1,13 +1,15 @@
 package blackjack.modele.player;
 import blackjack.modele.BlackjackHand;
 import cartes.players.Player;
+import cartes.token.Wallet;
+
 import java.util.Scanner;
 
 public class Human extends Player{
     public static final int HIT = 1;
     public static final int STAND = 2;
     public Human(String name, BlackjackHand hand){
-        super(name,hand);
+        super(name,hand,new Wallet());
     }
 
     @Override

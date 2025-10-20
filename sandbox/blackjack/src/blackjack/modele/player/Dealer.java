@@ -3,6 +3,7 @@ package blackjack.modele.player;
 import blackjack.modele.BlackjackHand;
 import cartes.cards.Carte;
 import cartes.players.Player;
+import cartes.token.Wallet;
 
 public class Dealer extends Player{
     public static final int HIT = 1;
@@ -10,7 +11,7 @@ public class Dealer extends Player{
     
     
     public Dealer(BlackjackHand hand){
-        super("Dealer",hand);
+        super("Dealer",hand,new Wallet());
     }
     public void AllVisible(){
         for(Carte carte : this.getHand().getCards()){

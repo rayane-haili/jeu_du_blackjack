@@ -5,8 +5,8 @@ import blackjack.modele.player.*;
 import cartes.cards.*;
 import blackjack.modele.strategy.*;
 import cartes.players.Player;
-import util.observer.AbstractListenableModel;
-import util.observer.ModelListener;
+import blackjack.util.observer.AbstractListenableModel;
+import blackjack.util.observer.ModelListener;
 
 public class TableBlackJack extends AbstractListenableModel {
     private Deck deck;
@@ -17,7 +17,7 @@ public class TableBlackJack extends AbstractListenableModel {
 
 
 
-    public TableBlackJack(List<ModelListener> listener){
+    public TableBlackJack(){
         super();
         this.deck = new Deck();
         this.deck.shuffle();

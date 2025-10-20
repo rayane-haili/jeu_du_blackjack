@@ -5,7 +5,9 @@ import javax.swing.JPanel;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
 
 import blackjack.modele.TableBlackJack;
 import blackjack.util.observer.ModelListener;

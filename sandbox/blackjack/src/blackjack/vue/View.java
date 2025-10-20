@@ -3,7 +3,8 @@ package blackjack.vue;
 import javax.swing.JPanel;
 
 import blackjack.modele.TableBlackJack;
-import util.observer.ModelListener;
+import cartes.players.Player;
+import blackjack.util.observer.ModelListener;
 
 public abstract class View extends JPanel implements ModelListener {
     protected TableBlackJack model;

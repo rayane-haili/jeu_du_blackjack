@@ -5,7 +5,7 @@ import cartes.token.Wallet;
 public abstract class Player {
     String name;
     Hand hand;
-    Wallet wallet;
+    public Wallet wallet;
 
     //constructeur 
     public Player(String name, Hand hand,Wallet wallet){
