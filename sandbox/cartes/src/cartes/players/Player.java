@@ -1,5 +1,6 @@
 package cartes.players;
 import cartes.cards.*;
+import cartes.token.Wallet;
 
 public abstract class Player {
     String name;

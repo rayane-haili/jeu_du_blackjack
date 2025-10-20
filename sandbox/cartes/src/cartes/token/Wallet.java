@@ -52,7 +52,7 @@ public class Wallet {
             return false;
         }
         Random random = new Random();
-        int[] tokens = {1, 1, 1, 2, 2, 2, 5, 5, 5,10,10,10,20,20,20};  
+        int[] tokens = {1, 1, 1, 2, 2, 2, 5, 5, 5,10,10,10};  
         int totalSum = 0;  
 
         while(totalSum < sum) {

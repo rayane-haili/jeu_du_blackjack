@@ -28,8 +28,23 @@ public class PlayerTokenStackView extends View {
         int charWidth = 10;  
         int tokenValueLength = 3;
         for (Token token : tokens) {
+            Switch(token.getValue()){
+                case 1:
+                    g.setColor(Color.ORANGE);
+                    break;
+                case 2:
+                    g.setColor(Color.BLUE);
+                    break;
+                case 5:
+                    g.setColor(Color.RED);
+                    break;
+                case 10:
+                    g.setColor(Color.GREEN);
+                    break;
+                default:
+                    g.setColor(Color.GRAY);
+            }
             
-            g.setColor(Color.ORANGE); // a modifier 
             g.fillOval(xPos, yPos, radius * 2, radius * 2);  
             g.setColor(Color.BLACK);
             String tokenValue = token.toString();
