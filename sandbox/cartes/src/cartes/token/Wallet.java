@@ -4,6 +4,7 @@ import java.util.*;
 
 public class Wallet {
     List<Token> wallet;
+    
 
     public Wallet(){
         this.wallet = new ArrayList<>();

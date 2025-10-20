@@ -5,13 +5,17 @@ import cartes.token.Wallet;
 public abstract class Player {
     String name;
     Hand hand;
-    public Wallet wallet;
+    Wallet wallet;
+    Wallet betWallet;
+
 
     //constructeur 
     public Player(String name, Hand hand,Wallet wallet){
         this.name = name;
         this.hand = hand;
         this.wallet = wallet;
+        this.betWallet = new Wallet();
+
     }
 
     //methode abstraite a redefinir dans les sous classes

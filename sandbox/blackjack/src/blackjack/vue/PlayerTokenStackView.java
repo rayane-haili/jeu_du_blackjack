@@ -1,8 +1,5 @@
 
 package blackjack.vue;
-
-package blackjack.vue;
-
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
@@ -19,10 +16,12 @@ public class PlayerTokenStackView extends View {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         List<Token> tokens = this.wallet.getTokens();
-        int xPos = 50;
-        int yPos = 50;  
         int radius = 40;  
         int spacing = 10;  
+        int totalWidth = tokens.size() * (radius * 2 + spacing);
+        int xPos = (getWidth() - totalWidth) / 2; 
+        int yPos = getHeight() - (radius * 2) - 30; 
+        
     
         g.setFont(new Font("Arial", Font.BOLD, 20));
         int charWidth = 10;  
