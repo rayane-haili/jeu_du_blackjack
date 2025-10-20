@@ -18,4 +18,8 @@ public class Token {
     public void setIsVisible(boolean appearance){
         this.isVisible = appearance;
     }
+
+    public String toString(){
+        return this.value + "K";
+    }
 }

@@ -42,5 +42,30 @@ public class Wallet {
     public void removeToken(Token t){
         this.wallet.remove(t);
     }
+
+    public List<Token> getTokens(){
+        return this.wallet;
+    }
+
+    public boolean giveToken(int sum){
+        if(sum <= 0){
+            return false;
+        }
+        Random random = new Random();
+        int[] tokens = {1, 1, 1, 2, 2, 2, 5, 5, 5,10,10,10,20,20,20};  
+        int totalSum = 0;  
+
+        while(totalSum < sum) {
+            int tokenIndex = random.nextInt(tokens.length); 
+            int tokenValue = tokens[tokenIndex];
+            if((totalSum + tokenValue)<= sum){
+                totalSum += tokenValue;  
+                this.addToken(new Token(tokenValue, true)); 
+            }
+             
+        }
+        return true;
+    }
+
     
 }

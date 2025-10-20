@@ -1,14 +1,16 @@
 package cartes.players;
-import cartes.cards.Hand;
+import cartes.cards.*;
 
 public abstract class Player {
     String name;
     Hand hand;
+    Wallet wallet;
 
     //constructeur 
-    public Player(String name, Hand hand){
+    public Player(String name, Hand hand,Wallet wallet){
         this.name = name;
         this.hand = hand;
+        this.wallet = wallet;
     }
 
     //methode abstraite a redefinir dans les sous classes
@@ -21,6 +23,10 @@ public abstract class Player {
 
     public Hand getHand(){
         return this.hand;
+    }
+
+    public Wallet getWallet(){
+        return this.wallet;
     }
 
     @Override
