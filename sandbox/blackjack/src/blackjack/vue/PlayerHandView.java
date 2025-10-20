@@ -28,7 +28,11 @@ public class PlayerHandView extends View {
         ArrayList<Carte> cards = hand.getCards();
         Map<String, BufferedImage> imageCache = new HashMap<>();
         for(int i=0; i < cards.size();i++){
-            String fileName = cards.get(i).getFormatName()+".png";
+            if(cards.get(i).getIsVisible() == false){
+                String fileName = "back.png";
+            } else {
+                String fileName = cards.get(i).getFormatName()+".png";
+            }
             BufferedImage img;
             try {
                 if(!imageCache.containsKey(fileName)){
