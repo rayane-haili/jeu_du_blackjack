@@ -8,7 +8,7 @@ public class Wallet {
 
     public Wallet(){
         this.wallet = new ArrayList<>();
-        this.getTokens();
+        this.giveToken();
     }
 
     public boolean bet(int value){

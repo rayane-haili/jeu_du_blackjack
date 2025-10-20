@@ -1,26 +1,28 @@
-
 package blackjack.vue;
+
 import javax.swing.*;
 import java.awt.*;
+import blackjack.modele.*;
 
 public class Gui extends JFrame {
     TableBlackJack model;
-    PlayerHandView hanHuman;
     public Gui() {
         super("BlackJack");
-        JLabel background = new JLabel();
-        background.setBackground(new Color(0, 102, 51));
-        background.setOpaque(true);
         this.model = new TableBlackJack();
-        handHuman = new PlayerHandView(model,model.getHuman());
-        add(handHuman);
-        setContentPane(background);
-        setSize(1440, 750);
+        Color tableGreen = new Color(0, 70, 0);
+        JPanel mainPanel = new JPanel();
+        mainPanel.setBackground(tableGreen);
+        mainPanel.setLayout(null); // pour la prochaine fois quand on aura fint les vues
+        setContentPane(mainPanel);
+
+        
+        setSize(1000, 700); 
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(true);
     }
 
     public static void main(String[] args) {
-        new Gui();
+        SwingUtilities.invokeLater(Gui::new);
     }
 }

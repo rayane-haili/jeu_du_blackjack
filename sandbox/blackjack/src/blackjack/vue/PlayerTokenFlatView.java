@@ -1,7 +1,11 @@
 package blackjack.vue;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import cartes.token.*;
+import cartes.players.*;
+import blackjack.modele.*;
 
 public class PlayerTokenFlatView extends View {
     private Wallet betWallet;
@@ -22,8 +26,6 @@ public class PlayerTokenFlatView extends View {
         int totalWidth = tokens.size() * (radius * 2 + spacing);
         int xPos = (getWidth() - totalWidth) / 2; 
         int yPos = getHeight() - (radius * 4) - 50; 
-
-        g.setFont(new Font("Arial", Font.BOLD, 20));
 
         g.setFont(new Font("Arial", Font.BOLD, 20));
         int charWidth = 10;  

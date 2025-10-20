@@ -1,8 +1,12 @@
 
 package blackjack.vue;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import cartes.token.*;
+import cartes.players.*;
+import blackjack.modele.*;
 
 public class PlayerTokenStackView extends View {
     private Wallet wallet;

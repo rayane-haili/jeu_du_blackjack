@@ -1,12 +1,12 @@
 package blackjack.modele;
+
 import java.util.*;
 
 import blackjack.modele.player.*;
 import cartes.cards.*;
 import blackjack.modele.strategy.*;
 import cartes.players.Player;
-import blackjack.util.observer.AbstractListenableModel;
-import blackjack.util.observer.ModelListener;
+import blackjack.util.observer.*;
 
 public class TableBlackJack extends AbstractListenableModel {
     private Deck deck;

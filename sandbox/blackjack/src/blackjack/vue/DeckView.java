@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Map;
+import java.awt.image.BufferedImage;
 
 import blackjack.modele.TableBlackJack;
 import blackjack.util.observer.ModelListener;
@@ -23,11 +24,18 @@ public class DeckView extends View{
     }
 
     @Override
+    public Dimension getPreferredSize() {
+        return new Dimension(300, 200);
+    }
+
+    @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
-        int decalage = 2;
+        int decalage = 1;
         int x = 10;
         int y = 10;
+        int cardWidth = 100;   
+        int cardHeight = 145;  
         LinkedList<Carte> cards = deck.getCards();
         Map<String, BufferedImage> imageCache = new HashMap<>();
         for(int i=0; i < cards.size();i++){
@@ -41,8 +49,10 @@ public class DeckView extends View{
                 } else {
                     img = imageCache.get(fileName);
                 }
-                
-                g.drawImage(img, x, y + (i * decalage), this);
+                Image scaledImg = img.getScaledInstance(cardWidth, cardHeight, Image.SCALE_SMOOTH);
+                g.drawImage(scaledImg, x, y, this);
+                x += 1;
+                y += 1;
             } catch (IOException e) {
                 System.err.println("Erreur lors du chargement de l'image : " + fileName);
             }

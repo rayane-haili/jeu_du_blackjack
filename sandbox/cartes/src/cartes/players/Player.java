@@ -25,6 +25,9 @@ public abstract class Player {
     public String getName(){
         return this.name;
     }
+    public Wallet getBetWallet(){
+        return this.betWallet;
+    }
 
     public Hand getHand(){
         return this.hand;
@@ -38,4 +41,6 @@ public abstract class Player {
     public String toString(){
         return "Joueur : "+this.name +",main : "+ hand.toString();
     }
+
+
 }
