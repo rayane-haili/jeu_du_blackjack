@@ -13,10 +13,12 @@ public class PlayerTokenFlatView extends View {
     public PlayerTokenFlatView(TableBlackJack model, Player player){
         super(model, player);
         this.betWallet = player.getBetWallet();
+        setSize(getPreferredSize());
     }
 
     @Override
     protected void paintComponent(Graphics g){
+        setBackground(new Color(0, 20, 0));
         super.paintComponent(g);
         List<Token> tokens = betWallet.getTokens();
         if (tokens == null || tokens.isEmpty()) return;
@@ -31,7 +33,7 @@ public class PlayerTokenFlatView extends View {
         int charWidth = 10;  
         int tokenValueLength = 3;
         for (Token token : tokens) {
-            Switch(token.getValue()){
+            switch(token.getValue()){
                 case 1:
                     g.setColor(Color.ORANGE);
                     break;

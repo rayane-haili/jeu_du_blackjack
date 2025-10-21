@@ -18,14 +18,17 @@ public class PlayerHandView extends View {
     public  PlayerHandView(TableBlackJack model,Player player){
       super(model,player);
       this.hand = (BlackjackHand) player.getHand();
+      setSize(getPreferredSize());
     }
     @Override
     public Dimension getPreferredSize() {
         return new Dimension(600, 200);
     }
 
+
     @Override
     public void paintComponent(Graphics g){
+        setBackground(new Color(0, 10, 0));
         super.paintComponent(g);
         int decalage = 4;
         int x = 10;

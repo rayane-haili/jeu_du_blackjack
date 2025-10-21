@@ -14,10 +14,12 @@ public class PlayerTokenStackView extends View {
     public PlayerTokenStackView(TableBlackJack model, Player player) {
         super(model, player);
         this.wallet = player.getWallet();
+        setSize(getPreferredSize());
     }
 
     @Override
     public void paintComponent(Graphics g) {
+        setBackground(new Color(0, 30, 0));
         super.paintComponent(g);
         List<Token> tokens = this.wallet.getTokens();
         int radius = 40;  
@@ -31,7 +33,7 @@ public class PlayerTokenStackView extends View {
         int charWidth = 10;  
         int tokenValueLength = 3;
         for (Token token : tokens) {
-            Switch(token.getValue()){
+            switch(token.getValue()){
                 case 1:
                     g.setColor(Color.ORANGE);
                     break;

@@ -21,6 +21,7 @@ public class DeckView extends View{
     public DeckView(TableBlackJack model){
         super(model,null);
         this.deck = this.model.getDeck();
+        setSize(getPreferredSize());
     }
 
     @Override
@@ -30,6 +31,7 @@ public class DeckView extends View{
 
     @Override
     public void paintComponent(Graphics g){
+        setBackground(new Color(0, 100, 0));
         super.paintComponent(g);
         int decalage = 1;
         int x = 10;

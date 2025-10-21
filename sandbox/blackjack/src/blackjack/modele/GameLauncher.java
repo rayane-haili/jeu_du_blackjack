@@ -11,7 +11,7 @@ public class GameLauncher {
    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         char reponse;
-        TableBlackJack model = new TableBlackJack(null);
+        TableBlackJack model = new TableBlackJack();
         System.out.println("Bienvenue au jeu de BlackJack\n");
         do {
             model.reboot();
