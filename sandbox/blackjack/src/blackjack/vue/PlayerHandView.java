@@ -22,7 +22,7 @@ public class PlayerHandView extends View {
     }
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(600, 200);
+        return new Dimension(650, 250);
     }
 
 
@@ -33,8 +33,8 @@ public class PlayerHandView extends View {
         int decalage = 4;
         int x = 10;
         int y = 10;
-        int cardWidth = 100;   
-        int cardHeight = 145;  
+        int cardWidth = 145;   
+        int cardHeight = 190;  
         ArrayList<Carte> cards = hand.getCards();
         Map<String, BufferedImage> imageCache = new HashMap<>();
         for(int i=0; i < cards.size();i++){

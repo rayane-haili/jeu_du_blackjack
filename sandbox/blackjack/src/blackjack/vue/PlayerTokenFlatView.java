@@ -15,6 +15,10 @@ public class PlayerTokenFlatView extends View {
         this.betWallet = player.getBetWallet();
         setSize(getPreferredSize());
     }
+    @Override
+    public Dimension getPreferredSize() {
+        return new Dimension(500, 100);
+    }
 
     @Override
     protected void paintComponent(Graphics g){

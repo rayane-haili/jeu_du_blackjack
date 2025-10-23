@@ -16,6 +16,11 @@ public class PlayerTokenStackView extends View {
         this.wallet = player.getWallet();
         setSize(getPreferredSize());
     }
+    @Override
+    public Dimension getPreferredSize() {
+        return new Dimension(500, 100);
+    }
+
 
     @Override
     public void paintComponent(Graphics g) {
@@ -25,8 +30,8 @@ public class PlayerTokenStackView extends View {
         int radius = 40;  
         int spacing = 10;  
         int totalWidth = tokens.size() * (radius * 2 + spacing);
-        int xPos = (getWidth() - totalWidth) / 2; 
-        int yPos = getHeight() - (radius * 2) - 30; 
+        int xPos = 10;//(getWidth() - totalWidth) / 2; 
+        int yPos = 10;//getHeight() - (radius * 2) - 30; 
         
     
         g.setFont(new Font("Arial", Font.BOLD, 20));

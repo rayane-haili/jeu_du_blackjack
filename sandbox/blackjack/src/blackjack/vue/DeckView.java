@@ -26,7 +26,7 @@ public class DeckView extends View{
 
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(300, 200);
+        return new Dimension(300, 300);
     }
 
     @Override
@@ -36,8 +36,8 @@ public class DeckView extends View{
         int decalage = 1;
         int x = 10;
         int y = 10;
-        int cardWidth = 100;   
-        int cardHeight = 145;  
+        int cardWidth = 145;   
+        int cardHeight = 190;  
         LinkedList<Carte> cards = deck.getCards();
         Map<String, BufferedImage> imageCache = new HashMap<>();
         for(int i=0; i < cards.size();i++){
