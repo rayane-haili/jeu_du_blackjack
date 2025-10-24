@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import blackjack.modele.*;
 import cartes.players.*;
+import blackjack.controleur.*;
 
 public class Gui extends JFrame {
     TableBlackJack model;
@@ -18,7 +19,7 @@ public class Gui extends JFrame {
     PlayerHandView iaView;
     PlayerTokenStackView iaStackView;
     PlayerTokenFlatView iaFlatView;
-
+    ButtonController buttonController;
     PlayerTokenStackView dealerStackView;
     
     public Gui() {
@@ -42,7 +43,6 @@ public class Gui extends JFrame {
                 try {
                     initializeComponents();
                     setupMainPanel();
-                    setMinimumSize(new Dimension(1200, 950));
                     setExtendedState(JFrame.MAXIMIZED_BOTH);
                     setLocationRelativeTo(null);
                     setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -56,20 +56,23 @@ public class Gui extends JFrame {
     }
 
     private void initializeComponents() {
+        // Initialisation des boutons
         this.hitButton = new JButton("Hit");
         this.standButton = new JButton("Stand");
-        
+
+        // Initialisation des vues
         this.humanView = new PlayerHandView(model, model.getHuman());
         this.dealerView = new PlayerHandView(model, model.getDealer());
         this.iaView = new PlayerHandView(model, model.getAIPlayer());
-
         this.deckView = new DeckView(model);
         this.humanStackView = new PlayerTokenStackView(model, model.getHuman());
         this.humanFlatView = new PlayerTokenFlatView(model, model.getHuman());
-
         this.dealerStackView = new PlayerTokenStackView(model, model.getDealer());
         this.iaStackView = new PlayerTokenStackView(model, model.getAIPlayer());
         this.iaFlatView = new PlayerTokenFlatView(model, model.getAIPlayer());
+
+        // Ajout du contrôleur ici pour lier les boutons
+        this.buttonController = new ButtonController(this, model);
     }
 
     private void setupMainPanel() {
@@ -122,7 +125,17 @@ public class Gui extends JFrame {
 
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
+        mainPanel.setMinimumSize(new Dimension(800, 600));
+
         setContentPane(mainPanel);
+    }
+
+    public JButton getHitButton() {
+        return this.hitButton;
+    }
+
+    public JButton getStandButton() {
+        return this.standButton;
     }
 
     public static void main(String[] args) {
