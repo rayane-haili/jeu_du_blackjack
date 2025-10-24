@@ -20,7 +20,7 @@ public class BlackjackHand extends Hand {
         for(Carte card : this.getCards()){
             if(!card.getIsVisible()) continue;
             String value = card.getValue();
-            if(value.equals("As")){
+            if(value.equals("AS")){
                 total += 11;
                 AsNb++;
             }
