@@ -20,18 +20,45 @@ public class Gui extends JFrame {
     PlayerTokenFlatView iaFlatView;
 
     PlayerTokenStackView dealerStackView;
+    
     public Gui() {
-
         super("BlackJack");
+        initializeAsync();
+    }
+
+    private void initializeAsync() {
+        setVisible(false);
+        
+        SwingWorker<Void, Void> worker = new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                model = new TableBlackJack();
+                model.distributeTwoCards();
+                return null;
+            }
+            
+            @Override
+            protected void done() {
+                try {
+                    initializeComponents();
+                    setupMainPanel();
+                    
+                    setExtendedState(JFrame.MAXIMIZED_BOTH);
+                    setLocationRelativeTo(null);
+                    setDefaultCloseOperation(EXIT_ON_CLOSE);
+                    setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        };
+        worker.execute();
+    }
+
+    private void initializeComponents() {
         this.hitButton = new JButton("Hit");
         this.standButton = new JButton("Stand");
-        JPanel buttonPanel = new JPanel(); 
-        buttonPanel.setLayout(new FlowLayout()); 
-        buttonPanel.add(hitButton);
-        buttonPanel.add(standButton);
-        this.model = new TableBlackJack();
-        this.model.distributeTwoCards();
-
+        
         this.humanView = new PlayerHandView(model, model.getHuman());
         this.dealerView = new PlayerHandView(model, model.getDealer());
         this.iaView = new PlayerHandView(model, model.getAIPlayer());
@@ -41,86 +68,68 @@ public class Gui extends JFrame {
         this.humanFlatView = new PlayerTokenFlatView(model, model.getHuman());
 
         this.dealerStackView = new PlayerTokenStackView(model, model.getDealer());
-        setExtendedState(JFrame.MAXIMIZED_BOTH);
-
         this.iaStackView = new PlayerTokenStackView(model, model.getAIPlayer());
         this.iaFlatView = new PlayerTokenFlatView(model, model.getAIPlayer());
+    }
 
+    private void setupMainPanel() {
         Color tableGreen = new Color(0, 70, 0);
-        JPanel mainPanel = new JPanel();
+        JPanel mainPanel = new JPanel(new BorderLayout());
         mainPanel.setBackground(tableGreen);
 
-        // Utilisation du GridBagLayout
-        mainPanel.setLayout(new GridBagLayout());
-        GridBagConstraints gbc = new GridBagConstraints();
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.setOpaque(false);
+        topPanel.add(dealerView, BorderLayout.CENTER);
+        
+        JPanel topRightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        topRightPanel.setOpaque(false);
+        topRightPanel.add(dealerStackView);
+        topRightPanel.add(deckView);
+        topPanel.add(topRightPanel, BorderLayout.EAST);
+        
+        mainPanel.add(topPanel, BorderLayout.NORTH);
 
-        // Ajout de dealerView en haut (ligne 0, colonne 0)
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.anchor = GridBagConstraints.NORTH;
-        mainPanel.add(this.dealerView, gbc);
+        JPanel centerPanel = new JPanel();
+        centerPanel.setOpaque(false);
+        centerPanel.setPreferredSize(new Dimension(100, 200));
+        mainPanel.add(centerPanel, BorderLayout.CENTER);
 
-        // les boutons
-        gbc.gridx = 2;
-        gbc.gridy = 3;
-        gbc.anchor = GridBagConstraints.SOUTHEAST;
-        mainPanel.add(buttonPanel, gbc);
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.setOpaque(false);
 
-        // Jeton du dealer stack
-        gbc.gridx = 1;
-        gbc.gridy = 0;
-        gbc.anchor = GridBagConstraints.NORTH;
-        mainPanel.add(this.dealerStackView, gbc);
+        JPanel leftPanel = new JPanel();
+        leftPanel.setOpaque(false);
+        leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
+        leftPanel.add(iaView);
+        leftPanel.add(iaStackView);
+        leftPanel.add(iaFlatView);
 
-         // Jeton du ia stack
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        gbc.anchor = GridBagConstraints.SOUTHWEST;
-        mainPanel.add(this.iaStackView, gbc);
+        JPanel rightPanel = new JPanel();
+        rightPanel.setOpaque(false);
+        rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS));
+        rightPanel.add(humanView);
+        rightPanel.add(humanStackView);
+        rightPanel.add(humanFlatView);
 
-        // Human view (au centre-bas de la fenêtre)
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-        gbc.anchor = GridBagConstraints.SOUTHEAST;
-        mainPanel.add(this.humanView, gbc);
+        bottomPanel.add(leftPanel, BorderLayout.WEST);
+        bottomPanel.add(rightPanel, BorderLayout.EAST);
 
-        // Jeton du humain stack
-        gbc.gridx = 1;
-        gbc.gridy = 3;
-        gbc.anchor = GridBagConstraints.SOUTHEAST;
-        mainPanel.add(this.humanStackView, gbc);
+        JPanel buttonPanel = new JPanel(new FlowLayout());
+        buttonPanel.setOpaque(false);
+        buttonPanel.add(hitButton);
+        buttonPanel.add(standButton);
+        bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
 
-        // Jeton du humain flat
-        gbc.gridx = 1;
-        gbc.gridy = 2;
-        gbc.anchor = GridBagConstraints.SOUTHEAST;
-        mainPanel.add(this.humanFlatView, gbc);
-
-        // Jeton du ia flat
-        gbc.gridx = 0;
-        gbc.gridy = 2;
-        gbc.anchor = GridBagConstraints.SOUTHWEST;
-        mainPanel.add(this.iaFlatView, gbc);
-
-        // IA view (en bas à gauche)
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.anchor = GridBagConstraints.SOUTHWEST;
-        mainPanel.add(this.iaView, gbc);
-
-        // Deck view (à droite du tableau)
-        gbc.gridx = 2; 
-        gbc.gridy = 0;
-        gbc.anchor = GridBagConstraints.EAST;
-        mainPanel.add(this.deckView, gbc);
+        mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
         setContentPane(mainPanel);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setVisible(true);
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(Gui::new);
+        SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                new Gui();
+            }
+        });
     }
 }

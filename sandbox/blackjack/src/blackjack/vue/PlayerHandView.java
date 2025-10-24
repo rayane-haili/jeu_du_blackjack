@@ -1,86 +1,111 @@
 package blackjack.vue;
 
-import java.io.IOException;
-import java.util.*;
-import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
-import javax.swing.JPanel;
+import javax.swing.*;
 import java.awt.*;
+import java.util.*;
 import blackjack.modele.BlackjackHand;
 import blackjack.modele.TableBlackJack;
 import blackjack.vue.View;
 import cartes.cards.Carte;
 import cartes.players.Player;
-import blackjack.util.observer.ModelListener;
 
 public class PlayerHandView extends View {
     private BlackjackHand hand;
-    public  PlayerHandView(TableBlackJack model,Player player){
-      super(model,player);
-      this.hand = (BlackjackHand) player.getHand();
-      setSize(getPreferredSize());
+    
+    public PlayerHandView(TableBlackJack model, Player player) {
+        super(model, player);
+        this.hand = (BlackjackHand) player.getHand();
+        setOpaque(false);
+        setSize(getPreferredSize());
     }
+    
     @Override
     public Dimension getPreferredSize() {
         return new Dimension(650, 270);
     }
 
-
     @Override
-    public void paintComponent(Graphics g){
-        setBackground(new Color(0, 70, 0));
-        super.paintComponent(g);
-        int decalage = 4;
-        int x = 10;
-        int y = 10;
-        int cardWidth = 145;   
-        int cardHeight = 190;  
-        ArrayList<Carte> cards = hand.getCards();
-        Map<String, BufferedImage> imageCache = new HashMap<>();
-        for(int i=0; i < cards.size();i++){
-            String fileName;
-           
-            if(cards.get(i).getIsVisible() == false){
-                fileName = "back.png";
-            } else {
-                fileName = cards.get(i).getFormatName()+".png";
-            }
-            
-            BufferedImage img;
-            try {
-                if(!imageCache.containsKey(fileName)){
-                    img = ImageIO.read(getClass().getResource("/images/cards/" + fileName));
-                    imageCache.put(fileName,img);
-
-                } else {
-                    img = imageCache.get(fileName);
-                }
-                Image scaledImg = img.getScaledInstance(cardWidth, cardHeight, Image.SCALE_SMOOTH);
-                x = x + (i * (cardWidth / 3));
-                g.drawImage(scaledImg,x , y, this);
-            } catch (IOException e) {
-               System.err.println("Erreur lors du chargement de l'image : " + fileName);
-            }
-
-        
-        }
-        int textX = x + cardWidth + 30;  
-        int textY = y + cardHeight;
-        g.setFont(new Font("Arial", Font.BOLD, 24));
-        g.setColor(new Color(0xFFD700));
-        String points = Integer.toString(this.hand.getPoints());
-        g.drawString(points,textX,textY);
-        textX = 10;
-        textY = 40 + cardHeight ;
-        g.drawString(player.getName(),textX,textY);
-
-        
+    public Dimension getMinimumSize() {
+        return getPreferredSize();
     }
 
+    @Override
+    public Dimension getMaximumSize() {
+        return getPreferredSize();
+    }
 
-
-
-
-
-    
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        
+        int cardWidth = 100;   
+        int cardHeight = 140;  
+        ArrayList<Carte> cards = hand.getCards();
+        
+        int startX = 10;
+        int startY = 10;
+        
+        for(int i = 0; i < cards.size(); i++) {
+            Carte carte = cards.get(i);
+            
+            // Dessiner le rectangle de la carte
+            g2d.setColor(Color.WHITE);
+            g2d.fillRoundRect(startX + (i * (cardWidth / 2)), startY, cardWidth, cardHeight, 10, 10);
+            
+            // Bordure
+            g2d.setColor(Color.BLACK);
+            g2d.drawRoundRect(startX + (i * (cardWidth / 2)), startY, cardWidth, cardHeight, 10, 10);
+            
+            if(!carte.getIsVisible()) {
+                // Carte face cachée
+                g2d.setColor(Color.RED);
+                g2d.fillRoundRect(startX + (i * (cardWidth / 2)) + 5, startY + 5, cardWidth - 10, cardHeight - 10, 5, 5);
+                g2d.setColor(Color.WHITE);
+                g2d.setFont(new Font("Arial", Font.BOLD, 12));
+                g2d.drawString("BACK", startX + (i * (cardWidth / 2)) + 35, startY + cardHeight / 2);
+            } else {
+                // Carte face visible
+                g2d.setColor(Color.BLACK);
+                g2d.setFont(new Font("Arial", Font.BOLD, 16));
+                
+                // Déterminer la couleur
+                String couleur = carte.getFormatName();
+                if (couleur.contains("H") || couleur.contains("D")) {
+                    g2d.setColor(Color.RED);
+                } else {
+                    g2d.setColor(Color.BLACK);
+                }
+                
+                // Afficher la valeur et couleur
+                String valeur = carte.getFormatName();
+                g2d.drawString(valeur, startX + (i * (cardWidth / 2)) + 10, startY + 20);
+                
+                // Dessiner un symbole simple au centre
+                g2d.setFont(new Font("Arial", Font.BOLD, 24));
+                if (couleur.contains("H")) {
+                    g2d.drawString("♥", startX + (i * (cardWidth / 2)) + 40, startY + cardHeight / 2 + 10);
+                } else if (couleur.contains("D")) {
+                    g2d.drawString("♦", startX + (i * (cardWidth / 2)) + 40, startY + cardHeight / 2 + 10);
+                } else if (couleur.contains("C")) {
+                    g2d.drawString("♣", startX + (i * (cardWidth / 2)) + 40, startY + cardHeight / 2 + 10);
+                } else if (couleur.contains("S")) {
+                    g2d.drawString("♠", startX + (i * (cardWidth / 2)) + 40, startY + cardHeight / 2 + 10);
+                }
+            }
+        }
+        
+        // Afficher les points
+        g2d.setFont(new Font("Arial", Font.BOLD, 24));
+        g2d.setColor(new Color(0xFFD700));
+        String points = Integer.toString(this.hand.getPoints());
+        
+        int textX = startX + (cards.size() * (cardWidth / 2)) + 20;
+        int textY = startY + cardHeight + 30;
+        g2d.drawString("Points: " + points, textX, textY);
+        
+        // Afficher le nom du joueur
+        g2d.drawString(player.getName(), startX, startY + cardHeight + 60);
+    }
 }

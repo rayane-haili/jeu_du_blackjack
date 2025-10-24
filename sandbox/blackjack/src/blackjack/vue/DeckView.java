@@ -1,68 +1,73 @@
 package blackjack.vue;
 
-import javax.imageio.ImageIO;
-import javax.swing.JPanel;
+import javax.swing.*;
 import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.Map;
-import java.awt.image.BufferedImage;
-
+import java.util.*;
 import blackjack.modele.TableBlackJack;
-import blackjack.util.observer.ModelListener;
-import blackjack.vue.View;
 import cartes.cards.Carte;
 import cartes.cards.Deck;
 
-public class DeckView extends View{
+public class DeckView extends View {
     private Deck deck;
+    
     public DeckView(TableBlackJack model){
-        super(model,null);
+        super(model, null);
         this.deck = this.model.getDeck();
+        setOpaque(false);
         setSize(getPreferredSize());
     }
 
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(300, 300);
+        return new Dimension(200, 250);
+    }
+
+    @Override
+    public Dimension getMinimumSize() {
+        return getPreferredSize();
+    }
+
+    @Override
+    public Dimension getMaximumSize() {
+        return getPreferredSize();
     }
 
     @Override
     public void paintComponent(Graphics g){
-        setBackground(new Color(0, 70, 0));
         super.paintComponent(g);
-        int decalage = 1;
-        int x = 10;
-        int y = 10;
-        int cardWidth = 145;   
-        int cardHeight = 190;  
+        Graphics2D g2d = (Graphics2D) g;
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        
+        int cardWidth = 80;   
+        int cardHeight = 120;  
         LinkedList<Carte> cards = deck.getCards();
-        Map<String, BufferedImage> imageCache = new HashMap<>();
-        for(int i=0; i < cards.size();i++){
-            String fileName = "back.png";
-            BufferedImage img;
-            try {
-                if(!imageCache.containsKey(fileName)){
-                    img = ImageIO.read(getClass().getResource("/images/cards/" + fileName));
-                    imageCache.put(fileName,img);
-
-                } else {
-                    img = imageCache.get(fileName);
-                }
-                Image scaledImg = img.getScaledInstance(cardWidth, cardHeight, Image.SCALE_SMOOTH);
-                g.drawImage(scaledImg, x, y, this);
-                x += 1;
-                y += 1;
-            } catch (IOException e) {
-                System.err.println("Erreur lors du chargement de l'image : " + fileName);
-            }
-
-
+        
+        int startX = 10;
+        int startY = 10;
+        
+        // Dessiner la pile de cartes avec un effet d'empilement
+        for(int i = 0; i < Math.min(cards.size(), 10); i++) {
+            // Dessiner le rectangle de la carte avec décalage
+            g2d.setColor(Color.WHITE);
+            g2d.fillRoundRect(startX + i, startY + i, cardWidth, cardHeight, 8, 8);
+            
+            // Bordure
+            g2d.setColor(Color.WHITE);
+            g2d.drawRoundRect(startX + i, startY + i, cardWidth, cardHeight, 8, 8);
+            
+            // Dessin de la carte face cachée
+            g2d.setColor(Color.RED);
+            g2d.fillRoundRect(startX + i + 3, startY + i + 3, cardWidth - 6, cardHeight - 6, 5, 5);
+            
+            g2d.setColor(Color.WHITE);
+            g2d.setFont(new Font("Arial", Font.BOLD, 10));
+            g2d.drawString("DECK", startX + i + 25, startY + i + cardHeight / 2);
         }
         
+        // Afficher le nombre de cartes restantes
+        g2d.setFont(new Font("Arial", Font.BOLD, 16));
+        g2d.setColor(Color.YELLOW);
+        String countText = "Cartes: " + cards.size();
+        g2d.drawString(countText, startX, startY + cardHeight + 30);
     }
-
-    
 }

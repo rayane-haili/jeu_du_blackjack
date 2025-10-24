@@ -1,14 +1,10 @@
-
 package blackjack.vue;
-import java.io.IOException;
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
 import cartes.token.*;
 import cartes.players.*;
 import blackjack.modele.*;
-import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
 
 public class PlayerTokenStackView extends View {
     private Wallet wallet;
@@ -16,48 +12,82 @@ public class PlayerTokenStackView extends View {
     public PlayerTokenStackView(TableBlackJack model, Player player) {
         super(model, player);
         this.wallet = player.getWallet();
+        setOpaque(false);
         setSize(getPreferredSize());
     }
+    
     @Override
     public Dimension getPreferredSize() {
         return new Dimension(500, 200);
     }
 
+    @Override
+    public Dimension getMinimumSize() {
+        return getPreferredSize();
+    }
+
+    @Override
+    public Dimension getMaximumSize() {
+        return getPreferredSize();
+    }
 
     @Override
     public void paintComponent(Graphics g) {
-        setBackground(new Color(0, 70, 0));
         super.paintComponent(g);
-        int decalage = 4;
-        int x = 10;
-        int y = 10;
+        Graphics2D g2d = (Graphics2D) g;
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        
+        java.util.List<Token> tokens = this.wallet.getTokens();
+        if (tokens == null || tokens.isEmpty()) return;
+
         int tokenWidth = 60;   
         int tokenHeight = 60;  
-        java.util.List<Token> tokens = this.wallet.getTokens();
-        Map<String, BufferedImage> imageCache = new HashMap<>();
-        for(int i=0; i < tokens.size();i++){
-            String fileName;
-            fileName = tokens.get(i).toString() +".png";
-            System.out.println(fileName);
-            
-            BufferedImage img;
-            try {
-                if(!imageCache.containsKey(fileName)){
-                    img = ImageIO.read(getClass().getResource("/images/token/" + fileName));
-                    imageCache.put(fileName,img);
-
-                } else {
-                    img = imageCache.get(fileName);
-                }
-                Image scaledImg = img.getScaledInstance(tokenWidth, tokenHeight, Image.SCALE_SMOOTH);
-                x = x + (i * (tokenWidth / 3));
-                g.drawImage(scaledImg,x , y, this);
-            } catch (IOException e) {
-               System.err.println("Erreur lors du chargement de l'image : " + fileName);
-            }
-
         
+        int startX = 10;
+        int startY = 10;
+        
+        // Dessiner des cercles colorés au lieu d'images
+        for(int i = 0; i < tokens.size(); i++) {
+            Token token = tokens.get(i);
+            
+            // Choisir la couleur selon la valeur
+            Color tokenColor;
+            switch(token.getValue()) {
+                case 1: tokenColor = Color.ORANGE; break;
+                case 5: tokenColor = Color.RED; break;
+                case 10: tokenColor = Color.GREEN; break;
+                case 25: tokenColor = Color.BLUE; break;
+                case 100: tokenColor = Color.BLACK; break;
+                default: tokenColor = Color.GRAY;
+            }
+            
+            int x = startX + (i * (tokenWidth / 2));
+            int y = startY;
+            
+            // Dessiner le jeton
+            g2d.setColor(tokenColor);
+            g2d.fillOval(x, y, tokenWidth, tokenHeight);
+            
+            // Contour
+            g2d.setColor(Color.WHITE);
+            g2d.drawOval(x, y, tokenWidth, tokenHeight);
+            
+            // Valeur au centre
+            g2d.setColor(Color.WHITE);
+            g2d.setFont(new Font("Arial", Font.BOLD, 14));
+            String value = String.valueOf(token.getValue());
+            int textWidth = g2d.getFontMetrics().stringWidth(value);
+            int textX = x + (tokenWidth - textWidth) / 2;
+            int textY = y + tokenHeight / 2 + 5;
+            g2d.drawString(value, textX, textY);
+        }
+        
+        // Afficher le total
+        if (!tokens.isEmpty()) {
+            g2d.setFont(new Font("Arial", Font.BOLD, 16));
+            g2d.setColor(Color.WHITE);
+            String totalText = "Total: " + tokens.size() + " jetons";
+            g2d.drawString(totalText, startX, startY + tokenHeight + 30);
         }
     }
 }
-

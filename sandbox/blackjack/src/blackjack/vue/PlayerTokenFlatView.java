@@ -3,6 +3,9 @@ package blackjack.vue;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import java.io.IOException;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 import cartes.token.*;
 import cartes.players.*;
 import blackjack.modele.*;
@@ -13,56 +16,86 @@ public class PlayerTokenFlatView extends View {
     public PlayerTokenFlatView(TableBlackJack model, Player player){
         super(model, player);
         this.betWallet = player.getBetWallet();
+        setOpaque(false);
         setSize(getPreferredSize());
     }
+    
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(500, 100);
+        return new Dimension(500, 200);
+    }
+
+    @Override
+    public Dimension getMinimumSize() {
+        return getPreferredSize();
+    }
+
+    @Override
+    public Dimension getMaximumSize() {
+        return getPreferredSize();
     }
 
     @Override
     protected void paintComponent(Graphics g){
-        setBackground(new Color(0, 70, 0));
         super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        
         List<Token> tokens = betWallet.getTokens();
         if (tokens == null || tokens.isEmpty()) return;
 
-        int radius = 40;
-        int spacing = 10;  
-        int totalWidth = tokens.size() * (radius * 2 + spacing);
-        int xPos = (getWidth() - totalWidth) / 2; 
-        int yPos = getHeight() - (radius * 4) - 50; 
-
-        g.setFont(new Font("Arial", Font.BOLD, 20));
-        int charWidth = 10;  
-        int tokenValueLength = 3;
-        for (Token token : tokens) {
-            switch(token.getValue()){
-                case 1:
-                    g.setColor(Color.ORANGE);
-                    break;
-                case 2:
-                    g.setColor(Color.BLUE);
-                    break;
-                case 5:
-                    g.setColor(Color.RED);
-                    break;
-                case 10:
-                    g.setColor(Color.GREEN);
-                    break;
-                default:
-                    g.setColor(Color.GRAY);
+        int tokenWidth = 60;   
+        int tokenHeight = 60;  
+        
+        int startX = 10;
+        int startY = 10;
+        
+        // Dessiner des cercles colorés au lieu d'images
+        for(int i = 0; i < tokens.size(); i++) {
+            Token token = tokens.get(i);
+            
+            // Choisir la couleur selon la valeur
+            Color tokenColor;
+            switch(token.getValue()) {
+                case 1: tokenColor = Color.ORANGE; break;
+                case 5: tokenColor = Color.RED; break;
+                case 10: tokenColor = Color.GREEN; break;
+                case 25: tokenColor = Color.BLUE; break;
+                case 100: tokenColor = Color.BLACK; break;
+                default: tokenColor = Color.GRAY;
             }
             
-            g.fillOval(xPos, yPos, radius * 2, radius * 2);  
-            g.setColor(Color.BLACK);
-            String tokenValue = token.toString();
-            int textWidth = charWidth * tokenValue.length();  
-            int textX = xPos + (radius * 2 - textWidth) / 2;  
-            int textY = yPos + (radius * 2 + 20) / 2;  
-            g.drawString(tokenValue, textX, textY);
-
-    
+            int x = startX + (i * (tokenWidth / 2));
+            int y = startY;
+            
+            // Dessiner le jeton
+            g2d.setColor(tokenColor);
+            g2d.fillOval(x, y, tokenWidth, tokenHeight);
+            
+            // Contour
+            g2d.setColor(Color.WHITE);
+            g2d.drawOval(x, y, tokenWidth, tokenHeight);
+            
+            // Valeur au centre
+            g2d.setColor(Color.WHITE);
+            g2d.setFont(new Font("Arial", Font.BOLD, 14));
+            String value = String.valueOf(token.getValue());
+            int textWidth = g2d.getFontMetrics().stringWidth(value);
+            int textX = x + (tokenWidth - textWidth) / 2;
+            int textY = y + tokenHeight / 2 + 5;
+            g2d.drawString(value, textX, textY);
+        }
+        
+        // Afficher le total
+        if (!tokens.isEmpty()) {
+            int totalBet = 0;
+            for (Token token : tokens) {
+                totalBet += token.getValue();
+            }
+            g2d.setFont(new Font("Arial", Font.BOLD, 16));
+            g2d.setColor(Color.YELLOW);
+            String betText = "Mise: " + totalBet;
+            g2d.drawString(betText, startX, startY + tokenHeight + 30);
         }
     }
 }
