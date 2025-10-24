@@ -31,7 +31,7 @@ public class DeckView extends View{
 
     @Override
     public void paintComponent(Graphics g){
-        setBackground(new Color(0, 100, 0));
+        setBackground(new Color(0, 70, 0));
         super.paintComponent(g);
         int decalage = 1;
         int x = 10;
@@ -45,7 +45,7 @@ public class DeckView extends View{
             BufferedImage img;
             try {
                 if(!imageCache.containsKey(fileName)){
-                    img = ImageIO.read(getClass().getResource("/images/" + fileName));
+                    img = ImageIO.read(getClass().getResource("/images/cards/" + fileName));
                     imageCache.put(fileName,img);
 
                 } else {

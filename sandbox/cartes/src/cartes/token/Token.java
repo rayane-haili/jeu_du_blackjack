@@ -20,6 +20,6 @@ public class Token {
     }
 
     public String toString(){
-        return this.value + "K";
+        return this.value + "k";
     }
 }

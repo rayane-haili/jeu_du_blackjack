@@ -22,7 +22,7 @@ public class PlayerTokenFlatView extends View {
 
     @Override
     protected void paintComponent(Graphics g){
-        setBackground(new Color(0, 20, 0));
+        setBackground(new Color(0, 70, 0));
         super.paintComponent(g);
         List<Token> tokens = betWallet.getTokens();
         if (tokens == null || tokens.isEmpty()) return;

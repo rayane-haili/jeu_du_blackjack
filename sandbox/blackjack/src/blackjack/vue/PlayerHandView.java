@@ -22,13 +22,13 @@ public class PlayerHandView extends View {
     }
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(650, 250);
+        return new Dimension(650, 270);
     }
 
 
     @Override
     public void paintComponent(Graphics g){
-        setBackground(new Color(0, 10, 0));
+        setBackground(new Color(0, 70, 0));
         super.paintComponent(g);
         int decalage = 4;
         int x = 10;
@@ -49,20 +49,31 @@ public class PlayerHandView extends View {
             BufferedImage img;
             try {
                 if(!imageCache.containsKey(fileName)){
-                    img = ImageIO.read(getClass().getResource("/images/" + fileName));
+                    img = ImageIO.read(getClass().getResource("/images/cards/" + fileName));
                     imageCache.put(fileName,img);
 
                 } else {
                     img = imageCache.get(fileName);
                 }
                 Image scaledImg = img.getScaledInstance(cardWidth, cardHeight, Image.SCALE_SMOOTH);
-                g.drawImage(scaledImg, x + (i * (cardWidth / 3)), y, this);
+                x = x + (i * (cardWidth / 3));
+                g.drawImage(scaledImg,x , y, this);
             } catch (IOException e) {
                System.err.println("Erreur lors du chargement de l'image : " + fileName);
             }
 
-
+        
         }
+        int textX = x + cardWidth + 30;  
+        int textY = y + cardHeight;
+        g.setFont(new Font("Arial", Font.BOLD, 24));
+        g.setColor(new Color(0xFFD700));
+        String points = Integer.toString(this.hand.getPoints());
+        g.drawString(points,textX,textY);
+        textX = 10;
+        textY = 40 + cardHeight ;
+        g.drawString(player.getName(),textX,textY);
+
         
     }
 

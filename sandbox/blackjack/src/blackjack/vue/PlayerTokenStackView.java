@@ -1,12 +1,14 @@
 
 package blackjack.vue;
-
+import java.io.IOException;
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
+import java.util.*;
 import cartes.token.*;
 import cartes.players.*;
 import blackjack.modele.*;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 
 public class PlayerTokenStackView extends View {
     private Wallet wallet;
@@ -18,53 +20,43 @@ public class PlayerTokenStackView extends View {
     }
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(500, 100);
+        return new Dimension(500, 200);
     }
 
 
     @Override
     public void paintComponent(Graphics g) {
-        setBackground(new Color(0, 30, 0));
+        setBackground(new Color(0, 70, 0));
         super.paintComponent(g);
-        List<Token> tokens = this.wallet.getTokens();
-        int radius = 40;  
-        int spacing = 10;  
-        int totalWidth = tokens.size() * (radius * 2 + spacing);
-        int xPos = 10;//(getWidth() - totalWidth) / 2; 
-        int yPos = 10;//getHeight() - (radius * 2) - 30; 
-        
-    
-        g.setFont(new Font("Arial", Font.BOLD, 20));
-        int charWidth = 10;  
-        int tokenValueLength = 3;
-        for (Token token : tokens) {
-            switch(token.getValue()){
-                case 1:
-                    g.setColor(Color.ORANGE);
-                    break;
-                case 2:
-                    g.setColor(Color.BLUE);
-                    break;
-                case 5:
-                    g.setColor(Color.RED);
-                    break;
-                case 10:
-                    g.setColor(Color.GREEN);
-                    break;
-                default:
-                    g.setColor(Color.GRAY);
+        int decalage = 4;
+        int x = 10;
+        int y = 10;
+        int tokenWidth = 60;   
+        int tokenHeight = 60;  
+        java.util.List<Token> tokens = this.wallet.getTokens();
+        Map<String, BufferedImage> imageCache = new HashMap<>();
+        for(int i=0; i < tokens.size();i++){
+            String fileName;
+            fileName = tokens.get(i).toString() +".png";
+            System.out.println(fileName);
+            
+            BufferedImage img;
+            try {
+                if(!imageCache.containsKey(fileName)){
+                    img = ImageIO.read(getClass().getResource("/images/token/" + fileName));
+                    imageCache.put(fileName,img);
+
+                } else {
+                    img = imageCache.get(fileName);
+                }
+                Image scaledImg = img.getScaledInstance(tokenWidth, tokenHeight, Image.SCALE_SMOOTH);
+                x = x + (i * (tokenWidth / 3));
+                g.drawImage(scaledImg,x , y, this);
+            } catch (IOException e) {
+               System.err.println("Erreur lors du chargement de l'image : " + fileName);
             }
-            
-            g.fillOval(xPos, yPos, radius * 2, radius * 2);  
-            g.setColor(Color.BLACK);
-            String tokenValue = token.toString();
-            int textWidth = charWidth * tokenValue.length();  
-            int textX = xPos + (radius * 2 - textWidth) / 2;  
-            int textY = yPos + (radius * 2 + 20) / 2;  
-            g.drawString(tokenValue, textX, textY);
-            
-            
-            xPos += spacing;  
+
+        
         }
     }
 }

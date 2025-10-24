@@ -74,7 +74,7 @@ public class Gui extends JFrame {
 
          // Jeton du ia stack
         gbc.gridx = 0;
-        gbc.gridy = 2;
+        gbc.gridy = 3;
         gbc.anchor = GridBagConstraints.SOUTHWEST;
         mainPanel.add(this.iaStackView, gbc);
 
@@ -86,19 +86,19 @@ public class Gui extends JFrame {
 
         // Jeton du humain stack
         gbc.gridx = 1;
-        gbc.gridy = 2;
+        gbc.gridy = 3;
         gbc.anchor = GridBagConstraints.SOUTHEAST;
         mainPanel.add(this.humanStackView, gbc);
 
         // Jeton du humain flat
         gbc.gridx = 1;
-        gbc.gridy = 3;
+        gbc.gridy = 2;
         gbc.anchor = GridBagConstraints.SOUTHEAST;
         mainPanel.add(this.humanFlatView, gbc);
 
         // Jeton du ia flat
         gbc.gridx = 0;
-        gbc.gridy = 3;
+        gbc.gridy = 2;
         gbc.anchor = GridBagConstraints.SOUTHWEST;
         mainPanel.add(this.iaFlatView, gbc);
 
