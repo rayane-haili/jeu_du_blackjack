@@ -62,12 +62,13 @@ public class PlayerTokenStackView extends View {
                 default: tokenColor = Color.GRAY;
             }
             
-            int x = startX + (i * (tokenWidth / 2));
+            int x = startX + (i * 2 * (tokenWidth / 2)) - 10;
             int y = startY;
             
             // Dessiner le jeton
             g2d.setColor(tokenColor);
             g2d.fillOval(x, y, tokenWidth, tokenHeight);
+            tokenArea.add(new Rectangle(x, y,tokenWidth, tokenHeight));
             
             // Contour
             g2d.setColor(Color.WHITE);

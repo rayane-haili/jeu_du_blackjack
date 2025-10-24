@@ -7,6 +7,7 @@ import cartes.cards.*;
 import blackjack.modele.strategy.*;
 import cartes.players.Player;
 import blackjack.util.observer.*;
+import cartes.token.*;
 
 public class TableBlackJack extends AbstractListenableModel {
     private Deck deck;
@@ -47,6 +48,11 @@ public class TableBlackJack extends AbstractListenableModel {
         }
         fireChange();
         return response;
+    }
+    public void bet(Token token, Player player){
+        player.getWallet().removeToken(token);
+        player.getBetWallet().addToken(token);
+        fireChange();
     }
 
     public boolean distributeCards(Player player,boolean visibility){

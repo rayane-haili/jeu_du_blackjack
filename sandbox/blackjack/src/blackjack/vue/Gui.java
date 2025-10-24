@@ -6,6 +6,7 @@ import blackjack.modele.*;
 import cartes.players.*;
 import blackjack.controleur.*;
 
+
 public class Gui extends JFrame {
     TableBlackJack model;
     PlayerHandView humanView;
@@ -15,7 +16,7 @@ public class Gui extends JFrame {
     PlayerTokenFlatView humanFlatView;
     JButton hitButton;
     JButton standButton;
-
+    BettingAreaController controllerBetHuman;
     PlayerHandView iaView;
     PlayerTokenStackView iaStackView;
     PlayerTokenFlatView iaFlatView;
@@ -43,6 +44,7 @@ public class Gui extends JFrame {
                 try {
                     initializeComponents();
                     setupMainPanel();
+                    setMinimumSize(new Dimension(1200, 950));
                     setExtendedState(JFrame.MAXIMIZED_BOTH);
                     setLocationRelativeTo(null);
                     setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -70,9 +72,9 @@ public class Gui extends JFrame {
         this.dealerStackView = new PlayerTokenStackView(model, model.getDealer());
         this.iaStackView = new PlayerTokenStackView(model, model.getAIPlayer());
         this.iaFlatView = new PlayerTokenFlatView(model, model.getAIPlayer());
-
         // Ajout du contrôleur ici pour lier les boutons
         this.buttonController = new ButtonController(this, model);
+        this.controllerBetHuman = new BettingAreaController(humanStackView,model.getHuman(),model);
     }
 
     private void setupMainPanel() {
