@@ -15,6 +15,7 @@ public abstract class Player {
         this.hand = hand;
         this.wallet = wallet;
         this.betWallet = new Wallet();
+        this.betWallet.clearWallet();
 
     }
 

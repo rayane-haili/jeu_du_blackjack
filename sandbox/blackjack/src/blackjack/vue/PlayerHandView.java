@@ -106,6 +106,6 @@ public class PlayerHandView extends View {
         g2d.drawString("Points: " + points, textX, textY);
         
         // Afficher le nom du joueur
-        g2d.drawString(player.getName(), startX, startY + cardHeight + 60);
+        g2d.drawString(player.getName(), startX, textY);
     }
 }

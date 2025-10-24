@@ -42,7 +42,7 @@ public class Gui extends JFrame {
                 try {
                     initializeComponents();
                     setupMainPanel();
-                    
+                    setMinimumSize(new Dimension(1200, 950));
                     setExtendedState(JFrame.MAXIMIZED_BOTH);
                     setLocationRelativeTo(null);
                     setDefaultCloseOperation(EXIT_ON_CLOSE);

@@ -36,6 +36,10 @@ public class Wallet {
         return total;
     }
 
+    public void clearWallet(){
+        this.wallet.clear();
+    }
+
 
     public void addToken(Token t){
         this.wallet.add(t);

@@ -38,6 +38,7 @@ public class PlayerTokenStackView extends View {
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         
         java.util.List<Token> tokens = this.wallet.getTokens();
+        //Collections.shuffle(tokens);
         if (tokens == null || tokens.isEmpty()) return;
 
         int tokenWidth = 60;   
@@ -54,10 +55,10 @@ public class PlayerTokenStackView extends View {
             Color tokenColor;
             switch(token.getValue()) {
                 case 1: tokenColor = Color.ORANGE; break;
-                case 5: tokenColor = Color.RED; break;
-                case 10: tokenColor = Color.GREEN; break;
-                case 25: tokenColor = Color.BLUE; break;
-                case 100: tokenColor = Color.BLACK; break;
+                case 2: tokenColor = Color.RED; break;
+                case 3: tokenColor = Color.GREEN; break;
+                case 5: tokenColor = Color.BLUE; break;
+                case 10: tokenColor = Color.MAGENTA; break;
                 default: tokenColor = Color.GRAY;
             }
             

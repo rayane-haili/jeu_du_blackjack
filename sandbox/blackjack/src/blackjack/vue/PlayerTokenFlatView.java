@@ -58,10 +58,10 @@ public class PlayerTokenFlatView extends View {
             Color tokenColor;
             switch(token.getValue()) {
                 case 1: tokenColor = Color.ORANGE; break;
-                case 5: tokenColor = Color.RED; break;
-                case 10: tokenColor = Color.GREEN; break;
-                case 25: tokenColor = Color.BLUE; break;
-                case 100: tokenColor = Color.BLACK; break;
+                case 2: tokenColor = Color.RED; break;
+                case 3: tokenColor = Color.GREEN; break;
+                case 5: tokenColor = Color.BLUE; break;
+                case 10: tokenColor = Color.MAGENTA; break;
                 default: tokenColor = Color.GRAY;
             }
             

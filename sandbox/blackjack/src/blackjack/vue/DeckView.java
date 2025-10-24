@@ -61,7 +61,7 @@ public class DeckView extends View {
             
             g2d.setColor(Color.WHITE);
             g2d.setFont(new Font("Arial", Font.BOLD, 10));
-            g2d.drawString("DECK", startX + i + 25, startY + i + cardHeight / 2);
+            g2d.drawString("BACK", startX + i + 25, startY + i + cardHeight / 2);
         }
         
         // Afficher le nombre de cartes restantes
