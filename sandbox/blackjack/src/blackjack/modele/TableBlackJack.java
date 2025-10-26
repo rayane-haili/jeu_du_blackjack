@@ -58,14 +58,13 @@ public class TableBlackJack extends AbstractListenableModel {
     public boolean distributeCards(Player player,boolean visibility){
         Carte carte = deck.DrawCard();
         if(carte != null){
-           fireChange();
            player.getHand().addCard(carte,visibility);
+           fireChange();
            return true;
         }
         return false;
-        
-        
     }
+    
     //initialiser les mains des players , clear 
      // , vider les mains, shuffle , cut puis   
     //human.gethand().getCarte().clear() , pareil pour le dealer, shuffle le paquet , on appel current player is human 
@@ -73,6 +72,7 @@ public class TableBlackJack extends AbstractListenableModel {
             this.getHuman().getHand().clearHand();
             this.getAIPlayer().getHand().clearHand();
             this.getDealer().getHand().clearHand(); 
+            this.deck = new Deck(); 
             this.deck.shuffle();
             this.currentPlayer = this.human;
             fireChange();
@@ -202,7 +202,10 @@ public class TableBlackJack extends AbstractListenableModel {
             int choice = player.chooseMove();
             
             if(choice == 1){
-                distributeCards(player,true);
+                if(!distributeCards(player, true)) {
+                    System.out.println("Impossible de piocher - deck vide!");
+                    break;
+                }
                 System.out.println(player.getName() + " pioche une carte");
                 System.out.println("Nouvelle main : " + hand);
                 System.out.println("Points : " + hand.getPoints());        
@@ -225,7 +228,10 @@ public class TableBlackJack extends AbstractListenableModel {
         int choice = dealer.chooseMove();
         while(choice == Dealer.HIT ){//choice == Dealer.HIT && !model.isOver()
             //le dealer joue toujours son tour complet
-            distributeCards(dealer,true);
+            if(!distributeCards(dealer, true)) {
+                System.out.println("Impossible de piocher - deck vide!");
+                break;
+            }
             System.out.println("Dealer pioche une carte ");
             System.out.println("Main du dealer : " + dHand);
             System.out.println("Points : "+ dHand.getPoints() +"\n");
