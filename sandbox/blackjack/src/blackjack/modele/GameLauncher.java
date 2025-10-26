@@ -13,6 +13,11 @@ public class GameLauncher {
         char reponse;
         TableBlackJack model = new TableBlackJack();
         System.out.println("Bienvenue au jeu de BlackJack\n");
+        System.out.println("--- RÈGLES DU JEU ---\n");
+        System.out.println("- Les gagnants sont affichés à la fin de chaque partie\n");
+        System.out.println("- Si le dealer n'est pas affiché comme gagnant, cela signifie qu'il a perdu\n");
+        System.out.println("- Blackjack = 21 points avec 2 cartes\n");
+        System.out.println("- Le dealer doit piocher jusqu'à atteindre 17 points minimum\n");
         do {
             model.reboot();
             model.distributeTwoCards();
