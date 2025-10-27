@@ -21,40 +21,21 @@ public class Gui extends JFrame {
     PlayerTokenStackView iaStackView;
     PlayerTokenFlatView iaFlatView;
     ButtonController buttonController;
+    PlayerTokenStackView dealerStackView;
     
     public Gui() {
         super("BlackJack");
-        initializeAsync();
+        this.model = new TableBlackJack();
+        initializeComponents();
+        setupMainPanel();
+        setMinimumSize(new Dimension(1200, 950));
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setVisible(true);
+        orchestrator();
     }
 
-    private void initializeAsync() {
-        setVisible(false);
-        
-        SwingWorker<Void, Void> worker = new SwingWorker<Void, Void>() {
-            @Override
-            protected Void doInBackground() throws Exception {
-                model = new TableBlackJack();
-                model.distributeTwoCards();
-                return null;
-            }
-            
-            @Override
-            protected void done() {
-                try {
-                    initializeComponents();
-                    setupMainPanel();
-                    setMinimumSize(new Dimension(1200, 950));
-                    setExtendedState(JFrame.MAXIMIZED_BOTH);
-                    setLocationRelativeTo(null);
-                    setDefaultCloseOperation(EXIT_ON_CLOSE);
-                    setVisible(true);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-        };
-        worker.execute();
-    }
 
     private void initializeComponents() {
         // Initialisation des boutons
@@ -72,6 +53,7 @@ public class Gui extends JFrame {
         this.iaFlatView = new PlayerTokenFlatView(model, model.getAIPlayer());
         // Ajout du contrôleur ici pour lier les boutons
         this.buttonController = new ButtonController(this, model);
+        this.buttonController.disableButtons();
         this.controllerBetHuman = new BettingAreaController(humanStackView,model.getHuman(),model);
     }
 
@@ -137,11 +119,104 @@ public class Gui extends JFrame {
         return this.standButton;
     }
 
-    public static void main(String[] args) {
+
+
+    public void graphicHumanExecute(){
+        this.buttonController.activateButtons();
+        JOptionPane.showMessageDialog(this,"Humain c'est à ton tour de jouer : HIT & STAND");
+        
+        BlackjackHand hand = (BlackjackHand) model.getHuman().getHand();
+        if(hand.getPoints()==21){
+            JOptionPane.showMessageDialog(this,"humain a un BlackJack");
+            return;
+        }
+        /*while(true){ 
+            if(hand.getPoints() >= 21 || this.buttonController.getStandPressed() == true ) break; //le joueur arrete de piocher
+        }*/
+       
+    }
+
+    public void graphicPlay(){
+        model.execute(model.getAIPlayer());
+        this.graphicHumanExecute();
+        model.executeDealer();
+    }
+
+
+    public void orchestrator(){
+        do{
+            model.reboot();
+            model.distributeTwoCards();
+            BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
+            BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
+            BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
+
+            this.graphicPlay();         
+           
+            java.util.List<Player> winners = model.getWinners();
+            if(winners != null){
+                for(Player p : winners){
+                    String name = p.getName();
+                    int score = ((BlackjackHand) p.getHand()).getPoints();
+                    //System.out.println(name + " a gagné avec : " + score + " points !");
+                    JOptionPane.showMessageDialog(this,name + " a gagné avec : " + score + " points !");
+
+                }
+                if(!winners.contains(model.getHuman())){
+                     if(humanHand.getPoints() == dealerHand.getPoints() && humanHand.getPoints() <= 21){
+                        //System.out.println("Egalité entre human et dealer !");
+                        JOptionPane.showMessageDialog(this,"Egalité entre human et dealer !");
+                    } else {
+                        //System.out.println("Human a perdu !");
+                        JOptionPane.showMessageDialog(this,"Human a perdu");
+                    }
+                }
+
+                if(!winners.contains(model.getAIPlayer())){
+                    if(aiHand.getPoints() == dealerHand.getPoints() && aiHand.getPoints() <= 21){
+                        //System.out.println("Egalité entre IA et dealer !");
+                        JOptionPane.showMessageDialog(this,"Egalité entre IA et dealer !");
+                    }else {
+                        //System.out.println("IA a perdu !");
+                        JOptionPane.showMessageDialog(this,"IA a perdu !");
+                    }
+                    
+                }
+                
+           }
+           else {
+                //System.out.println("Aucun n'a gagné !!!");
+                JOptionPane.showMessageDialog(this,"Aucun n'a gagné !!!");
+           }
+
+            
+
+            //System.out.println("Refaire une partie ? O/N");
+            int choice = JOptionPane.showConfirmDialog(this, "Refaire une partie ?", "Confirmation", JOptionPane.YES_NO_OPTION);
+                if(choice == JOptionPane.NO_OPTION){
+                    //System.out.println("Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
+                    JOptionPane.showMessageDialog(this,"Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
+                    //System.exit(0);
+                    break;
+
+                }
+
+            } while(true);
+
+        }
+
+
+        public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 new Gui();
             }
         });
     }
+        
 }
+    
+
+
+    
+

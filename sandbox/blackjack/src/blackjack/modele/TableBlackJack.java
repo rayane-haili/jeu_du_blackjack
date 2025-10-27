@@ -252,6 +252,7 @@ public class TableBlackJack extends AbstractListenableModel {
         BlackjackHand dHand = (BlackjackHand) dealer.getHand();
         System.out.println("\n----------------------C'est au tour du dealer----------------");
         dealer.AllVisible();
+        fireChange();
         System.out.println("Main du dealer : " + dHand + "\nPoints : " + dHand.getPoints());
 
         int choice = dealer.chooseMove();

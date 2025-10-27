@@ -13,10 +13,13 @@ public class ButtonController {
 
     private Gui gui;
     private TableBlackJack model;
+    private boolean standPressed ; 
 
     public ButtonController(Gui gui, TableBlackJack model) {
         this.gui = gui;
         this.model = model;
+        this.standPressed = false;
+        
         
         // Ajout des listeners pour les boutons
         gui.getHitButton().addActionListener(new ActionListener() {
@@ -35,7 +38,7 @@ public class ButtonController {
     }
 
    
-    private void onHit() {
+    public void onHit() {
         Player currentPlayer = model.getCurrentPlayer();
         
         if (currentPlayer != null) {
@@ -44,7 +47,7 @@ public class ButtonController {
     }
 
     
-    private void disableButtons() {
+    public void disableButtons() {
         gui.getHitButton().setEnabled(false);
         gui.getStandButton().setEnabled(false);
         
@@ -57,9 +60,14 @@ public class ButtonController {
     }
 
     
-    private void onStand() {
+    public void onStand() {
         disableButtons();
+        this.standPressed = true;
           
+    }
+
+    public boolean getStandPressed(){
+        return this.standPressed;
     }
     
     
