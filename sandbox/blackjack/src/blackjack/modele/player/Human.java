@@ -12,7 +12,7 @@ public class Human extends Player{
 
     public Human(String name, BlackjackHand hand){
         super(name,hand);
-        this.wallet = new wallet();
+        this.wallet = new Wallet(true);//jetons initiaux
     }
 
     public Wallet getWallet(){

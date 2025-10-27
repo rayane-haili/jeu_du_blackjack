@@ -13,7 +13,7 @@ public class AIPlayer extends Player{
     public AIPlayer(String name, BlackjackHand hand , AIStrategy strategy){
         super(name, hand);
         this.strategy = strategy;
-        this.wallet = new Wallet();
+        this.wallet = new Wallet(true);
     }
 
     public Wallet getWallet(){

@@ -6,12 +6,14 @@ public abstract class Player {
     protected String name;
     protected Hand hand;
     protected Token betToken;
+    protected Wallet wallet;
 
     //constructeur 
     public Player(String name, Hand hand){
         this.name = name;
         this.hand = hand;
         this.betToken = null;
+        this.wallet = null;//aucun wallet
 
     }
 
@@ -32,8 +34,16 @@ public abstract class Player {
         return this.betToken;
     }
 
-    public setBetToken(Token token){
+    public void setBetToken(Token token){
         this.betToken = token;
+    }
+
+    public void clearBetToken(){
+        this.betToken = null;
+    }
+
+    public Wallet getWallet(){
+        return this.wallet;
     }
 
     @Override

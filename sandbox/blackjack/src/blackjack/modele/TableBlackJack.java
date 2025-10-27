@@ -10,12 +10,13 @@ import blackjack.util.observer.*;
 import cartes.token.*;
 
 public class TableBlackJack extends AbstractListenableModel {
+    private static final int INITIAL_BANK_CAPITAL = 300;
     private Deck deck;
     private Human human;
     private Dealer dealer;
     private AIPlayer aiPlayer;
     private Player currentPlayer;
-
+    private Wallet bank;// banque du casino , capital
 
 
     public TableBlackJack(){
@@ -23,11 +24,28 @@ public class TableBlackJack extends AbstractListenableModel {
         this.deck = new Deck();
         this.deck.shuffle();
         this.human = new Human("humain",new BlackjackHand());
-        this.aiPlayer = new AIPlayer ( "IA", new BlackjackHand(), new SmartStrategy());
+        this.aiPlayer = new AIPlayer ( "IA", new BlackjackHand(), new SmartStrategy());//strategie à null
         this.dealer = new Dealer(new BlackjackHand());
         this.currentPlayer = this.human;
-        
+        this.bank = new Wallet(false);//banque vide au début
+        initBankCapital();        
     }
+
+    private void initBankCapital(){
+        int[][] jetons = {{1,10},{2,10},{3,10},{5,10},{10,10}};
+        for(int[] j : jetons){
+            int val = j[0];
+            int occurences = j[1];
+            for(int i=0; i<occurences;i++){
+                bank.addToken(new Token(val,true));
+                if(bank.getSum() >= INITIAL_BANK_CAPITAL){
+                    return;//on s'arrête une fois le capital atteint
+                }
+            }
+        }
+    }
+
+
 
     public boolean distributeTwoCards(){
         boolean response = true;
@@ -49,10 +67,16 @@ public class TableBlackJack extends AbstractListenableModel {
         fireChange();
         return response;
     }
+
     public void bet(Token token, Player player){
-        player.getWallet().removeToken(token);
-        player.getBetWallet().addToken(token);
-        fireChange();
+        if(token != null && player.getWallet() != null){
+            if(player.getWallet().getTokens().contains(token)){
+                player.getWallet().removeToken(token);
+                player.setBetToken(token);
+                fireChange();
+
+            }
+        }
     }
 
     public boolean distributeCards(Player player,boolean visibility){
@@ -78,6 +102,11 @@ public class TableBlackJack extends AbstractListenableModel {
             fireChange();
         
     }
+
+    public Wallet getBank(){
+        return this.bank;
+    }
+
     
     public Human getHuman(){
         return this.human;

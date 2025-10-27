@@ -11,7 +11,7 @@ import cartes.players.*;
 import blackjack.modele.*;
 
 public class PlayerTokenFlatView extends View {
-    private Wallet betWallet;
+    private Wallet betWallet;// à remplacer par betToken
 
     public PlayerTokenFlatView(TableBlackJack model, Player player){
         super(model, player);
