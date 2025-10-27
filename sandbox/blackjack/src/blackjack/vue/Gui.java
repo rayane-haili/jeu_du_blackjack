@@ -26,6 +26,7 @@ public class Gui extends JFrame {
     public Gui() {
         super("BlackJack");
         this.model = new TableBlackJack();
+        this.isHumanTurn = false;
         initializeComponents();
         setupMainPanel();
         setMinimumSize(new Dimension(1200, 950));
@@ -43,10 +44,10 @@ public class Gui extends JFrame {
         this.standButton = new JButton("Stand");
 
         // Initialisation des vues
-        this.humanView = new PlayerHandView(model, model.getHuman());
-        this.dealerView = new PlayerHandView(model, model.getDealer());
-        this.iaView = new PlayerHandView(model, model.getAIPlayer());
-        this.deckView = new DeckView(model);
+        this.deckView = new DeckView(this.model);
+        this.humanView = new PlayerHandView(this.model, model.getHuman());
+        this.dealerView = new PlayerHandView(this.model, model.getDealer());
+        this.iaView = new PlayerHandView(this.model, model.getAIPlayer());
         this.humanStackView = new PlayerTokenStackView(model, model.getHuman());
         this.humanFlatView = new PlayerTokenFlatView(model, model.getHuman());
         this.iaStackView = new PlayerTokenStackView(model, model.getAIPlayer());
@@ -123,7 +124,7 @@ public class Gui extends JFrame {
 
     public void graphicHumanExecute(){
         this.buttonController.activateButtons();
-        JOptionPane.showMessageDialog(this,"Humain c'est à ton tour de jouer : HIT & STAND");
+        JOptionPane.showMessageDialog(this,"Humain c'est à ton tour de jouer : HIT or STAND");
         
         BlackjackHand hand = (BlackjackHand) model.getHuman().getHand();
         if(hand.getPoints()==21){
@@ -133,6 +134,9 @@ public class Gui extends JFrame {
         /*while(true){ 
             if(hand.getPoints() >= 21 || this.buttonController.getStandPressed() == true ) break; //le joueur arrete de piocher
         }*/
+      /* while(!model.isOver()){
+           if(hand.getPoints() >= 21 || this.buttonController.getStandPressed() == true ) break; //le joueur arrete de piocher
+       }*/
        
     }
 
@@ -196,8 +200,8 @@ public class Gui extends JFrame {
                 if(choice == JOptionPane.NO_OPTION){
                     //System.out.println("Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
                     JOptionPane.showMessageDialog(this,"Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
-                    //System.exit(0);
-                    break;
+                    System.exit(0);
+                   // break;
 
                 }
 

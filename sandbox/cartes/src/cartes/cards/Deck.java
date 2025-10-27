@@ -4,24 +4,31 @@ import java.util.*;
 
 public class Deck {
     private LinkedList<Carte> deck;
+    
     public Deck(){
         this.deck = new LinkedList<>();
-        // les couleurs
+        initializeDeck();
+    }
+    
+    private void initializeDeck() {
         String[] colors = {"♠","♥","♦","♣"};
-        //les valeurs
         String[] values = {"2","3","4","5","6","7","8","9","10","J","Q","K","AS"};
-        // On remplit le paquet
+        
+        deck.clear(); 
         for(String color : colors){
             for(String value : values){
-                deck.add(new Carte(value,color));
+                deck.add(new Carte(value, color));
             }
         }
-
     }
-    //couper le paquet
+    
+    public void reinitialize() {
+        initializeDeck();  
+        shuffle();        
+    }
+    
     public void cut(){
         Random rand = new Random();
-        //seuil de coupe min 4 cartes
         if(deck.size()<4){
             return;
         }
@@ -31,35 +38,31 @@ public class Deck {
         deck.clear();
         deck.addAll(part2);
         deck.addAll(part1);
-    }       
-    // melanger le paquet
+    }
+    
     public void shuffle(){
         for(int i = 0; i< 5; i++){
             Collections.shuffle(deck);
         }
         cut();
     }
-    // piocher une carte
+    
     public Carte DrawCard(){
         if(!deck.isEmpty()){
             return deck.pop();
         }
         return null;
     }
-    // Ajouter une carte au paquet
+    
     public void addCard(Carte card){
         deck.add(card);
     }
     
-    //methode pour retourner le deck
     public LinkedList<Carte> getCards(){
         return this.deck;
     }
-
-    // retourner la taille du paquet
+    
     public int getSize(){
         return deck.size();
     }
-    
-    
 }

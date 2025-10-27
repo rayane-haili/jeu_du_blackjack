@@ -19,10 +19,10 @@ public class TableBlackJack extends AbstractListenableModel {
     private Wallet bank;// banque du casino , capital
 
 
+
     public TableBlackJack(){
         super();
         this.deck = new Deck();
-        this.deck.shuffle();
         this.human = new Human("humain",new BlackjackHand());
         this.aiPlayer = new AIPlayer ( "IA", new BlackjackHand(), new SmartStrategy());//strategie à null
         this.dealer = new Dealer(new BlackjackHand());
@@ -80,7 +80,7 @@ public class TableBlackJack extends AbstractListenableModel {
     }
 
     public boolean distributeCards(Player player,boolean visibility){
-        Carte carte = deck.DrawCard();
+        Carte carte = this.deck.DrawCard();
         if(carte != null){
            player.getHand().addCard(carte,visibility);
            fireChange();
@@ -96,8 +96,7 @@ public class TableBlackJack extends AbstractListenableModel {
             this.getHuman().getHand().clearHand();
             this.getAIPlayer().getHand().clearHand();
             this.getDealer().getHand().clearHand(); 
-            this.deck = new Deck(); 
-            this.deck.shuffle();
+            this.deck.reinitialize();
             this.currentPlayer = this.human;
             fireChange();
         

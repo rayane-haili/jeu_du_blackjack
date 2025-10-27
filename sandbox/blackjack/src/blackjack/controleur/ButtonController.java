@@ -37,7 +37,9 @@ public class ButtonController {
         });
     }
 
-   
+    public void resetStandPressed() {
+        this.standPressed = false;
+    }
     public void onHit() {
         Player currentPlayer = model.getCurrentPlayer();
         

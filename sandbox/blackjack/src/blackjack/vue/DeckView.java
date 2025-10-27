@@ -12,7 +12,7 @@ public class DeckView extends View {
     
     public DeckView(TableBlackJack model){
         super(model, null);
-        this.deck = this.model.getDeck();
+        this.deck = model.getDeck();
         setOpaque(false);
         setSize(getPreferredSize());
     }
@@ -40,7 +40,7 @@ public class DeckView extends View {
         
         int cardWidth = 80;   
         int cardHeight = 120;  
-        LinkedList<Carte> cards = deck.getCards();
+        LinkedList<Carte> cards = this.deck.getCards();
         
         int startX = 10;
         int startY = 10;
