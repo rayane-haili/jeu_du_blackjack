@@ -53,16 +53,13 @@ public class Wallet {
         return this.wallet;
     }
 
-    public void giveToken(){
+    public void giveToken(){//token initiale
         this.addToken(new Token(1,true));
         this.addToken(new Token(2, true));
         this.addToken(new Token(3, true));
         this.addToken(new Token(5, true));
         this.addToken(new Token(10, true));
 
-        
-
-    
     }
 
 }

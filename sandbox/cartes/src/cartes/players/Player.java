@@ -1,21 +1,17 @@
 package cartes.players;
 import cartes.cards.*;
-import cartes.token.Wallet;
+import cartes.token.*;
 
 public abstract class Player {
-    String name;
-    Hand hand;
-    Wallet wallet;
-    Wallet betWallet;
-
+    protected String name;
+    protected Hand hand;
+    protected Token betToken;
 
     //constructeur 
-    public Player(String name, Hand hand,Wallet wallet){
+    public Player(String name, Hand hand){
         this.name = name;
         this.hand = hand;
-        this.wallet = wallet;
-        this.betWallet = new Wallet();
-        this.betWallet.clearWallet();
+        this.betToken = null;
 
     }
 
@@ -26,16 +22,18 @@ public abstract class Player {
     public String getName(){
         return this.name;
     }
-    public Wallet getBetWallet(){
-        return this.betWallet;
-    }
+
 
     public Hand getHand(){
         return this.hand;
     }
 
-    public Wallet getWallet(){
-        return this.wallet;
+    public Token getBetToken(){
+        return this.betToken;
+    }
+
+    public setBetToken(Token token){
+        this.betToken = token;
     }
 
     @Override
