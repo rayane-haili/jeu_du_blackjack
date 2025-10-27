@@ -8,17 +8,10 @@ import java.util.Scanner;
 public class Human extends Player{
     public static final int HIT = 1;
     public static final int STAND = 2;
-    private Wallet wallet;//porte-monnaie du joueur humain
-
     public Human(String name, BlackjackHand hand){
         super(name,hand);
         this.wallet = new Wallet(true);//jetons initiaux
     }
-
-    public Wallet getWallet(){
-        return this.wallet;
-    }
-
     @Override
     public int chooseMove(){
         Scanner scanner = new Scanner(System.in);

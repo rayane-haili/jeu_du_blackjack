@@ -21,7 +21,6 @@ public class Gui extends JFrame {
     PlayerTokenStackView iaStackView;
     PlayerTokenFlatView iaFlatView;
     ButtonController buttonController;
-    PlayerTokenStackView dealerStackView;
     
     public Gui() {
         super("BlackJack");
@@ -69,7 +68,6 @@ public class Gui extends JFrame {
         this.deckView = new DeckView(model);
         this.humanStackView = new PlayerTokenStackView(model, model.getHuman());
         this.humanFlatView = new PlayerTokenFlatView(model, model.getHuman());
-        this.dealerStackView = new PlayerTokenStackView(model, model.getDealer());
         this.iaStackView = new PlayerTokenStackView(model, model.getAIPlayer());
         this.iaFlatView = new PlayerTokenFlatView(model, model.getAIPlayer());
         // Ajout du contrôleur ici pour lier les boutons
@@ -88,7 +86,6 @@ public class Gui extends JFrame {
         
         JPanel topRightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         topRightPanel.setOpaque(false);
-        topRightPanel.add(dealerStackView);
         topRightPanel.add(deckView);
         topPanel.add(topRightPanel, BorderLayout.EAST);
         

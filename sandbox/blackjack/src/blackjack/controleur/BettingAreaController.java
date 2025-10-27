@@ -25,6 +25,7 @@ public class BettingAreaController {
                     Rectangle r = sourceView.getTokenArea().get(i);
                     if(r.contains(clicX,clicY)){
                         Token token = player.getWallet().getTokens().get(i);
+                        System.out.println(token);
                         model.bet(token,player);
                         break;
                     }

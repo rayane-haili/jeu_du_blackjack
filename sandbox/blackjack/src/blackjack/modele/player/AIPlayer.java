@@ -8,18 +8,12 @@ import cartes.token.Wallet;
 public class AIPlayer extends Player{
     private AIStrategy strategy;
     public boolean stood = false;
-    private Wallet wallet;
 
     public AIPlayer(String name, BlackjackHand hand , AIStrategy strategy){
         super(name, hand);
         this.strategy = strategy;
         this.wallet = new Wallet(true);
     }
-
-    public Wallet getWallet(){
-        return this.wallet;
-    }
-
     public void setStrategy(AIStrategy strategy){
         this.strategy = strategy;
     }
