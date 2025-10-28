@@ -53,4 +53,22 @@ public class Wallet {
 
     }
 
+    @Override
+    public String toString(){
+        if(this.wallet.isEmpty()){
+            return "aucun jeton";
+        }
+        StringBuilder sb = new StringBuilder("[");
+        int cpt = 0;
+        for(Token t :wallet){
+            sb.append(t.getValue()).append("k");
+            cpt++;
+            if(cpt<wallet.size()){
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return sb.toString();
+    }
+
 }

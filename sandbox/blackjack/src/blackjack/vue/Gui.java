@@ -22,6 +22,7 @@ public class Gui extends JFrame {
     PlayerTokenFlatView iaFlatView;
     ButtonController buttonController;
     PlayerTokenStackView dealerStackView;
+    private boolean isHumanTurn;
     
     public Gui() {
         super("BlackJack");

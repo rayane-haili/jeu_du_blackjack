@@ -2,8 +2,8 @@ package blackjack.modele;
 
 
 import java.util.*;
-
-import blackjack.modele.player.*;
+import cartes.token.*;
+import blackjack.modele.*;
 import cartes.players.Player;
 import blackjack.util.observer.*;
 
@@ -20,6 +20,55 @@ public class GameLauncher {
         System.out.println("- Le dealer doit piocher jusqu'à atteindre 17 points minimum\n");
         do {
             model.reboot();
+            System.out.println("-------------------Placement des mises ----------------:\n");
+            // IA mise automatique
+            Wallet aiWallet = model.getAIPlayer().getWallet();
+            System.out.println("jetons disponibles de joueur IA: " + aiWallet.toString() + "(Total : "+  aiWallet.getSum() + "k)\n");
+            if(!aiWallet.getTokens().isEmpty()){
+                Random rand = new Random();
+                Token aiBetToken = aiWallet.getTokens().get(rand.nextInt(aiWallet.getTokens().size()));
+                model.bet(aiBetToken, model.getAIPlayer());
+                System.out.println("L'IA mise " + aiBetToken.getValue() + "k\n");
+
+            }
+            else{
+                System.out.println("L'IA n'a plus de jetons pour miser\n");
+
+            }
+            Wallet humanWallet = model.getHuman().getWallet();
+            Token betToken = null;
+            while(betToken == null) {
+                System.out.println("Veuillez placer vos mises\n");
+                System.out.println("jetons disponibles de joueur humain: " + humanWallet.toString() + "(Total : "+  humanWallet.getSum() + "k)\n");
+                System.out.println("Entrez la valeur de votre mise (ex:1, 2, 3, 5, 10) : ");
+                try{
+                    int betVal = scanner.nextInt();
+                    scanner.nextLine();
+                    for(Token t : humanWallet.getTokens()){
+                        if(t.getValue()==betVal){
+                            betToken = t;
+                            break;
+                        }
+                    }
+                    
+                    if(betToken != null){
+                        model.bet(betToken, model.getHuman());
+                        System.out.println("Vous misez " + betVal + "k\n");
+
+                    }
+                    else{
+                        System.out.println("Vous n'avez pas ce jeton dans ton portefeuille. Réssayez\n");
+                    }
+                }catch(InputMismatchException e){
+                    System.out.println("Entrée invalide. Veuillez entrer un nombre entier.\n");
+                    scanner.nextLine();
+                }
+
+            }
+ 
+
+
+
             model.distributeTwoCards();
             System.out.println("-----------Nouvelle partie commencée---------\n");
             BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
@@ -29,7 +78,8 @@ public class GameLauncher {
             System.out.println("Dealer : " + dealerHand + "\n" + "Nombre de points :" + dealerHand.getPoints());
             System.out.println("IA : " + aiHand + "\n" + "Nombre de points :" + aiHand.getPoints());
             System.out.println("Joueur : " + humanHand + "\n" + "Nombre de points :" + humanHand.getPoints());
-            model.play();         
+            model.play(); 
+                        
             System.out.println("-----------------------------------------------");
            
             List<Player> winners = model.getWinners();
@@ -61,6 +111,11 @@ public class GameLauncher {
            else {
                 System.out.println("Aucun n'a gagné !!!");
            }
+           
+
+           model.finalizeBets();
+           System.out.println("Wallet de IA : "+ aiWallet.toString() + "(Total : " + aiWallet.getSum() + "k)");
+           System.out.println("Wallet de humain : "+ humanWallet.toString() + "(Total : " + humanWallet.getSum() + "k)");
 
             
 

@@ -280,6 +280,59 @@ public class TableBlackJack extends AbstractListenableModel {
         executeDealer();
     }
 
+    /*
+     * Gère le paiement des joueurs en fonction du résultat
+     */
+    public void payPlayer(Player player, boolean won, boolean tie){
+        Token betToken = player.getBetToken();
+        if(betToken == null){
+            return; 
+        }
+
+        int val = betToken.getValue();
+        if(won){//gagne 2x
+            System.out.println(player.getName() + " gagne et reçoit " + (2*val) + "k");
+            bank.removeToken(betToken);
+            bank.removeToken(betToken);
+            player.getWallet().addToken(new Token(val,true));
+            player.getWallet().addToken(new Token(val,true));
+        }
+        else if(tie){ // egalité donc remboursement
+            System.out.println(player.getName() + " a une égalité . Remboursement de " + val + "k");
+            bank.removeToken(betToken);
+            player.getWallet().addToken(new Token(val,true));
+        }
+        else{// perdu , la bank garde le jeton
+            System.out.println(player.getName() + " perd et la banque garde " + val + "k");
+            bank.addToken(betToken);
+        }
+        player.clearBetToken();//on nettoie les jetons misés
+   
+    }
+
+    /*
+     * Finalise les paris de tous les joueurs à la fin de la partie
+     */
+    public void finalizeBets(){
+        List<Player> winners = getWinners();
+        int dPoints = ((BlackjackHand) this.getDealer().getHand()).getPoints();
+        for(Player p : List.of(human,aiPlayer)){
+            BlackjackHand pHand = (BlackjackHand) p.getHand();
+            int pPoints = pHand.getPoints();
+            Token betToken = p.getBetToken();
+            if(betToken == null){//pas de mise 
+                continue;
+            }
+
+            boolean won = winners != null && winners.contains(p);
+            boolean tie = pPoints == dPoints && pPoints<=21;
+            payPlayer(p, won, tie);
+        }
+        fireChange();
+    }
+
+
+
 
    
 }
