@@ -275,8 +275,8 @@ public class TableBlackJack extends AbstractListenableModel {
 
 
     public void play(){
-        execute(aiPlayer);
         execute(human);
+        execute(aiPlayer);
         executeDealer();
     }
 
