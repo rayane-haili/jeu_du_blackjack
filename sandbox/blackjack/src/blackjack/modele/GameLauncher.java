@@ -35,7 +35,14 @@ public class GameLauncher {
                 System.out.println("L'IA n'a plus de jetons pour miser\n");
 
             }
+
+            //on verifie que le joueur humain a des jetons pour miser
             Wallet humanWallet = model.getHuman().getWallet();
+            if(humanWallet.getTokens().isEmpty()){
+                System.out.println("Vous n'avez plus de jetons. Game Over !");
+                break;
+            }
+
             Token betToken = null;
             while(betToken == null) {
                 System.out.println("Veuillez placer vos mises\n");
@@ -111,7 +118,7 @@ public class GameLauncher {
            else {
                 System.out.println("Aucun n'a gagné !!!");
            }
-           
+
 
            model.finalizeBets();
            System.out.println("Wallet de IA : "+ aiWallet.toString() + "(Total : " + aiWallet.getSum() + "k)");
