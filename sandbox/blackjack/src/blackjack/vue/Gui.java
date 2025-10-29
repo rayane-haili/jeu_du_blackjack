@@ -2,6 +2,7 @@ package blackjack.vue;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 import blackjack.modele.*;
 import cartes.players.*;
 import blackjack.controleur.*;
@@ -122,93 +123,112 @@ public class Gui extends JFrame {
     }
 
 
-
-    public void graphicHumanExecute(){
-        this.buttonController.activateButtons();
-        JOptionPane.showMessageDialog(this,"Humain c'est à ton tour de jouer : HIT or STAND");
-        
-        BlackjackHand hand = (BlackjackHand) model.getHuman().getHand();
-        if(hand.getPoints()==21){
-            JOptionPane.showMessageDialog(this,"humain a un BlackJack");
-            return;
-        }
-        /*while(true){ 
-            if(hand.getPoints() >= 21 || this.buttonController.getStandPressed() == true ) break; //le joueur arrete de piocher
-        }*/
-      /* while(!model.isOver()){
-           if(hand.getPoints() >= 21 || this.buttonController.getStandPressed() == true ) break; //le joueur arrete de piocher
-       }*/
-       
+    public void playAITurn(Runnable onFinished) {
+        BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
+        JOptionPane.showMessageDialog(this, "Tour de IA!");
+        Timer timer = new Timer(3000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                model.execute(model.getAIPlayer());
+                onFinished.run();
+            }
+        });
+        timer.setRepeats(false);
+        timer.start();
     }
 
-    public void graphicPlay(){
-        model.execute(model.getAIPlayer());
-        this.graphicHumanExecute();
-        model.executeDealer();
+    public void startHumanTurn(Runnable onFinished) {
+        buttonController.startHumanTurn(onFinished);
+    }
+    
+    public void playDealerTurn(Runnable onFinished){
+        BlackjackHand dealerHand = (BlackjackHand)model.getDealer().getHand();
+        JOptionPane.showMessageDialog(this, "Tour de Dealer!");
+        Timer timer = new Timer(3000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                model.executeDealer();
+                onFinished.run();
+            }
+        });
+        timer.setRepeats(false);
+        timer.start();
     }
 
 
     public void orchestrator(){
-        do{
             model.reboot();
             model.distributeTwoCards();
             BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
             BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
             BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
-
-            this.graphicPlay();         
-           
-            java.util.List<Player> winners = model.getWinners();
-            if(winners != null){
-                for(Player p : winners){
-                    String name = p.getName();
-                    int score = ((BlackjackHand) p.getHand()).getPoints();
-                    //System.out.println(name + " a gagné avec : " + score + " points !");
-                    JOptionPane.showMessageDialog(this,name + " a gagné avec : " + score + " points !");
-
-                }
-                if(!winners.contains(model.getHuman())){
-                     if(humanHand.getPoints() == dealerHand.getPoints() && humanHand.getPoints() <= 21){
-                        //System.out.println("Egalité entre human et dealer !");
-                        JOptionPane.showMessageDialog(this,"Egalité entre human et dealer !");
-                    } else {
-                        //System.out.println("Human a perdu !");
-                        JOptionPane.showMessageDialog(this,"Human a perdu");
-                    }
-                }
-
-                if(!winners.contains(model.getAIPlayer())){
-                    if(aiHand.getPoints() == dealerHand.getPoints() && aiHand.getPoints() <= 21){
-                        //System.out.println("Egalité entre IA et dealer !");
-                        JOptionPane.showMessageDialog(this,"Egalité entre IA et dealer !");
-                    }else {
-                        //System.out.println("IA a perdu !");
-                        JOptionPane.showMessageDialog(this,"IA a perdu !");
-                    }
-                    
-                }
-                
-           }
-           else {
-                //System.out.println("Aucun n'a gagné !!!");
-                JOptionPane.showMessageDialog(this,"Aucun n'a gagné !!!");
-           }
-
             
+            System.out.println("=== DEBUG CARTES ===");
+            System.out.println("Humain: " + humanHand.getCards() + " = " + humanHand.getPoints() + " points");
+            System.out.println("IA: " + aiHand.getCards() + " = " + aiHand.getPoints() + " points");
+            System.out.println("Dealer: " + dealerHand.getCards() + " = " + dealerHand.getPoints() + " points");
 
-            //System.out.println("Refaire une partie ? O/N");
-            int choice = JOptionPane.showConfirmDialog(this, "Refaire une partie ?", "Confirmation", JOptionPane.YES_NO_OPTION);
-                if(choice == JOptionPane.NO_OPTION){
-                    //System.out.println("Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
-                    JOptionPane.showMessageDialog(this,"Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
-                    System.exit(0);
-                   // break;
-
+            this.playAITurn(new Runnable() {
+                @Override
+                public void run() {
+                    Gui.this.startHumanTurn(new Runnable() {
+                        @Override
+                        public void run() {
+                            Gui.this.playDealerTurn(new Runnable() {
+                                @Override
+                                public void run() {
+                                    Gui.this.showResultsAndAskForNewGame();
+                                }
+                            });
+                        }
+                    });
                 }
+            });     
+    }
 
-            } while(true);
 
+    public void showResultsAndAskForNewGame() {
+        java.util.List<Player> winners = model.getWinners();
+        if(winners != null){
+            for(Player p : winners){
+                String name = p.getName();
+                int score = ((BlackjackHand) p.getHand()).getPoints();
+                JOptionPane.showMessageDialog(this,name + " a gagné avec : " + score + " points !");
+            }
+            
+            BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
+            BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
+            BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
+            
+            if(!winners.contains(model.getHuman())){
+                if(humanHand.getPoints() == dealerHand.getPoints() && humanHand.getPoints() <= 21){
+                    JOptionPane.showMessageDialog(this,"Egalité entre human et dealer !");
+                } else {
+                    JOptionPane.showMessageDialog(this,"Human a perdu");
+                }
+            }
+
+            if(!winners.contains(model.getAIPlayer())){
+                if(aiHand.getPoints() == dealerHand.getPoints() && aiHand.getPoints() <= 21){
+                    JOptionPane.showMessageDialog(this,"Egalité entre IA et dealer !");
+                }else {
+                    JOptionPane.showMessageDialog(this,"IA a perdu !");
+                }
+            }
         }
+        else {
+                JOptionPane.showMessageDialog(this,"Aucun n'a gagné !!!");
+        }
+
+        int choice = JOptionPane.showConfirmDialog(this, "Refaire une partie ?", "Confirmation", JOptionPane.YES_NO_OPTION);
+        if(choice == JOptionPane.NO_OPTION){
+            JOptionPane.showMessageDialog(this,"Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
+            System.exit(0);
+        } else {
+            orchestrator();
+        }
+        
+    }
 
 
         public static void main(String[] args) {
