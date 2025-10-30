@@ -21,6 +21,9 @@ public class GameLauncher {
         do {
             model.reboot();
             System.out.println("-------------------Placement des mises ----------------:\n");
+            Wallet bank = model.getBank();
+            System.out.println("La Banque : " +  "(Total : "+  bank.getSum() + "k)\n");
+            
             //on verifie que le joueur humain a des jetons pour miser
             Wallet humanWallet = model.getHuman().getWallet();
             if(humanWallet.getTokens().isEmpty()){
@@ -125,7 +128,8 @@ public class GameLauncher {
            for(String message : model.getGameMessages()){
                 System.out.println(message);
            }
-           
+            System.out.println("la banque: " + "(Total : "+  bank.getSum() + "k)\n");
+
            System.out.println("Wallet de humain : "+ humanWallet.toString() + "(Total : " + humanWallet.getSum() + "k)");
            System.out.println("Wallet de IA : "+ aiWallet.toString() + "(Total : " + aiWallet.getSum() + "k)");
 

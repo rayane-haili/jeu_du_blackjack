@@ -36,7 +36,7 @@ public class TableBlackJack extends AbstractListenableModel {
     }
 
     private void initBankCapital(){
-        int[][] jetons = {{1,10},{2,10},{3,10},{5,10},{10,10}};
+        int[][] jetons = {{1,21},{2,17},{3,15},{5,16},{10,13}};
         for(int[] j : jetons){
             int val = j[0];
             int occurences = j[1];
@@ -48,6 +48,7 @@ public class TableBlackJack extends AbstractListenableModel {
             }
         }
     }
+
 
 
 
