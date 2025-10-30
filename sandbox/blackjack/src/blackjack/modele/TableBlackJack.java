@@ -2,6 +2,8 @@ package blackjack.modele;
 
 import java.util.*;
 
+import javax.swing.ListModel;
+
 import blackjack.modele.player.*;
 import cartes.cards.*;
 import blackjack.modele.strategy.*;
@@ -17,6 +19,7 @@ public class TableBlackJack extends AbstractListenableModel {
     private AIPlayer aiPlayer;
     private Player currentPlayer;
     private Wallet bank;// banque du casino , capital
+    private final List<String> gameMessages = new ArrayList<>();
 
 
 
@@ -28,7 +31,8 @@ public class TableBlackJack extends AbstractListenableModel {
         this.dealer = new Dealer(new BlackjackHand());
         this.currentPlayer = this.human;
         this.bank = new Wallet(false);//banque vide au début
-        initBankCapital();        
+        initBankCapital(); 
+
     }
 
     private void initBankCapital(){
@@ -98,6 +102,7 @@ public class TableBlackJack extends AbstractListenableModel {
             this.getDealer().getHand().clearHand(); 
             this.deck.reinitialize();
             this.currentPlayer = this.human;
+            this.gameMessages.clear();
             fireChange();
         
     }
@@ -280,40 +285,50 @@ public class TableBlackJack extends AbstractListenableModel {
         executeDealer();
     }
 
+    public List<String> getGameMessages(){
+        return this.gameMessages;
+    }
+
     /*
      * Gère le paiement des joueurs en fonction du résultat
      */
-    public void payPlayer(Player player, boolean won, boolean tie){
+    public String payPlayer(Player player, boolean won, boolean tie){
         Token betToken = player.getBetToken();
         if(betToken == null){
-            return; 
+            return null; 
         }
 
         int val = betToken.getValue();
+        String message ;
         if(won){//gagne 2x
-            System.out.println(player.getName() + " gagne et reçoit " + (2*val) + "k");
+            message = player.getName() + " gagne et reçoit " + (2*val) + "k";
+            //System.out.println(player.getName() + " gagne et reçoit " + (2*val) + "k");
             bank.removeToken(betToken);
             bank.removeToken(betToken);
             player.getWallet().addToken(new Token(val,true));
             player.getWallet().addToken(new Token(val,true));
         }
         else if(tie){ // egalité donc remboursement
-            System.out.println(player.getName() + " a une égalité . Remboursement de " + val + "k");
+            message = player.getName() + " a une égalité . Remboursement de " + val + "k";
+            //System.out.println(player.getName() + " a une égalité . Remboursement de " + val + "k");
             bank.removeToken(betToken);
             player.getWallet().addToken(new Token(val,true));
         }
         else{// perdu , la bank garde le jeton
-            System.out.println(player.getName() + " perd et la banque garde " + val + "k");
+            message = player.getName() + " perd et la banque garde " + val + "k";
+            //System.out.println(player.getName() + " perd et la banque garde " + val + "k");
             bank.addToken(betToken);
         }
         player.clearBetToken();//on nettoie les jetons misés
-   
+        return message;
     }
 
     /*
      * Finalise les paris de tous les joueurs à la fin de la partie
      */
     public void finalizeBets(){
+        gameMessages.clear();
+
         List<Player> winners = getWinners();
         int dPoints = ((BlackjackHand) this.getDealer().getHand()).getPoints();
         for(Player p : List.of(human,aiPlayer)){
@@ -326,7 +341,13 @@ public class TableBlackJack extends AbstractListenableModel {
 
             boolean won = winners != null && winners.contains(p);
             boolean tie = pPoints == dPoints && pPoints<=21;
-            payPlayer(p, won, tie);
+            // on récupère le message et notifie les vues
+            String res = payPlayer(p, won, tie);
+            if(res != null){
+                gameMessages.add(res);
+            }
+
+
         }
         fireChange();
     }

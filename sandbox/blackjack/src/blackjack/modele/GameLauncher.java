@@ -122,6 +122,10 @@ public class GameLauncher {
 
 
            model.finalizeBets();  
+           for(String message : model.getGameMessages()){
+                System.out.println(message);
+           }
+           
            System.out.println("Wallet de humain : "+ humanWallet.toString() + "(Total : " + humanWallet.getSum() + "k)");
            System.out.println("Wallet de IA : "+ aiWallet.toString() + "(Total : " + aiWallet.getSum() + "k)");
 
