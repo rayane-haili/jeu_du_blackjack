@@ -285,6 +285,9 @@ public class TableBlackJack extends AbstractListenableModel {
         executeDealer();
     }
 
+    /*
+     * Retourne les messages de la partie en cours
+     */
     public List<String> getGameMessages(){
         return this.gameMessages;
     }
