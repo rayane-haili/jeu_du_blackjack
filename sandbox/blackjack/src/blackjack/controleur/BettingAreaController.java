@@ -11,12 +11,15 @@ import java.awt.event.ActionListener;
 
 
 public class BettingAreaController {
+    Gui gui;
     PlayerTokenStackView sourceView;
     TableBlackJack model;
     Player player;
     public static Runnable onBetPlacedCallback;
+    boolean betPlaced = false ;
     
-    public BettingAreaController(PlayerTokenStackView sourceView, Player player, TableBlackJack model){
+    public BettingAreaController(Gui gui,PlayerTokenStackView sourceView, Player player, TableBlackJack model){
+        this.gui = gui;
         this.sourceView = sourceView;
         this.player = player;
         this.model = model;
@@ -24,6 +27,9 @@ public class BettingAreaController {
         this.sourceView.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
+                if(betPlaced){
+                    return ;
+                }
                 int clicX = e.getX();
                 int clicY = e.getY();
                 for(int i=0; i<sourceView.getTokenArea().size();i++){
@@ -32,6 +38,7 @@ public class BettingAreaController {
                         Token token = player.getWallet().getTokens().get(i);
                         System.out.println(token);
                         model.bet(token,player);
+                        betPlaced = true;
                         
                         //la mise est placée
                         if (onBetPlacedCallback != null) {
@@ -43,6 +50,17 @@ public class BettingAreaController {
             }
         });
     }
+
+    public void resetBet() {
+        betPlaced = false;
+        sourceView.repaint();
+    }
+    
+    public boolean isBetPlaced() {
+        return betPlaced;
+    }
+
+
     
     //définir le callback
     public static void placeBet(Runnable onFinished) {

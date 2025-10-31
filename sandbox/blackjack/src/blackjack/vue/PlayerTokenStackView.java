@@ -8,12 +8,22 @@ import blackjack.modele.*;
 
 public class PlayerTokenStackView extends View {
     private Wallet wallet;
+    private static final int TOKEN_WIDTH = 60;
+    private static final int TOKEN_HEIGHT = 60;
+    private static final int TOKEN_SPACING = 10;
 
     public PlayerTokenStackView(TableBlackJack model, Player player) {
         super(model, player);
         this.wallet = player.getWallet();
         setOpaque(false);
         setSize(getPreferredSize());
+        updateTokenAreas();
+    }
+
+    @Override
+    public void somethingHasChanged(Object source) {
+        updateTokenAreas(); // Cette vue spécifique met à jour ses zones
+        repaint();
     }
     
     @Override
@@ -37,13 +47,9 @@ public class PlayerTokenStackView extends View {
         Graphics2D g2d = (Graphics2D) g;
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         
-        java.util.List<Token> tokens = this.wallet.getTokens();
-        //Collections.shuffle(tokens);
+        java.util.List<Token> tokens = player.getWallet().getTokens();
         if (tokens == null || tokens.isEmpty()) return;
 
-        int tokenWidth = 60;   
-        int tokenHeight = 60;  
-        
         int startX = 10;
         int startY = 10;
         
@@ -62,25 +68,25 @@ public class PlayerTokenStackView extends View {
                 default: tokenColor = Color.GRAY;
             }
             
-            int x = startX + (i * 2 * (tokenWidth / 2)) - 10;
+            // Utiliser la même logique de positionnement que updateTokenAreas
+            int x = startX + (i * 2 * (TOKEN_WIDTH / 2)) - 10;
             int y = startY;
             
             // Dessiner le jeton
             g2d.setColor(tokenColor);
-            g2d.fillOval(x, y, tokenWidth, tokenHeight);
-            tokenArea.add(new Rectangle(x, y,tokenWidth, tokenHeight));
+            g2d.fillOval(x, y, TOKEN_WIDTH, TOKEN_HEIGHT);
             
             // Contour
             g2d.setColor(Color.WHITE);
-            g2d.drawOval(x, y, tokenWidth, tokenHeight);
+            g2d.drawOval(x, y, TOKEN_WIDTH, TOKEN_HEIGHT);
             
             // Valeur au centre
             g2d.setColor(Color.WHITE);
             g2d.setFont(new Font("Arial", Font.BOLD, 14));
             String value = String.valueOf(token.getValue());
             int textWidth = g2d.getFontMetrics().stringWidth(value);
-            int textX = x + (tokenWidth - textWidth) / 2;
-            int textY = y + tokenHeight / 2 + 5;
+            int textX = x + (TOKEN_WIDTH - textWidth) / 2;
+            int textY = y + TOKEN_HEIGHT / 2 + 5;
             g2d.drawString(value, textX, textY);
         }
         
@@ -89,7 +95,24 @@ public class PlayerTokenStackView extends View {
             g2d.setFont(new Font("Arial", Font.BOLD, 16));
             g2d.setColor(Color.WHITE);
             String totalText = "Total: " + tokens.size() + " jetons";
-            g2d.drawString(totalText, startX, startY + tokenHeight + 30);
+            g2d.drawString(totalText, startX, startY + TOKEN_HEIGHT + 30);
+        }
+    }
+
+    protected void updateTokenAreas() {
+        tokenArea.clear(); // Vider les anciennes zones
+        
+        java.util.List<Token> tokens = player.getWallet().getTokens();
+        int startX = 10;
+        int startY = 10;
+        
+        for (int i = 0; i < tokens.size(); i++) {
+            // Même calcul de position que dans paintComponent !
+            int x = startX + (i * 2 * (TOKEN_WIDTH / 2)) - 10;
+            int y = startY;
+            
+            // Créer la zone cliquable pour ce jeton
+            tokenArea.add(new Rectangle(x, y, TOKEN_WIDTH, TOKEN_HEIGHT));
         }
     }
 }

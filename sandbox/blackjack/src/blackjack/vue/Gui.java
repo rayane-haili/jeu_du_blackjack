@@ -58,7 +58,7 @@ public class Gui extends JFrame {
         // Ajout du contrôleur ici pour lier les boutons
         this.buttonController = new ButtonController(this, model);
         this.buttonController.disableButtons();
-        this.controllerBetHuman = new BettingAreaController(humanStackView,model.getHuman(),model);
+        this.controllerBetHuman = new BettingAreaController(this,humanStackView,model.getHuman(),model);
     }
 
     private void setupMainPanel() {
@@ -223,7 +223,9 @@ public class Gui extends JFrame {
             JOptionPane.showMessageDialog(this,"Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
             System.exit(0);
         } else {
+            controllerBetHuman.resetBet();
             orchestrator();
+            
         }
         
     }
