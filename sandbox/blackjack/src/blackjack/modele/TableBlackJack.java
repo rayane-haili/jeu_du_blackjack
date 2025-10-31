@@ -285,11 +285,10 @@ public class TableBlackJack extends AbstractListenableModel {
                     break;
                 }
                 System.out.println(player.getName() + " pioche une carte");
-                System.out.println("Nouvelle main : " + hand);
-                System.out.println("Points : " + hand.getPoints());        
+                System.out.println("Nouvelle main : " + hand + " (points :" + hand.getPoints() +")");
             }
             else if(choice == 2){
-                System.out.println(player.getName() + " reste avec " + hand.getPoints() + "points");
+                System.out.println(player.getName() + " reste avec " + hand.getPoints() + " points");
                 break;
             }
             if(hand.getPoints() >= 21) break; //le joueur arrete de piocher
@@ -302,7 +301,7 @@ public class TableBlackJack extends AbstractListenableModel {
         System.out.println("\n----------------------C'est au tour du dealer----------------");
         dealer.AllVisible();
         fireChange();
-        System.out.println("Main du dealer : " + dHand + "\nPoints : " + dHand.getPoints());
+        System.out.println("Main du dealer : " + dHand + "(Points : " + dHand.getPoints() + ")\n");
 
         int choice = dealer.chooseMove();
         while(choice == Dealer.HIT ){//choice == Dealer.HIT && !model.isOver()
@@ -312,11 +311,10 @@ public class TableBlackJack extends AbstractListenableModel {
                 break;
             }
             System.out.println("Dealer pioche une carte ");
-            System.out.println("Main du dealer : " + dHand);
-            System.out.println("Points : "+ dHand.getPoints() +"\n");
+            System.out.println("Main du dealer : " + dHand + "(Points : " + dHand.getPoints() + ")\n");
             choice = dealer.chooseMove();
         }
-        System.out.println("Le dealer reste avec " + dHand.getPoints() +"\n");
+        System.out.println("Le dealer reste avec " + dHand.getPoints() +" points\n");
 
     }
     public Deck getDeck(){

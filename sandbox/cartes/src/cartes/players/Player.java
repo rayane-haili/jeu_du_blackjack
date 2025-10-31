@@ -25,6 +25,10 @@ public abstract class Player {
         return this.name;
     }
 
+    public void setName(String name){
+        this.name = name;
+    }
+
 
     public Hand getHand(){
         return this.hand;

@@ -12,7 +12,14 @@ public class GameLauncher {
         Scanner scanner = new Scanner(System.in);
         char reponse;
         TableBlackJack model = new TableBlackJack();
-        System.out.println("Bienvenue au jeu de BlackJack\n");
+        System.out.println("Veuillez entrer votre nom : ");
+        String pName = scanner.nextLine().trim();
+        if(!pName.isEmpty()){
+            model.getHuman().setName(pName);
+        }
+        System.out.println("Bienvenue " + model.getHuman().getName() + " au BlackJack !\n");
+
+        //System.out.println("Bienvenue au jeu de BlackJack\n");
         System.out.println("--- RÈGLES DU JEU ---\n");
         System.out.println("- Les gagnants sont affichés à la fin de chaque partie\n");
         System.out.println("- Si le dealer n'est pas affiché comme gagnant, cela signifie qu'il a perdu\n");
@@ -74,9 +81,9 @@ public class GameLauncher {
             BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
             BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
 
-            System.out.println("Dealer : " + dealerHand + "\n" + "Nombre de points :" + dealerHand.getPoints());
-            System.out.println("Joueur : " + humanHand + "\n" + "Nombre de points :" + humanHand.getPoints());
-            System.out.println("IA : " + aiHand + "\n" + "Nombre de points :" + aiHand.getPoints());
+            System.out.println("Dealer : " + dealerHand +  " (points : " + dealerHand.getPoints() + ")");
+            System.out.println(model.getHuman().getName() + " : " + humanHand + " (points : " + humanHand.getPoints() + ")");
+            System.out.println("IA : " + aiHand + " (points : " + aiHand.getPoints() + ")");
 
             model.play(); 
                         
@@ -117,9 +124,9 @@ public class GameLauncher {
            for(String message : model.getGameMessages()){
                 System.out.println(message);
            }
-            System.out.println("la banque: " + "(Total : "+  bank.getSum() + "k)\n");
 
-           System.out.println("Wallet de humain : "+ humanWallet.toString() + "(Total : " + humanWallet.getSum() + "k)");
+           System.out.println("\nla banque: " + "(Total : "+  bank.getSum() + "k)");
+           System.out.println("Wallet de " + model.getHuman().getName() + " : " + humanWallet.toString() + "(Total : " + humanWallet.getSum() + "k)");
            System.out.println("Wallet de IA : "+ aiWallet.toString() + "(Total : " + aiWallet.getSum() + "k)");
 
             
