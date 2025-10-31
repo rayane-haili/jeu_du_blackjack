@@ -65,9 +65,9 @@ public class GameLauncher {
             }
             
             // IA mise automatique
-            Token aiBetToken = model.AIPlaceBet();
-            if(aiBetToken != null){
-                System.out.println("L'IA mise " + aiBetToken.getValue() + "k\n");
+            boolean isPlace = model.AIPlaceBet();
+            if(isPlace){
+                System.out.println("L'IA mise " + model.getAIPlayer().getBetToken());
 
             }
             else{

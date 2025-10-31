@@ -93,16 +93,16 @@ public class TableBlackJack extends AbstractListenableModel {
     /*
      * L'IA place une mise aléatoire
      */
-    public Token AIPlaceBet(){
+    public boolean AIPlaceBet(){
         Wallet aiWallet = aiPlayer.getWallet();
         if(aiWallet == null || aiWallet.getTokens().isEmpty()){
-            return null;
+            return false;
         }
         Random rand = new Random();
         Token aiBetToken = aiWallet.getTokens().get(rand.nextInt(aiWallet.getTokens().size()));
         bet(aiBetToken, aiPlayer);
         fireChange();
-        return aiBetToken;
+        return true;
     }
 
     /*

@@ -23,7 +23,8 @@ public class Gui extends JFrame {
     PlayerTokenFlatView iaFlatView;
     ButtonController buttonController;
     PlayerTokenStackView dealerStackView;
-    private boolean isHumanTurn;
+    boolean isHumanTurn;
+    private Runnable onHumanBetPlacedCallback;
     
     public Gui() {
         super("BlackJack");
@@ -140,6 +141,10 @@ public class Gui extends JFrame {
     public void startHumanTurn(Runnable onFinished) {
         buttonController.startHumanTurn(onFinished);
     }
+
+    public void startHumanBetting(Runnable onFinished) {
+        BettingAreaController.placeBet(onFinished);
+    }
     
     public void playDealerTurn(Runnable onFinished){
         BlackjackHand dealerHand = (BlackjackHand)model.getDealer().getHand();
@@ -157,69 +162,59 @@ public class Gui extends JFrame {
 
 
     public void orchestrator(){
-            model.reboot();
-            model.distributeTwoCards();
-            BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
-            BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
-            BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
-            
-            System.out.println("=== DEBUG CARTES ===");
-            System.out.println("Humain: " + humanHand.getCards() + " = " + humanHand.getPoints() + " points");
-            System.out.println("IA: " + aiHand.getCards() + " = " + aiHand.getPoints() + " points");
-            System.out.println("Dealer: " + dealerHand.getCards() + " = " + dealerHand.getPoints() + " points");
+        model.reboot();
+        boolean isPlace = model.AIPlaceBet();
+        if(!isPlace){
+            JOptionPane.showMessageDialog(this,"Ia s'est fait plumé");
+        }
+        
+        // nous devons attendre que l'humain mise
+        this.startHumanBetting(new Runnable() {
+            @Override
+            public void run() {
+                // Maintenant on peut distribuer
+                model.distributeTwoCards();
+                BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
+                BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
+                BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
+                
+                System.out.println("=== DEBUG CARTES ===");
+                System.out.println("Humain: " + humanHand.getCards() + " = " + humanHand.getPoints() + " points");
+                System.out.println("IA: " + aiHand.getCards() + " = " + aiHand.getPoints() + " points");
+                System.out.println("Dealer: " + dealerHand.getCards() + " = " + dealerHand.getPoints() + " points");
 
-            this.playAITurn(new Runnable() {
-                @Override
-                public void run() {
-                    Gui.this.startHumanTurn(new Runnable() {
-                        @Override
-                        public void run() {
-                            Gui.this.playDealerTurn(new Runnable() {
-                                @Override
-                                public void run() {
-                                    Gui.this.showResultsAndAskForNewGame();
-                                }
-                            });
-                        }
-                    });
-                }
-            });     
+                Gui.this.playAITurn(new Runnable() {
+                    @Override
+                    public void run() {
+                        Gui.this.startHumanTurn(new Runnable() {
+                            @Override
+                            public void run() {
+                                Gui.this.playDealerTurn(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        Gui.this.model.finalizeBets();
+                                        java.util.List<String> message = Gui.this.model.getGameMessages();
+                                        Gui.this.showResultsAndAskForNewGame(message);
+
+                                    }
+                                });
+                            }
+                        });
+                    }
+                });
+            }
+        });     
     }
 
-
-    public void showResultsAndAskForNewGame() {
-        java.util.List<Player> winners = model.getWinners();
-        if(winners != null){
-            for(Player p : winners){
-                String name = p.getName();
-                int score = ((BlackjackHand) p.getHand()).getPoints();
-                JOptionPane.showMessageDialog(this,name + " a gagné avec : " + score + " points !");
-            }
-            
-            BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
-            BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
-            BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
-            
-            if(!winners.contains(model.getHuman())){
-                if(humanHand.getPoints() == dealerHand.getPoints() && humanHand.getPoints() <= 21){
-                    JOptionPane.showMessageDialog(this,"Egalité entre human et dealer !");
-                } else {
-                    JOptionPane.showMessageDialog(this,"Human a perdu");
-                }
-            }
-
-            if(!winners.contains(model.getAIPlayer())){
-                if(aiHand.getPoints() == dealerHand.getPoints() && aiHand.getPoints() <= 21){
-                    JOptionPane.showMessageDialog(this,"Egalité entre IA et dealer !");
-                }else {
-                    JOptionPane.showMessageDialog(this,"IA a perdu !");
-                }
-            }
-        }
-        else {
-                JOptionPane.showMessageDialog(this,"Aucun n'a gagné !!!");
-        }
-
+    public void showResultsAndAskForNewGame(java.util.List<String> message) { 
+        String affichage = String.join("\n", message); 
+    
+        // Créer un JTextArea avec le message
+        JTextArea textArea = new JTextArea(affichage);
+        textArea.setEditable(false);
+        textArea.setPreferredSize(new Dimension(500, 300)); 
+        // Afficher directement dans JOptionPane 
+        JOptionPane.showMessageDialog(this, textArea, "Résultats de la partie", JOptionPane.INFORMATION_MESSAGE);
         int choice = JOptionPane.showConfirmDialog(this, "Refaire une partie ?", "Confirmation", JOptionPane.YES_NO_OPTION);
         if(choice == JOptionPane.NO_OPTION){
             JOptionPane.showMessageDialog(this,"Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");

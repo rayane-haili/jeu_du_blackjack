@@ -6,16 +6,21 @@ import blackjack.modele.*;
 import blackjack.vue.*;
 import cartes.players.*;
 import cartes.token.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 
 public class BettingAreaController {
     PlayerTokenStackView sourceView;
     TableBlackJack model;
     Player player;
-    public BettingAreaController(PlayerTokenStackView sourceView,Player player,TableBlackJack model){
+    public static Runnable onBetPlacedCallback;
+    
+    public BettingAreaController(PlayerTokenStackView sourceView, Player player, TableBlackJack model){
         this.sourceView = sourceView;
         this.player = player;
         this.model = model;
+        
         this.sourceView.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -27,12 +32,20 @@ public class BettingAreaController {
                         Token token = player.getWallet().getTokens().get(i);
                         System.out.println(token);
                         model.bet(token,player);
+                        
+                        //la mise est placée
+                        if (onBetPlacedCallback != null) {
+                            onBetPlacedCallback.run();
+                        }
                         break;
                     }
                 }
-
             }
         });
     }
     
+    //définir le callback
+    public static void placeBet(Runnable onFinished) {
+        onBetPlacedCallback = onFinished;
+    }
 }
