@@ -143,6 +143,7 @@ public class Gui extends JFrame {
     }
 
     public void startHumanBetting(Runnable onFinished) {
+        JOptionPane.showMessageDialog(this, "Veuillez miser humain");
         BettingAreaController.placeBet(onFinished);
     }
     
@@ -163,16 +164,18 @@ public class Gui extends JFrame {
 
     public void orchestrator(){
         model.reboot();
-        boolean isPlace = model.AIPlaceBet();
-        if(!isPlace){
-            JOptionPane.showMessageDialog(this,"Ia s'est fait plumé");
-        }
+        
         
         // nous devons attendre que l'humain mise
         this.startHumanBetting(new Runnable() {
             @Override
             public void run() {
-                // Maintenant on peut distribuer
+                // Ia mise
+                boolean isPlace = model.AIPlaceBet();
+                if(!isPlace){
+                    JOptionPane.showMessageDialog(Gui.this,"Ia s'est fait plumé");
+                }
+                 // Maintenant on peut distribuer
                 model.distributeTwoCards();
                 BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
                 BlackjackHand dealerHand = (BlackjackHand )model.getDealer().getHand();
@@ -183,10 +186,10 @@ public class Gui extends JFrame {
                 System.out.println("IA: " + aiHand.getCards() + " = " + aiHand.getPoints() + " points");
                 System.out.println("Dealer: " + dealerHand.getCards() + " = " + dealerHand.getPoints() + " points");
 
-                Gui.this.playAITurn(new Runnable() {
+                Gui.this.startHumanTurn(new Runnable() {
                     @Override
                     public void run() {
-                        Gui.this.startHumanTurn(new Runnable() {
+                        Gui.this.playAITurn(new Runnable() {
                             @Override
                             public void run() {
                                 Gui.this.playDealerTurn(new Runnable() {
