@@ -24,4 +24,9 @@ public class SmartStrategy implements AIStrategy{
             return STAND;
         }
     }
+
+    @Override
+    public String toString(){
+        return "Smart Strategy";
+    }
 }

@@ -74,7 +74,6 @@ public class GameLauncher {
                 System.out.println("L'IA n'a plus de jetons pour miser\n");
             }
            
-
             model.distributeTwoCards();
             System.out.println("-----------Nouvelle partie commencée---------\n");
             BlackjackHand humanHand = (BlackjackHand)model.getHuman().getHand();
@@ -84,6 +83,7 @@ public class GameLauncher {
             System.out.println("Dealer : " + dealerHand +  " (points : " + dealerHand.getPoints() + ")");
             System.out.println(model.getHuman().getName() + " : " + humanHand + " (points : " + humanHand.getPoints() + ")");
             System.out.println("IA : " + aiHand + " (points : " + aiHand.getPoints() + ")");
+            System.out.println("L'IA utilise la stratégie : "+ model.getAIPlayer().getStrategy().toString() + " dans cette partie \n" );
 
             model.play(); 
                         

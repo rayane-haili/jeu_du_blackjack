@@ -19,4 +19,9 @@ public class RandomStrategy implements AIStrategy{
         }
     }
 
+    @Override
+    public String toString(){
+        return "Random Strategy";
+    }
+
 }

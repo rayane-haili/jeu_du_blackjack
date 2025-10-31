@@ -27,12 +27,18 @@ public class TableBlackJack extends AbstractListenableModel {
         super();
         this.deck = new Deck();
         this.human = new Human("humain",new BlackjackHand());
-        this.aiPlayer = new AIPlayer ( "IA", new BlackjackHand(), new SmartStrategy());//strategie à null
+        this.aiPlayer = new AIPlayer ( "IA", new BlackjackHand(), chooseRandomStrategies());//new SmartStrategy()
         this.dealer = new Dealer(new BlackjackHand());
         this.currentPlayer = this.human;
         this.bank = new Wallet(false);//banque vide au début
         initBankCapital(); 
 
+    }
+
+    private AIStrategy chooseRandomStrategies(){
+        AIStrategy[] strategies = {new SmartStrategy(), new RiskyStrategy(), new RandomStrategy()};
+        Random rand = new Random();
+        return strategies[rand.nextInt(strategies.length)];
     }
 
     private void initBankCapital(){
@@ -148,6 +154,7 @@ public class TableBlackJack extends AbstractListenableModel {
             this.deck.reinitialize();
             this.currentPlayer = this.human;
             this.gameMessages.clear();
+            aiPlayer.setStrategy(chooseRandomStrategies());
             fireChange();
         
     }

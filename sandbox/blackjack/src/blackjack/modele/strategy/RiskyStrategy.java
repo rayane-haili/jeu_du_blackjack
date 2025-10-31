@@ -16,4 +16,9 @@ public class RiskyStrategy implements AIStrategy{
         }
     }
 
+    @Override
+    public String toString(){
+        return "Risky Strategy";
+    }
+
 }

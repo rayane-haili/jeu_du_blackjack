@@ -14,8 +14,13 @@ public class AIPlayer extends Player{
         this.strategy = strategy;
         this.wallet = new Wallet(true);
     }
+    
     public void setStrategy(AIStrategy strategy){
         this.strategy = strategy;
+    }
+
+    public AIStrategy getStrategy(){
+        return this.strategy;
     }
 
     public int chooseMove(){
