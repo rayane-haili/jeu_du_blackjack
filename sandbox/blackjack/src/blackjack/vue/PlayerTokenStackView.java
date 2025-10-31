@@ -100,18 +100,15 @@ public class PlayerTokenStackView extends View {
     }
 
     protected void updateTokenAreas() {
-        tokenArea.clear(); // Vider les anciennes zones
+        tokenArea.clear(); // vider les anciennes zones
         
         java.util.List<Token> tokens = player.getWallet().getTokens();
         int startX = 10;
         int startY = 10;
         
         for (int i = 0; i < tokens.size(); i++) {
-            // Même calcul de position que dans paintComponent !
             int x = startX + (i * 2 * (TOKEN_WIDTH / 2)) - 10;
             int y = startY;
-            
-            // Créer la zone cliquable pour ce jeton
             tokenArea.add(new Rectangle(x, y, TOKEN_WIDTH, TOKEN_HEIGHT));
         }
     }
