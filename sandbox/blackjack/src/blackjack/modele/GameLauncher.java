@@ -26,30 +26,26 @@ public class GameLauncher {
             
             //on verifie que le joueur humain a des jetons pour miser
             Wallet humanWallet = model.getHuman().getWallet();
-            if(humanWallet.getTokens().isEmpty()){
+            Wallet aiWallet = model.getAIPlayer().getWallet();
+            
+            if(model.isPlayerBroke(model.getHuman())){
                 System.out.println("Vous n'avez plus de jetons. Game Over !");
                 break;
             }
 
-            Token betToken = null;
-            while(betToken == null) {
+            boolean humanValidBet = false;
+    
+            while(!humanValidBet) {
                 System.out.println("Veuillez placer vos mises\n");
                 System.out.println("jetons disponibles de joueur humain: " + humanWallet.toString() + "(Total : "+  humanWallet.getSum() + "k)\n");
                 System.out.println("Entrez la valeur de votre mise (ex:1, 2, 3, 5, 10) : ");
                 try{
+                    
                     int betVal = scanner.nextInt();
                     scanner.nextLine();
-                    for(Token t : humanWallet.getTokens()){
-                        if(t.getValue()==betVal){
-                            betToken = t;
-                            break;
-                        }
-                    }
-                    
-                    if(betToken != null){
-                        model.bet(betToken, model.getHuman());
+                    humanValidBet = model.humanPlaceBet(betVal);
+                    if(humanValidBet){
                         System.out.println("Vous misez " + betVal + "k\n");
-
                     }
                     else{
                         System.out.println("Vous n'avez pas ce jeton dans ton portefeuille. Réssayez\n");
@@ -61,23 +57,16 @@ public class GameLauncher {
 
             }
             
-            
-            
             // IA mise automatique
-            Wallet aiWallet = model.getAIPlayer().getWallet();
-            System.out.println("jetons disponibles de joueur IA: " + aiWallet.toString() + "(Total : "+  aiWallet.getSum() + "k)\n");
-            if(!aiWallet.getTokens().isEmpty()){
-                Random rand = new Random();
-                Token aiBetToken = aiWallet.getTokens().get(rand.nextInt(aiWallet.getTokens().size()));
-                model.bet(aiBetToken, model.getAIPlayer());
+            Token aiBetToken = model.AIPlaceBet();
+            if(aiBetToken != null){
                 System.out.println("L'IA mise " + aiBetToken.getValue() + "k\n");
 
             }
             else{
                 System.out.println("L'IA n'a plus de jetons pour miser\n");
-
             }
-
+           
 
             model.distributeTwoCards();
             System.out.println("-----------Nouvelle partie commencée---------\n");

@@ -84,6 +84,48 @@ public class TableBlackJack extends AbstractListenableModel {
         }
     }
 
+    /*
+     * L'IA place une mise aléatoire
+     */
+    public Token AIPlaceBet(){
+        Wallet aiWallet = aiPlayer.getWallet();
+        if(aiWallet == null || aiWallet.getTokens().isEmpty()){
+            return null;
+        }
+        Random rand = new Random();
+        Token aiBetToken = aiWallet.getTokens().get(rand.nextInt(aiWallet.getTokens().size()));
+        bet(aiBetToken, aiPlayer);
+        fireChange();
+        return aiBetToken;
+    }
+
+    /*
+     * Le joueur humain place une mise 
+     */
+    public boolean humanPlaceBet(int betVal){
+        Wallet humanwallet = human.getWallet();
+        if(humanwallet == null || humanwallet.getTokens().isEmpty()){
+            return false;
+        }
+        for(Token t : humanwallet.getTokens()){
+            if(t.getValue() == betVal){
+                bet(t,human);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /*
+     * on vérifie si le joueur est en faillite
+     */
+    public boolean isPlayerBroke(Player player){
+        Wallet wallet = player.getWallet();
+        return wallet == null || wallet.getTokens().isEmpty();
+    }
+
+
+
     public boolean distributeCards(Player player,boolean visibility){
         Carte carte = this.deck.DrawCard();
         if(carte != null){
@@ -93,6 +135,8 @@ public class TableBlackJack extends AbstractListenableModel {
         }
         return false;
     }
+
+
     
     //initialiser les mains des players , clear 
      // , vider les mains, shuffle , cut puis   
