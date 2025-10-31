@@ -13,6 +13,7 @@ public class Gui extends JFrame {
     PlayerHandView humanView;
     PlayerHandView dealerView;
     DeckView deckView;
+    BankView bankView;
     PlayerTokenStackView humanStackView;
     PlayerTokenFlatView humanFlatView;
     JButton hitButton;
@@ -55,6 +56,7 @@ public class Gui extends JFrame {
         this.humanFlatView = new PlayerTokenFlatView(model, model.getHuman());
         this.iaStackView = new PlayerTokenStackView(model, model.getAIPlayer());
         this.iaFlatView = new PlayerTokenFlatView(model, model.getAIPlayer());
+        this.bankView = new BankView(this.model);
         // Ajout du contrôleur ici pour lier les boutons
         this.buttonController = new ButtonController(this, model);
         this.buttonController.disableButtons();
@@ -66,20 +68,20 @@ public class Gui extends JFrame {
         JPanel mainPanel = new JPanel(new BorderLayout());
         mainPanel.setBackground(tableGreen);
 
-        JPanel topPanel = new JPanel(new BorderLayout());
+        // Panel du haut avec dealer, banque et paquet alignés
+        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 80, 10)); 
         topPanel.setOpaque(false);
-        topPanel.add(dealerView, BorderLayout.CENTER);
         
-        JPanel topRightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        topRightPanel.setOpaque(false);
-        topRightPanel.add(deckView);
-        topPanel.add(topRightPanel, BorderLayout.EAST);
+        // Ajouter les composants dans l'ordre : dealer, banque, paquet
+        topPanel.add(bankView);
+        topPanel.add(dealerView);
+        topPanel.add(deckView);
         
         mainPanel.add(topPanel, BorderLayout.NORTH);
 
         JPanel centerPanel = new JPanel();
         centerPanel.setOpaque(false);
-        centerPanel.setPreferredSize(new Dimension(100, 200));
+        centerPanel.setPreferredSize(new Dimension(100, 100));
         mainPanel.add(centerPanel, BorderLayout.CENTER);
 
         JPanel bottomPanel = new JPanel(new BorderLayout());
@@ -143,7 +145,7 @@ public class Gui extends JFrame {
     }
 
     public void startHumanBetting(Runnable onFinished) {
-        JOptionPane.showMessageDialog(this, "Veuillez miser humain");
+        JOptionPane.showMessageDialog(this, "Veuillez placer votre mise en cliquant sur un jeton de l'humain");
         BettingAreaController.placeBet(onFinished);
     }
     
