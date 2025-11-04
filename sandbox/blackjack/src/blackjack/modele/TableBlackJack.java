@@ -11,6 +11,7 @@ import cartes.players.Player;
 import blackjack.util.observer.*;
 import cartes.token.*;
 
+
 public class TableBlackJack extends AbstractListenableModel {
     private static final int INITIAL_BANK_CAPITAL = 300;
     private Deck deck;
@@ -128,6 +129,16 @@ public class TableBlackJack extends AbstractListenableModel {
     public boolean isPlayerBroke(Player player){
         Wallet wallet = player.getWallet();
         return wallet == null || wallet.getTokens().isEmpty();
+    }
+
+    public void resetPlayersWallet(){
+        if(isPlayerBroke(human)){
+           human.getWallet().giveInitialToken(); 
+        }
+        if(isPlayerBroke(aiPlayer)){
+            aiPlayer.getWallet().giveInitialToken();
+        }
+        fireChange();
     }
 
 

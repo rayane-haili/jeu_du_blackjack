@@ -166,7 +166,7 @@ public class Gui extends JFrame {
     public void getMoreTokensOrExit() {
         int choice = JOptionPane.showConfirmDialog(this,"Voulez-vous recommencer une nouvelle partie avec plus de jetons ?","Plus de jetons",JOptionPane.YES_NO_OPTION);
         if(choice == JOptionPane.YES_OPTION) {
-            resetPlayersWallet();
+            model.resetPlayersWallet();
             orchestrator();
         } else {
             JOptionPane.showMessageDialog(this, "Merci d'avoir joué !");
@@ -174,28 +174,23 @@ public class Gui extends JFrame {
         }
     }
 
-    public void resetPlayersWallet(){
-        model.getHuman().getWallet().getTokens().clear();
-        model.getAIPlayer().getWallet().getTokens().clear();
-        model.getHuman().getWallet().giveInitialToken(); 
-        model.getAIPlayer().getWallet().giveInitialToken();
-    }
+    
 
 
     public void orchestrator(){
         model.reboot();
 
         //verifier si humain a encore des jetons
-        if (model.getHuman().getWallet().getTokens().isEmpty()) {
+        if (model.isPlayerBroke(model.getHuman())) {
             JOptionPane.showMessageDialog(this, "L'humain n'a plus de jetons !");
             getMoreTokensOrExit();
             return;
         }
     
         // verifier si IA a encore des jetons
-        if (model.getAIPlayer().getWallet().getTokens().isEmpty()) {
+        if (model.isPlayerBroke(model.getAIPlayer())) {
             JOptionPane.showMessageDialog(this, "L'IA n'a plus de jetons !");
-            getMoreTokensOrExit();
+            model.resetPlayersWallet();
             return;
         }
         
