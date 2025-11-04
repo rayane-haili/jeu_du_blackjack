@@ -126,9 +126,10 @@ public class Gui extends JFrame {
     }
 
 
-    public void playAITurn(Runnable onFinished) {
+    public void playAITurn(Runnable onFinished){
         BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
-        JOptionPane.showMessageDialog(this, "Tour de IA!");
+        JOptionPane.showMessageDialog(this, "Tour de IA! \n stratégie utilisée: "+ model.getAIPlayer().getStrategy().toString());
+
         Timer timer = new Timer(3000, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

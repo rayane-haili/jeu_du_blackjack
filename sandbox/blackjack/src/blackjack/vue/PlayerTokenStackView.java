@@ -50,12 +50,36 @@ public class PlayerTokenStackView extends View {
         java.util.List<Token> tokens = player.getWallet().getTokens();
         if (tokens == null || tokens.isEmpty()) return;
 
-        int startX = 10;
-        int startY = 10;
+        int x = 0;
+        int y = 0 ; // Position X actuelle
+        int startX = 0;
+        int startY = 0; // Position Y fixe
+        int space = 70; 
         
+
+
+        java.util.List<Integer> valeursDejaDessinees = new java.util.ArrayList<>();
         // Dessiner des cercles colorés au lieu d'images
         for(int i = 0; i < tokens.size(); i++) {
             Token token = tokens.get(i);
+            int valeur = token.getValue();
+            if (valeursDejaDessinees.contains(valeur)) {
+                continue;
+            }
+            
+            // Sinon, on l'ajoute à la liste
+            valeursDejaDessinees.add(valeur);
+            
+            // Compter combien il y a de jetons de cette valeur
+            int compteur = 0;
+            for(Token t : player.getWallet().getTokens()) {
+                if (t.getValue() == valeur) {
+                    compteur++;
+                }
+            }
+            
+
+
             
             // Choisir la couleur selon la valeur
             Color tokenColor;
@@ -67,10 +91,6 @@ public class PlayerTokenStackView extends View {
                 case 10: tokenColor = Color.MAGENTA; break;
                 default: tokenColor = Color.GRAY;
             }
-            
-            // Utiliser la même logique de positionnement que updateTokenAreas
-            int x = startX + (i * 2 * (TOKEN_WIDTH / 2)) - 10;
-            int y = startY;
             
             // Dessiner le jeton
             g2d.setColor(tokenColor);
@@ -88,14 +108,28 @@ public class PlayerTokenStackView extends View {
             int textX = x + (TOKEN_WIDTH - textWidth) / 2;
             int textY = y + TOKEN_HEIGHT / 2 + 5;
             g2d.drawString(value, textX, textY);
+
+
+            // Afficher le nombre d'occurrences en bas du jeton
+            g2d.setFont(new Font("Arial", Font.BOLD, 12));
+            String countText = "x" + compteur;
+            int countTextWidth = g2d.getFontMetrics().stringWidth(countText);
+            int countTextX = x + (TOKEN_WIDTH - countTextWidth) / 2;
+            int countTextY = startY + TOKEN_HEIGHT + 20;
+            g2d.drawString(countText, countTextX, countTextY);
+            x += space;
+
         }
+
+
+
         
         // Afficher le total
         if (!tokens.isEmpty()) {
             g2d.setFont(new Font("Arial", Font.BOLD, 16));
-            g2d.setColor(Color.WHITE);
-            String totalText = "Total: " + tokens.size() + " jetons";
-            g2d.drawString(totalText, startX, startY + TOKEN_HEIGHT + 30);
+            g2d.setColor(new Color(0xFFD700));
+            String totalText = "Total: " + player.getWallet().getSum() + "k";
+            g2d.drawString(totalText, startX, startY + TOKEN_HEIGHT + 45);
         }
     }
 

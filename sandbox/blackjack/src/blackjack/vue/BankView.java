@@ -107,7 +107,7 @@ public class BankView extends View {
         // Afficher le total de la banque en bas 
         g2d.setFont(new Font("Arial", Font.BOLD, 16));
         g2d.setColor(new Color(0xFFD700));
-        String betText = "Banque Casino : " + model.getBank().getSum();
+        String betText = "Banque Casino : " + model.getBank().getSum() +"k";
         int totalTextWidth = g2d.getFontMetrics().stringWidth(betText);
         int totalTextX = (getWidth() - totalTextWidth) / 2; // Centré
         int totalTextY = startY + tokenHeight + 60;

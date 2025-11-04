@@ -79,7 +79,7 @@ public class PlayerHandView extends View {
                 }
                 
                 // Afficher la valeur et couleur
-                String valeur = carte.getFormatName();
+                String valeur = carte.getValue();
                 g2d.drawString(valeur, startX + (i * (cardWidth / 2)) + 10, startY + 20);
                 
                 // Dessiner un symbole simple au centre
