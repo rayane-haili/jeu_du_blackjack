@@ -37,7 +37,22 @@ public class GameLauncher {
             
             if(model.isPlayerBroke(model.getHuman())){
                 System.out.println("Vous n'avez plus de jetons. Game Over !");
-                break;
+                System.out.println("Voulez-vous recommencer une nouvelle partie avec plus de jetons ? choisir 1 pou oui et 2 pour non");
+                int continueChoice = Integer.parseInt(scanner.nextLine());
+                if(continueChoice == 1){
+                    model.resetPlayersWallet();
+                    continue; 
+                }else{
+                    System.out.println("Merci d'avoir joué !");
+                    break;
+                }
+
+
+            }
+            if(model.isPlayerBroke(model.getAIPlayer())){
+                System.out.println("L'IA n'a plus de jetons! Initialisation de nouveaux jetons pour l'IA.\n");
+                model.resetPlayersWallet();
+                continue;
             }
 
             boolean humanValidBet = false;

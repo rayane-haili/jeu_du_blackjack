@@ -1,1 +1,0 @@
-typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"cartes.cards","l":"Carte"},{"p":"cartes.cards","l":"Deck"},{"p":"cartes.cards","l":"Hand"},{"p":"cartes.cards","l":"MainClass"},{"p":"cartes.players","l":"Player"},{"p":"cartes.token","l":"Token"},{"p":"cartes.token","l":"Wallet"}];updateSearchResults();
