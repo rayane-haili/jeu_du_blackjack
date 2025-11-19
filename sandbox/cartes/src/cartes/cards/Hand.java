@@ -1,7 +1,9 @@
 package cartes.cards;
 import java.util.ArrayList;
 
-
+/**
+ * Classe représentant la main d'un joueur, contenant ses cartes.
+ */
 public class Hand {
     private ArrayList<Carte> myCards ;
 
@@ -10,28 +12,42 @@ public class Hand {
         this.myCards = new ArrayList<>();
     } 
 
-    //getter
+    /**
+     * Retourne la liste des cartes dans la main.
+     */
     public ArrayList<Carte> getCards(){
         return this.myCards;
     }
 
+    /**
+     * Vide la main en retirant toutes les cartes.
+     */
     public void clearHand(){
         this.myCards.clear();
         
     }
 
-    //methode pour ajouter une carte a la main 
+    /**
+     * Ajoute une carte à la main avec une visibilité spécifiée.
+     * @param c La carte à ajouter.
+     * @param visibility La visibilité de la carte (true pour visible, false pour cachée
+     */
     public void addCard(Carte c,boolean visibility){
         c.setIsVisible(visibility);
         this.myCards.add(c);
     }
 
-    //methode pour retirer une carte a la main
+    /**
+     * Supprime une carte spécifique de la main.
+     * @param c La carte à supprimer.
+     */
     public void deleteCard(Carte c){
         this.myCards.remove(c);
     }
 
-    //afficher les cartes de la main
+    /**
+     * Retourne une représentation sous forme de chaîne de caractères de la main.
+     */
     @Override 
     public String toString(){
         ArrayList<String> result = new ArrayList<>();

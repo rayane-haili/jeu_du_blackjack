@@ -10,6 +10,9 @@ import cartes.token.*;
 import cartes.players.*;
 import blackjack.modele.*;
 
+/**
+ * Vue représentant le jeton de mise d'un joueur dans le jeu de BlackJack.
+ */
 public class PlayerTokenFlatView extends View {
     private Token betToken;// à remplacer par betToken
 
@@ -35,6 +38,9 @@ public class PlayerTokenFlatView extends View {
         return getPreferredSize();
     }
 
+    /**
+     * Dessine la représentation visuelle du jeton de mise du joueur.
+     */
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);

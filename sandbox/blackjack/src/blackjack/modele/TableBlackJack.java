@@ -11,7 +11,12 @@ import cartes.players.Player;
 import blackjack.util.observer.*;
 import cartes.token.*;
 
-
+/**
+ * Classe représentant une table de jeu de BlackJack.
+ * Elle gère les joueurs, le dealer, le deck de cartes, la banque,
+ * ainsi que la logique du jeu (distribution des cartes, gestion des mises, détermination des gagnants, etc.).
+ * Elle hérite de AbstractListenableModel pour permettre l'observation des changements d'état.
+ */
 public class TableBlackJack extends AbstractListenableModel {
     private static final int INITIAL_BANK_CAPITAL = 300;
     private Deck deck;
@@ -22,8 +27,9 @@ public class TableBlackJack extends AbstractListenableModel {
     private Wallet bank;// banque du casino , capital
     private final List<String> gameMessages = new ArrayList<>();
 
-
-
+    /**
+     * Constructeur pour initialiser une table de jeu de BlackJack avec un deck, des joueurs et une banque.
+     */
     public TableBlackJack(){
         super();
         this.deck = new Deck();
@@ -36,12 +42,21 @@ public class TableBlackJack extends AbstractListenableModel {
 
     }
 
+    /**
+     * Choisit une stratégie aléatoire pour l'IA parmi les stratégies disponibles.
+     * @return une instance de AIStrategy choisie aléatoirement
+     */
     private AIStrategy chooseRandomStrategies(){
         AIStrategy[] strategies = {new SmartStrategy(), new RiskyStrategy(), new RandomStrategy()};
         Random rand = new Random();
         return strategies[rand.nextInt(strategies.length)];
     }
 
+    /**
+     * Initialise le capital de la banque avec un ensemble prédéfini de jetons.
+     * Chaque jeton a une valeur spécifique et un nombre d'occurrences défini.
+     * Le capital total de la banque est limité par INITIAL_BANK_CAPITAL.
+     */
     private void initBankCapital(){
         int[][] jetons = {{1,21},{2,17},{3,15},{5,16},{10,13}};
         for(int[] j : jetons){
@@ -58,7 +73,11 @@ public class TableBlackJack extends AbstractListenableModel {
 
 
 
-
+    /**
+     * Distribue deux cartes à chaque joueur (humain, IA et dealer) au début d'une partie.
+     * La première carte du dealer est visible, la seconde est cachée.
+     * @return true si les cartes ont été distribuées avec succès, false sinon
+     */
     public boolean distributeTwoCards(){
         boolean response = true;
         for(int i=0;i<2;i++){
@@ -80,6 +99,11 @@ public class TableBlackJack extends AbstractListenableModel {
         return response;
     }
 
+    /**
+     * Permet à un joueur de placer une mise en retirant un jeton de son portefeuille.
+     * @param token le jeton à miser
+     * @param player le joueur qui place la mise
+     */
     public void bet(Token token, Player player){
         if(token != null && player.getWallet() != null){
             if(player.getWallet().getTokens().contains(token)){
@@ -91,8 +115,10 @@ public class TableBlackJack extends AbstractListenableModel {
         }
     }
 
-    /*
-     * L'IA place une mise aléatoire
+    
+    /**
+     * Le joueur IA place une mise aléatoire à partir de son portefeuille.
+     * @return true si la mise a été placée avec succès, false sinon
      */
     public boolean AIPlaceBet(){
         Wallet aiWallet = aiPlayer.getWallet();
@@ -106,8 +132,10 @@ public class TableBlackJack extends AbstractListenableModel {
         return true;
     }
 
-    /*
-     * Le joueur humain place une mise 
+    /**
+     * Permet au joueur humain de placer une mise en fonction de la valeur spécifiée.
+     * @param betVal la valeur du jeton à miser
+     * @return true si la mise a été placée avec succès, false sinon
      */
     public boolean humanPlaceBet(int betVal){
         Wallet humanwallet = human.getWallet();
@@ -123,14 +151,18 @@ public class TableBlackJack extends AbstractListenableModel {
         return false;
     }
 
-    /*
-     * on vérifie si le joueur est en faillite
+    /**
+     * Vérifie si un joueur est à court de jetons dans son portefeuille.
+     * @param player le joueur à vérifier
      */
     public boolean isPlayerBroke(Player player){
         Wallet wallet = player.getWallet();
         return wallet == null || wallet.getTokens().isEmpty();
     }
 
+    /**
+     * Réinitialise le portefeuille des joueurs s'ils sont à court de jetons en leur donnant un ensemble initial de jetons.
+     */
     public void resetPlayersWallet(){
         if(isPlayerBroke(human)){
            human.getWallet().giveInitialToken(); 
@@ -142,7 +174,11 @@ public class TableBlackJack extends AbstractListenableModel {
     }
 
 
-
+    /**
+     * Distribue une carte au joueur spécifié avec la visibilité indiquée.
+     * @param player le joueur qui reçoit la carte
+     * @param visibility true si la carte doit être visible, false sinon
+     */
     public boolean distributeCards(Player player,boolean visibility){
         Carte carte = this.deck.DrawCard();
         if(carte != null){
@@ -155,9 +191,11 @@ public class TableBlackJack extends AbstractListenableModel {
 
 
     
-    //initialiser les mains des players , clear 
-     // , vider les mains, shuffle , cut puis   
-    //human.gethand().getCarte().clear() , pareil pour le dealer, shuffle le paquet , on appel current player is human 
+    /**
+     * Réinitialise la table de jeu pour une nouvelle partie.
+     * Vide les mains des joueurs, réinitialise le deck, remet le joueur courant à l'humain,
+     * efface les messages de jeu et choisit une nouvelle stratégie pour l'IA.
+     */
     public void reboot(){
             this.getHuman().getHand().clearHand();
             this.getAIPlayer().getHand().clearHand();
@@ -170,27 +208,44 @@ public class TableBlackJack extends AbstractListenableModel {
         
     }
 
+    /**
+     * Retourne la banque du casino.
+     */
     public Wallet getBank(){
         return this.bank;
     }
 
-    
+    /**
+     * Retourne le joueur humain.
+     */
     public Human getHuman(){
         return this.human;
     }
     
+    /**
+     * Retourne le dealer (croupier).
+     */
     public Dealer getDealer(){
         return this.dealer;
     }
 
+    /**
+     * Retourne le joueur IA.
+     */
     public AIPlayer getAIPlayer(){
         return this.aiPlayer;
     }
 
+    /**
+     * Retourne le joueur courant.
+     */
     public Player getCurrentPlayer(){ 
         return this.currentPlayer;
     }
 
+    /**
+     * Permet de basculer le joueur courant entre l'humain et le dealer.
+     */
     public void togglePlayer(){
         if(this.getCurrentPlayer() == this.human){
             this.currentPlayer = this.dealer ; 
@@ -225,6 +280,10 @@ public class TableBlackJack extends AbstractListenableModel {
     */
 
     // 2eme version : human et AI vs croupier(dealer)
+    /**
+     * Détermine les gagnants de la partie en fonction des points des joueurs et du dealer.
+     * @return une liste des joueurs gagnants, ou null s'il n'y a pas de gagnant
+     */
     public List<Player> getWinners(){
         int hPoints = ((BlackjackHand) this.getHuman().getHand()).getPoints();
         int aiPoints = ((BlackjackHand) this.getAIPlayer().getHand()).getPoints();
@@ -261,6 +320,10 @@ public class TableBlackJack extends AbstractListenableModel {
     
     
 
+    /**
+     * Vérifie si la partie est terminée en fonction des points des joueurs et du dealer.
+     * @return true si la partie est terminée, false sinon
+     */
     public boolean isOver(){ 
         BlackjackHand dHand = (BlackjackHand) this.getDealer().getHand();
         BlackjackHand hHand = (BlackjackHand) this.getHuman().getHand();
@@ -286,6 +349,10 @@ public class TableBlackJack extends AbstractListenableModel {
         return false;
     }
 
+    /**
+     * Exécute le tour d'un joueur en lui permettant de choisir entre piocher une carte ou rester.
+     * @param player le joueur dont c'est le tour
+     */
     public void execute(Player player){
         BlackjackHand hand = (BlackjackHand) player.getHand();
         System.out.println("\n----------------------C'est au tour de " + player.getName() + "------------------");
@@ -313,6 +380,9 @@ public class TableBlackJack extends AbstractListenableModel {
         }
     }
 
+    /**
+     * Exécute le tour du dealer en lui permettant de piocher des cartes jusqu'à atteindre au moins 17 points.
+     */
     public void executeDealer(){
         Dealer dealer = getDealer();
         BlackjackHand dHand = (BlackjackHand) dealer.getHand();
@@ -335,26 +405,35 @@ public class TableBlackJack extends AbstractListenableModel {
         System.out.println("Le dealer reste avec " + dHand.getPoints() +" points\n");
 
     }
+
+    /**
+     * Retourne le deck de cartes utilisé dans la partie.
+     */
     public Deck getDeck(){
         return this.deck;
     }
 
-
+    /**
+     * Exécute les tours de jeu pour le joueur humain, l'IA et le dealer.
+     */
     public void play(){
         execute(human);
         execute(aiPlayer);
         executeDealer();
     }
 
-    /*
+    /**
      * Retourne les messages de la partie en cours
      */
     public List<String> getGameMessages(){
         return this.gameMessages;
     }
 
-    /*
-     * Gère le paiement des joueurs en fonction du résultat
+    /**
+     * Gère le paiement des gains ou des pertes d'un joueur à la fin de la partie.
+     * @param player le joueur à payer
+     * @param won true si le joueur a gagné, false sinon
+     * @param tie true si le joueur a fait une égalité, false sinon
      */
     public String payPlayer(Player player, boolean won, boolean tie){
         Token betToken = player.getBetToken();
@@ -387,8 +466,9 @@ public class TableBlackJack extends AbstractListenableModel {
         return message;
     }
 
-    /*
-     * Finalise les paris de tous les joueurs à la fin de la partie
+    /**
+     * Finalise les mises des joueurs à la fin de la partie en payant les gains ou en collectant les pertes.
+     * Met à jour les messages de la partie en conséquence.
      */
     public void finalizeBets(){
         gameMessages.clear();

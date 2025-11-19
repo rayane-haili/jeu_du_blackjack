@@ -8,6 +8,11 @@ import blackjack.util.observer.ModelListener;
 import java.util.*;
 import java.awt.*;
 
+/**
+ * Classe abstraite représentant une vue dans le jeu de BlackJack.
+ * Elle étend JPanel et implémente ModelListener pour écouter les changements du modèle.
+ * Chaque vue est associée à un modèle TableBlackJack et éventuellement à un joueur spécifique.
+ */
 public abstract class View extends JPanel implements ModelListener {
     protected TableBlackJack model;
     protected Player player;
@@ -18,12 +23,19 @@ public abstract class View extends JPanel implements ModelListener {
         this.tokenArea = new ArrayList<>();
         this.model.addModelListener(this);
     }
+
+    /**
+     * Méthode appelée lorsque quelque chose a changé dans le modèle.
+     */
     @Override
     public void somethingHasChanged(Object source) {
         repaint();
         
     }
 
+    /**
+     * Renvoie les zones de jetons pour la détection des clics.
+     */
     public ArrayList<Rectangle> getTokenArea(){
         return this.tokenArea;
     }

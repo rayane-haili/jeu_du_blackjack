@@ -7,7 +7,10 @@ import blackjack.modele.*;
 import cartes.players.*;
 import blackjack.controleur.*;
 
-
+/**
+ * Classe principale de l'interface graphique du jeu de BlackJack.
+ * Elle gère l'affichage des différentes vues et l'orchestration du jeu.
+ */
 public class Gui extends JFrame {
     TableBlackJack model;
     PlayerHandView humanView;
@@ -42,6 +45,9 @@ public class Gui extends JFrame {
     }
 
 
+    /**
+     * Initialise les composants de l'interface graphique.
+     */
     private void initializeComponents() {
         // Initialisation des boutons
         this.hitButton = new JButton("Hit");
@@ -63,6 +69,9 @@ public class Gui extends JFrame {
         this.controllerBetHuman = new BettingAreaController(this,humanStackView,model.getHuman(),model);
     }
 
+    /**
+     * Configure le panneau principal de l'interface graphique.
+     */
     private void setupMainPanel() {
         Color tableGreen = new Color(0, 70, 0);
         JPanel mainPanel = new JPanel(new BorderLayout());
@@ -117,15 +126,24 @@ public class Gui extends JFrame {
         setContentPane(mainPanel);
     }
 
+    /**
+     * Renvoie le bouton "Hit".
+     */
     public JButton getHitButton() {
         return this.hitButton;
     }
 
+    /**
+     * Renvoie le bouton "Stand".
+     */
     public JButton getStandButton() {
         return this.standButton;
     }
 
-
+    /**
+     * Gère le tour de l'IA avec un délai pour simuler la réflexion.
+     * @param onFinished Callback à exécuter une fois le tour terminé.
+     */
     public void playAITurn(Runnable onFinished){
         BlackjackHand aiHand = (BlackjackHand)model.getAIPlayer().getHand();
         JOptionPane.showMessageDialog(this, "Tour de IA! \n stratégie utilisée: "+ model.getAIPlayer().getStrategy().toString());
@@ -141,15 +159,25 @@ public class Gui extends JFrame {
         timer.start();
     }
 
+    /**
+     * Gère le tour de l'humain en activant les boutons et en attendant son action.
+     * @param onFinished Callback à exécuter une fois le tour terminé.
+     */
     public void startHumanTurn(Runnable onFinished) {
         buttonController.startHumanTurn(onFinished);
     }
 
+    /**
+     * Gère la phase de mise de l'humain en attendant qu'il place sa mise.
+     */
     public void startHumanBetting(Runnable onFinished) {
         JOptionPane.showMessageDialog(this, "Veuillez placer votre mise en cliquant sur un jeton de l'humain");
         BettingAreaController.placeBet(onFinished);
     }
     
+    /**
+     * Gère le tour du dealer avec un délai pour simuler la réflexion.
+     */
     public void playDealerTurn(Runnable onFinished){
         BlackjackHand dealerHand = (BlackjackHand)model.getDealer().getHand();
         JOptionPane.showMessageDialog(this, "Tour de Dealer!");
@@ -164,6 +192,9 @@ public class Gui extends JFrame {
         timer.start();
     }
 
+    /**
+     * Demande au joueur s'il souhaite plus de jetons ou quitter le jeu.
+     */
     public void getMoreTokensOrExit() {
         int choice = JOptionPane.showConfirmDialog(this,"Voulez-vous recommencer une nouvelle partie avec plus de jetons ?","Plus de jetons",JOptionPane.YES_NO_OPTION);
         if(choice == JOptionPane.YES_OPTION) {
@@ -177,7 +208,9 @@ public class Gui extends JFrame {
 
     
 
-
+    /**
+     * Orchestre le déroulement complet d'une partie de BlackJack.
+     */
     public void orchestrator(){
         model.reboot();
 
@@ -239,6 +272,10 @@ public class Gui extends JFrame {
         });     
     }
 
+    /**
+     * Affiche les résultats de la partie et demande si le joueur veut une nouvelle partie.
+     * @param message Liste des messages à afficher.
+     */
     public void showResultsAndAskForNewGame(java.util.List<String> message) { 
         String affichage = String.join("\n", message); 
     

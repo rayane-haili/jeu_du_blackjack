@@ -7,6 +7,14 @@ import blackjack.modele.*;
 import cartes.players.Player;
 import blackjack.util.observer.*;
 
+/**
+ * Classe principale pour lancer le jeu de BlackJack.
+ * Elle gère l'initialisation du jeu, la boucle principale du jeu, 
+ * la gestion des entrées utilisateur et l'affichage des résultats.
+ * Elle utilise la classe TableBlackJack pour gérer la logique du jeu.
+ * Elle interagit avec l'utilisateur via la console pour obtenir son nom,
+ * gérer les mises et afficher les résultats.
+ */
 public class GameLauncher {
    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

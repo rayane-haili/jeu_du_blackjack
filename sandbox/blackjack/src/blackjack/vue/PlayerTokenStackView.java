@@ -6,6 +6,9 @@ import cartes.token.*;
 import cartes.players.*;
 import blackjack.modele.*;
 
+/**
+ * Vue représentant la pile de jetons d'un joueur dans le jeu de BlackJack.
+ */
 public class PlayerTokenStackView extends View {
     private Wallet wallet;
     private static final int TOKEN_WIDTH = 60;
@@ -20,6 +23,9 @@ public class PlayerTokenStackView extends View {
         updateTokenAreas();
     }
 
+    /**
+     * Notifie la vue que quelque chose a changé dans le modèle.
+     */
     @Override
     public void somethingHasChanged(Object source) {
         updateTokenAreas(); // Cette vue spécifique met à jour ses zones
@@ -41,6 +47,9 @@ public class PlayerTokenStackView extends View {
         return getPreferredSize();
     }
 
+    /**
+     * Dessine la représentation visuelle de la pile de jetons du joueur.
+     */
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -133,6 +142,9 @@ public class PlayerTokenStackView extends View {
         }
     }
 
+    /**
+     * Met à jour les zones de jetons pour la détection des clics.
+     */
     protected void updateTokenAreas() {
         tokenArea.clear(); // vider les anciennes zones
         

@@ -8,6 +8,11 @@ import cartes.token.*;
 import cartes.players.*;
 import blackjack.modele.*;
 
+
+/**
+ * Vue représentant la banque du casino dans le jeu de BlackJack.
+ * Affiche les jetons de la banque avec leurs valeurs et quantités.
+ */
 public class BankView extends View {
 
     public BankView(TableBlackJack model){
@@ -16,21 +21,34 @@ public class BankView extends View {
         setSize(getPreferredSize());
     }
     
+    /**
+     * Définit la taille préférée de la vue de la banque.
+     */
     @Override
     public Dimension getPreferredSize() {
         return new Dimension(500, 300);
     }
 
+    /**
+     * Définit la taille minimale de la vue de la banque.
+     */
     @Override
     public Dimension getMinimumSize() {
         return getPreferredSize();
     }
 
+    /**
+     * Définit la taille maximale de la vue de la banque.
+     */
     @Override
     public Dimension getMaximumSize() {
         return getPreferredSize();
     }
 
+    /**
+     * Dessine les jetons de la banque avec leurs valeurs et quantités.
+     * Affiche également le total de la banque en bas de la vue.
+     */
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);

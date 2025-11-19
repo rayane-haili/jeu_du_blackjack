@@ -9,7 +9,9 @@ import cartes.token.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-
+/**
+ * Contrôleur gérant la zone de mise d'un joueur dans le jeu de BlackJack.
+ */
 public class BettingAreaController {
     Gui gui;
     PlayerTokenStackView sourceView;
@@ -51,18 +53,26 @@ public class BettingAreaController {
         });
     }
 
+    /**
+     * Réinitialise l'état de la mise pour permettre une nouvelle mise.
+     */
     public void resetBet() {
         betPlaced = false;
         sourceView.repaint();
     }
     
+    /**
+     * Indique si une mise a été placée.
+     */
     public boolean isBetPlaced() {
         return betPlaced;
     }
 
 
     
-    //définir le callback
+    /**
+     * Configure le callback à exécuter lorsque la mise est placée.
+     */
     public static void placeBet(Runnable onFinished) {
         onBetPlacedCallback = onFinished;
     }

@@ -9,6 +9,9 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Contrôleur gérant les boutons "HIT" et "STAND" pour le joueur humain dans le jeu de BlackJack.
+ */
 public class ButtonController {
 
     private Gui gui;
@@ -38,6 +41,10 @@ public class ButtonController {
         });
     }
 
+    /**
+     * Démarre le tour du joueur humain, activant les boutons et gérant les actions.
+     * @param onFinished Callback à exécuter lorsque le tour est terminé.
+     */
     public void startHumanTurn(Runnable onFinished) {
         this.humanTurn = true;
         this.standPressed = false;
@@ -60,7 +67,9 @@ public class ButtonController {
         }
 }
 
-
+    /**
+     * Termine le tour du joueur humain, désactivant les boutons et exécutant le callback.
+     */
     private void endHumanTurn() {
         disableButtons();
         this.humanTurn = false;
@@ -70,6 +79,9 @@ public class ButtonController {
         }
     }
     
+    /**
+     * Gère l'action du bouton "HIT" pour le joueur humain.
+     */
     public void onHit() {
         if(!humanTurn) return ;
         Player human = model.getHuman();
@@ -87,21 +99,33 @@ public class ButtonController {
           
     }
     
+    /**
+     * Active les boutons "HIT" et "STAND" pour le joueur humain.
+     */
     public void activateButtons() {
         gui.getHitButton().setEnabled(true);
         gui.getStandButton().setEnabled(true);
     }
 
+    /**
+     * Désactive les boutons "HIT" et "STAND" pour le joueur humain.
+     */
     public void disableButtons() {
         gui.getHitButton().setEnabled(false);
         gui.getStandButton().setEnabled(false);
         
     }
 
+    /**
+     * Indique si le bouton "STAND" a été pressé.
+     */
     public boolean getStandPressed(){
         return this.standPressed;
     }
 
+    /**
+     * Réinitialise l'état du bouton "STAND" pour une nouvelle partie.
+     */
     public void resetStandPressed() {
         this.standPressed = false;
     }

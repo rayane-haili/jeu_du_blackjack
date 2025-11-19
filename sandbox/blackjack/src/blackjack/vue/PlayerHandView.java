@@ -9,6 +9,9 @@ import blackjack.vue.View;
 import cartes.cards.Carte;
 import cartes.players.Player;
 
+/**
+ * Vue représentant la main d'un joueur dans le jeu de BlackJack.
+ */
 public class PlayerHandView extends View {
     private BlackjackHand hand;
     
@@ -34,6 +37,9 @@ public class PlayerHandView extends View {
         return getPreferredSize();
     }
 
+    /**
+     * Dessine la représentation visuelle de la main du joueur.
+     */
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);

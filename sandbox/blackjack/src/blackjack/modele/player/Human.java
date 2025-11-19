@@ -5,13 +5,22 @@ import cartes.token.Wallet;
 
 import java.util.Scanner;
 
+/**
+ * Classe représentant un joueur humain dans le jeu de BlackJack
+ */
 public class Human extends Player{
+
     public static final int HIT = 1;
     public static final int STAND = 2;
+
     public Human(String name, BlackjackHand hand){
         super(name,hand);
         this.wallet = new Wallet(true);//jetons initiaux
     }
+
+    /**
+     * Méthode pour choisir le coup à jouer (HIT ou STAND) via l'entrée utilisateur
+     */
     @Override
     public int chooseMove(){
         Scanner scanner = new Scanner(System.in);

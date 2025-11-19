@@ -7,6 +7,9 @@ import blackjack.modele.TableBlackJack;
 import cartes.cards.Carte;
 import cartes.cards.Deck;
 
+/**
+ * Vue représentant le deck de cartes dans le jeu de BlackJack.
+ */
 public class DeckView extends View {
     private Deck deck;
     
@@ -32,6 +35,9 @@ public class DeckView extends View {
         return getPreferredSize();
     }
 
+    /**
+     * Dessine la représentation visuelle du deck de cartes.
+     */
     @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);

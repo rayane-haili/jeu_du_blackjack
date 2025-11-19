@@ -2,17 +2,19 @@ package blackjack.modele;
 
 import cartes.cards.*;
 
+/**
+ * Classe représentant une main de blackjack où les cartes ont des valeurs spécifiques pour le jeu de blackjack.
+ * Elle hérite de la classe Hand.
+ */
 public class BlackjackHand extends Hand {
 
-    /*
-     * Constructeur pour initialiser une main de blackjack avec 2 cartes tirées d'un deck 
-     */
     public BlackjackHand(){
         super();
     }
 
-    /* 
+    /**
      *une méthode pour calculer le total des points d'une main de blackjack
+     * en tenant compte des règles spécifiques du blackjack pour les valeurs des cartes
      */
     public int getPoints(){
         int total = 0;
@@ -33,9 +35,10 @@ public class BlackjackHand extends Hand {
 
         }
 
-        /* l'As peut valoir 1 ou 11 selon ce qui est plus avantageux sans depasser 21
+        /*
+         * l'As peut valoir 1 ou 11 selon ce qui est plus avantageux sans depasser 21
          * si la somme depasse 21 on transforme un As de 11 en 1 et on répète tant que la main est >21 et qu'il reste des As comptés en 11
-        */
+         */
         while(total > 21 && AsNb >0){
             total -=10;
             AsNb--;
