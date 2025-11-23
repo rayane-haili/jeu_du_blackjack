@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"blackjack.controleur"},{"l":"blackjack.modele"},{"l":"blackjack.modele.player"},{"l":"blackjack.modele.strategy"},{"l":"blackjack.util.observer"},{"l":"blackjack.vue"}]

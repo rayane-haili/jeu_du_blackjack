@@ -26,16 +26,16 @@ public class Human extends Player{
         Scanner scanner = new Scanner(System.in);
         int choice = 0;
         while(choice != HIT && choice !=STAND){
-            System.out.println("Choose your move: 1 for HIT, 2 for STAND");
+            System.out.println("Choisissez votre coup : 1 pour HIT, 2 pour STAND");
             try{
                 choice = Integer.parseInt(scanner.nextLine());
                 if(choice == HIT || choice == STAND){
                     return choice;
                 }else{
-                    System.out.println("Invalid choice. Please enter 1 or 2.");
+                    System.out.println("Choix invalide. Veuillez entrer 1 ou 2.");
                 }
             }catch(NumberFormatException e){
-                System.out.println("Invalid input. Please enter a number.");
+                System.out.println("Entrée invalide. Veuillez entrer un nombre.");
             }
             
         }

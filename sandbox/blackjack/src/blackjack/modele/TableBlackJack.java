@@ -452,7 +452,7 @@ public class TableBlackJack extends AbstractListenableModel {
             player.getWallet().addToken(new Token(val,true));
         }
         else if(tie){ // egalité donc remboursement
-            message = player.getName() + " a une égalité . Remboursement de " + val + "k";
+            message = player.getName() + " a une égalité avec le dealer. Remboursement de " + val + "k";
             //System.out.println(player.getName() + " a une égalité . Remboursement de " + val + "k");
             bank.removeToken(betToken);
             player.getWallet().addToken(new Token(val,true));

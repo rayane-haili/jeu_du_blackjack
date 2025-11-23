@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"cartes.cards"},{"l":"cartes.players"},{"l":"cartes.token"}]

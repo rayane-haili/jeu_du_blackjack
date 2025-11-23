@@ -134,7 +134,62 @@
         </java>
     </target>
 	
-	
+
+    <!-- ==================== Test Target ================================== -->
+
+    <property name="src.test.home" value="${basedir}/test"/>
+    <property name="build.test.home" value="${basedir}/build/test"/>
+    <property name="test.report.home" value="${basedir}/build/test/results"/>
+
+    <target name="test" depends="compile">
+        <mkdir dir="${build.test.home}"/>
+        <mkdir dir="${test.report.home}"/>
+
+        <javac srcdir="${src.test.home}" destdir="${build.test.home}">
+            <classpath>
+                <pathelement location="${build.home}"/>
+                <fileset dir="${lib.home}">
+                    <include name="**/*.jar"/>
+                </fileset>
+            </classpath>
+        </javac>
+
+        <junit fork="true" printsummary="withOutAndErr" haltonfailure="false" failureproperty="tests.failed" errorproperty="tests.error" showoutput="true" logfailedtests="true" >
+            <classpath>
+                <pathelement location="${build.home}"/>
+                <pathelement location="${build.test.home}"/>
+                <fileset dir="${lib.home}">
+                    <include name="**/*.jar"/>
+                </fileset>
+            </classpath>
+
+            <formatter type="xml"/>
+
+            <batchtest todir="${test.report.home}">
+                <fileset dir="${build.test.home}" includes="**/*Test.class"/>
+            </batchtest>
+        </junit>
+
+        <condition property="tests.ok">
+            <and>
+                <not><isset property="tests.failed"/></not>
+                <not><isset property="tests.error"/></not>
+            </and>
+        </condition>
+
+        <antcall target="success"/>
+        <antcall target="failure"/>
+
+        </target>
+
+        <target name="success" if="tests.ok">
+        <echo message=" ALL TESTS PASSED"/>
+        </target>
+
+        <target name="failure" unless="tests.ok">
+        <echo message=" SOME TESTS FAILED"/>
+    </target>
+
 	
 
 

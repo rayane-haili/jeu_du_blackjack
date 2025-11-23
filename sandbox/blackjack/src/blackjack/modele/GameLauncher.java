@@ -16,7 +16,49 @@ import blackjack.util.observer.*;
  * gérer les mises et afficher les résultats.
  */
 public class GameLauncher {
-   public static void main(String[] args) {
+
+
+    /**
+     * Demande à l'utilisateur s'il souhaite rejouer une partie.
+     * Gère également le cas où le joueur n'a plus de jetons.
+     */
+    public static boolean askReplay(TableBlackJack model, Scanner scanner) {
+        while(true){
+            System.out.println("Refaire une partie ? O/N (O: Recommencer , N : Quitter le jeu) ");
+            String input = scanner.nextLine().trim().toUpperCase();
+            if(input.equals("N")){
+                    System.out.println("Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
+                    return false;
+                }
+                else if(input.equals("O")){
+                    //ca où ya plus de jetons on propose de reset les jetons
+                if(model.isPlayerBroke(model.getHuman())){
+                    System.out.println("Vous n'avez plus de jetons.");
+                    System.out.println("Voulez-vous recommencer une nouvelle partie avec plus de jetons ? O/N (O: Recommencer, N: Quitter le jeu)");
+
+                    while(true){
+                        input = scanner.nextLine().trim().toUpperCase();
+                        
+                        if(input.equals("O")){
+                            model.resetPlayersWallet();
+                            return true;
+                        }
+                        if(input.equals("N")){
+                            System.out.println("Merci d'avoir joué");
+                            return false;
+                        }
+                        System.out.println("Entrée invalide.  Tape O ou N.");
+                    }
+                }
+                //cas où on refait la partie avec nos jetons restants
+                return true;
+
+            }
+            System.out.println("Entrée invalide."); 
+        }
+    }
+
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         char reponse;
         TableBlackJack model = new TableBlackJack();
@@ -44,19 +86,15 @@ public class GameLauncher {
             Wallet aiWallet = model.getAIPlayer().getWallet();
             
             if(model.isPlayerBroke(model.getHuman())){
-                System.out.println("Vous n'avez plus de jetons. Game Over !");
-                System.out.println("Voulez-vous recommencer une nouvelle partie avec plus de jetons ? choisir 1 pou oui et 2 pour non");
-                int continueChoice = Integer.parseInt(scanner.nextLine());
-                if(continueChoice == 1){
-                    model.resetPlayersWallet();
-                    continue; 
-                }else{
-                    System.out.println("Merci d'avoir joué !");
+                System.out.println("Vous n'avez plus de jetons.");
+                if(!askReplay(model, scanner)){
                     break;
                 }
-
-
+                else{
+                    continue;
+                }
             }
+
             if(model.isPlayerBroke(model.getAIPlayer())){
                 System.out.println("L'IA n'a plus de jetons! Initialisation de nouveaux jetons pour l'IA.\n");
                 model.resetPlayersWallet();
@@ -112,64 +150,20 @@ public class GameLauncher {
                         
             System.out.println("-----------------------------------------------");
            
-            List<Player> winners = model.getWinners();
-            if(winners != null){
-                for(Player p : winners){
-                    String name = p.getName();
-                    int score = ((BlackjackHand) p.getHand()).getPoints();
-                    System.out.println(name + " a gagné avec : " + score + " points !");
-
-                }
-                if(!winners.contains(model.getHuman())){
-                     if(humanHand.getPoints() == dealerHand.getPoints() && humanHand.getPoints() <= 21){
-                        System.out.println("Egalité entre human et dealer !");
-                    } else {
-                        System.out.println("Human a perdu !");
-                    }
-                }
-
-                if(!winners.contains(model.getAIPlayer())){
-                    if(aiHand.getPoints() == dealerHand.getPoints() && aiHand.getPoints() <= 21){
-                        System.out.println("Egalité entre IA et dealer !");
-                    }else {
-                        System.out.println("IA a perdu !");
-                    }
-                    
-                }
-                
-           }
-           else {
-                System.out.println("Aucun n'a gagné !!!");
-           }
-
-
-           model.finalizeBets();  
-           for(String message : model.getGameMessages()){
+           
+            model.finalizeBets();  
+            for(String message : model.getGameMessages()){
                 System.out.println(message);
-           }
-
-           System.out.println("\nla banque: " + "(Total : "+  bank.getSum() + "k)");
-           System.out.println("Wallet de " + model.getHuman().getName() + " : " + humanWallet.toString() + "(Total : " + humanWallet.getSum() + "k)");
-           System.out.println("Wallet de IA : "+ aiWallet.toString() + "(Total : " + aiWallet.getSum() + "k)");
-
-            
-
-            System.out.println("Refaire une partie ? O/N");
-            String input = scanner.nextLine();
-            if(input.length() == 1){
-                reponse = input.charAt(0);
-                if(reponse == 'N'){
-                    System.out.println("Merci d'avoir joué, et si c'est toi qui a perdu bien fait pour toi");
-                    break;
-
-                } else if(reponse != 'O'){
-                    System.out.println("Lis bien la consigne");
-                    break;
-                }
-            } else {
-                System.out.println("Lis bien la consigne");
-                break;
             }
+
+            System.out.println("\nla banque: " + "(Total : "+  bank.getSum() + "k)");
+            System.out.println("Wallet de " + model.getHuman().getName() + " : " + humanWallet.toString() + "(Total : " + humanWallet.getSum() + "k)");
+            System.out.println("Wallet de IA : "+ aiWallet.toString() + "(Total : " + aiWallet.getSum() + "k)");
+
+            //demander si on veut rejouer
+            if(!askReplay(model,scanner)){
+                break;
+            } 
         } while(true);
         scanner.close();
     }
