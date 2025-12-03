@@ -257,29 +257,6 @@ public class TableBlackJack extends AbstractListenableModel {
         
     }
     
-
-
-    // 1er version : human vs croupier(dealer)
-    /*
-    public Player getWinner(){    
-        int hPoints = (BlackjackHand) this.getHuman().getHand().getPoints();
-        int aiPoints = (BlackjackHand) this.getAIPlayer().getHand().getPoints();
-        int dPoints = (BlackjackHand) this.getDealer().getHand().getPoints();
-        
-        if(hPoints > 21)
-            return this.dealer;
-        if(dPoints > 21)
-            return this.human;
-        if(hPoints > this.dPoints){
-            return this.human;
-        }else if(dPoints > hPoints){
-            return this.dealer;
-        }
-        return null;
-    }
-    */
-
-    // 2eme version : human et AI vs croupier(dealer)
     /**
      * Détermine les gagnants de la partie en fonction des points des joueurs et du dealer.
      * @return une liste des joueurs gagnants, ou null s'il n'y a pas de gagnant

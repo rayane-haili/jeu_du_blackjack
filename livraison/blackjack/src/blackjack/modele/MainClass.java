@@ -39,7 +39,6 @@ public class MainClass {
                 
             } else if ("2".equals(choice)) {
                 System.out.println("Vous avez choisi la version graphique.");
-                //GraphicLauncher.main(args);   //pas encore définie
                 Gui.main(args);
                 break;
                 
