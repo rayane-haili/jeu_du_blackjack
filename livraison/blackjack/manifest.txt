@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Created-By: Jaber Aya
+Main-Class: blackjack.modele.MainClass
+Class-Path: cartes-0.1.jar
+

@@ -67,20 +67,28 @@
     </target>
 
     <target name="dist" depends="clean,compile,javadoc" description="Create binary distribution">
-        <copy todir="${dist.home}/lib">
-            <fileset dir="${lib.home}"/>
-        </copy>
+
 
         <!-- Création du JAR sans Main-Class -->
-        <jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.home}"/>
+
+        <jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.home}">
+            <manifest>
+                <attribute name="Main-Class" value="cartes.cards.MainClass"/>
+            </manifest>
+        </jar>
 
         <!-- Copie vers le projet blackjack (si toujours utile) -->
-        <copy file="${dist.home}/${app.fullname}.jar" todir="${basedir}/../blackjack/lib"/>
+        <copy file="${dist.home}/${app.fullname}.jar" todir="${basedir}/../blackjack/dist"/>
     </target>
 
+
+
+
+ 
+
     <target name="javadoc" depends="compile" description="Create Javadoc API documentation">
-        <mkdir dir="${dist.home}/docs/api"/>
-        <javadoc sourcepath="${src.home}" destdir="${dist.home}/docs/api" packagenames="*">
+        <mkdir dir="docs/api"/>
+        <javadoc sourcepath="${src.home}" destdir="docs/api" packagenames="*">
             <classpath>
                 <fileset dir="${lib.home}">
                     <include name="**/*.jar"/>

@@ -1,6 +1,5 @@
 package blackjack.modele;
 import java.util.*;
-import blackjack.vue.GraphicLauncher;
 import blackjack.vue.Gui;
 
 

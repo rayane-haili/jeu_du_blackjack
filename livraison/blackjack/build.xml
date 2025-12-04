@@ -23,6 +23,7 @@
     <!-- ==================== Compilation Classpath =========================== -->
 
     <path id="compile.classpath">
+        <pathelement location="../cartes/dist/cartes-0.1.jar"/>
         <fileset dir="${lib.home}">
             <include name="**/*.jar"/>
         </fileset>
@@ -80,17 +81,16 @@
 
     <target name="dist" depends="clean,compile,javadoc" description="Create binary distribution">
 		
-		
-        <copy todir="${dist.home}/lib">
-            <fileset dir="${lib.home}"/>
-        </copy>
+		<mkdir dir="${dist.home}"/>
+        <copy file="../cartes/dist/cartes-0.1.jar" todir="${dist.home}"/>
+       
 		
 		
         <!-- Create application JAR file -->
         <jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.home}">
             <manifest>
                 <attribute name="Main-Class" value="blackjack.modele.MainClass"/>
-                <attribute name="Class-Path" value="lib/cartes-0.1.jar"/>             
+                <attribute name="Class-Path" value="cartes-0.1.jar"/>             
             </manifest>
         </jar>
 
@@ -102,12 +102,13 @@
 
     <target name="javadoc" depends="compile" description="Create Javadoc API documentation">
 
-        <mkdir dir="${dist.home}/docs/api"/>
+        <mkdir dir="docs/api"/>
 		
 		
-        <javadoc sourcepath="${src.home}" destdir="${dist.home}/docs/api" packagenames="*">
+        <javadoc sourcepath="${src.home}" destdir="docs/api" packagenames="*">
 			
             <classpath>
+                <pathelement location="../cartes/dist/cartes-0.1.jar"/>
                 <fileset dir="${lib.home}">
                     <include name="**/*.jar"/>
                 </fileset>
@@ -148,6 +149,7 @@
         <javac srcdir="${src.test.home}" destdir="${build.test.home}">
             <classpath>
                 <pathelement location="${build.home}"/>
+                <pathelement location="${dist.home}/cartes-0.1.jar"/>
                 <fileset dir="${lib.home}">
                     <include name="**/*.jar"/>
                 </fileset>
@@ -158,6 +160,8 @@
             <classpath>
                 <pathelement location="${build.home}"/>
                 <pathelement location="${build.test.home}"/>
+                <pathelement location="${dist.home}/cartes-0.1.jar"/>
+
                 <fileset dir="${lib.home}">
                     <include name="**/*.jar"/>
                 </fileset>
